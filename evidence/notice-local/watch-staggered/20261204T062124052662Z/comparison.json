@@ -1,0 +1,1298 @@
+{
+  "mode": "local evidence replay; no VM connection or operating approval DB",
+  "source": "evidence/notice-service-vm/s1-langgraph/20261203T123246147521Z",
+  "replay_fixture": "Synthetic PC completion times spaced by 2.1s within each lane and staggered by 1s. No claim about original watcher request ownership.",
+  "fixture_rows": {
+    "live": [
+      {
+        "finished_at_utc": "2026-12-03T12:33:04.000+00:00",
+        "status": 200,
+        "error": null,
+        "request_id": "replay-live-4"
+      },
+      {
+        "finished_at_utc": "2026-12-03T12:33:05.000+00:00",
+        "status": 200,
+        "error": null,
+        "request_id": "replay-live-5"
+      }
+    ],
+    "list": [
+      {
+        "finished_at_utc": "2026-12-03T12:33:00.000+00:00",
+        "status": 503,
+        "error": null,
+        "request_id": "replay-list-0"
+      },
+      {
+        "finished_at_utc": "2026-12-03T12:33:02.100+00:00",
+        "status": 503,
+        "error": null,
+        "request_id": "replay-list-2.1"
+      },
+      {
+        "finished_at_utc": "2026-12-03T12:33:04.200+00:00",
+        "status": 503,
+        "error": null,
+        "request_id": "replay-list-4.2"
+      }
+    ],
+    "ready": [
+      {
+        "finished_at_utc": "2026-12-03T12:33:01.000+00:00",
+        "status": 503,
+        "error": null,
+        "request_id": "replay-ready-1"
+      },
+      {
+        "finished_at_utc": "2026-12-03T12:33:03.100+00:00",
+        "status": 503,
+        "error": null,
+        "request_id": "replay-ready-3.1"
+      },
+      {
+        "finished_at_utc": "2026-12-03T12:33:05.200+00:00",
+        "status": 503,
+        "error": null,
+        "request_id": "replay-ready-5.2"
+      }
+    ]
+  },
+  "original_facts": {
+    "watch_kinds": [
+      "session_started",
+      "tunnel_connected",
+      "healthy",
+      "session_finished"
+    ],
+    "independent_200ms_replay": {
+      "http_issue": 230,
+      "db_dependency_suspected": 68
+    },
+    "vm_groups_overlap": {
+      "independent_probe_id": {
+        "intervals_with_both_route_streaks": 26,
+        "first_interval_start_vm_utc": "2026-12-03T12:33:06.084+00:00"
+      },
+      "not_matched_to_independent_probe": {
+        "intervals_with_both_route_streaks": 0,
+        "first_interval_start_vm_utc": null
+      }
+    }
+  },
+  "before": {
+    "at": "2026-12-03T12:33:05.250+00:00",
+    "initial_diagnosis": "http_issue",
+    "after_ssh_diagnosis": "http_issue",
+    "proposal": null,
+    "recent_statuses": {
+      "live": [
+        200,
+        200
+      ],
+      "list": [
+        503,
+        503
+      ],
+      "ready": [
+        503,
+        503,
+        503
+      ]
+    }
+  },
+  "test_before": {
+    "exit_code": 1,
+    "expected": "db_dependency_suspected",
+    "observed": "http_issue"
+  },
+  "after": {
+    "before_ssh": {
+      "diagnosis": "db_dependency_suspected",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.250+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.250+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:01.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {}
+      }
+    },
+    "after_ssh": {
+      "diagnosis": "db_stopped",
+      "proposal": {
+        "action": "start_postgresql",
+        "requires_operator_approval": true
+      },
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.250+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:01.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {}
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": null
+      }
+    }
+  },
+  "blocked_local_cases": {
+    "one_route": {
+      "diagnosis": "http_issue",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {
+          "ready": "no_three_consecutive_503_within_lane_span"
+        }
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": "http_evidence_incomplete_at_ssh_start"
+      }
+    },
+    "gap_more_than_5s": {
+      "diagnosis": "http_issue",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {
+          "ready": "no_three_consecutive_503_within_lane_span"
+        }
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": "http_evidence_incomplete_at_ssh_start"
+      }
+    },
+    "ready_recovered": {
+      "diagnosis": "http_issue",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.400+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-ready-5.4",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {
+          "ready": "latest_probe_unexpected"
+        }
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": "contradictory_http_sample_during_ssh"
+      }
+    },
+    "list_500": {
+      "diagnosis": "http_issue",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:01.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.400+00:00",
+              "status": 500,
+              "error": null,
+              "request_id": "replay-list-5.4",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {
+          "list": "latest_probe_unexpected"
+        }
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": "contradictory_http_sample_during_ssh"
+      }
+    },
+    "timeout": {
+      "diagnosis": "http_issue",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.400+00:00",
+              "status": null,
+              "error": "timeout",
+              "request_id": "replay-ready-5.4",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {
+          "ready": "latest_probe_unexpected"
+        }
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": "contradictory_http_sample_during_ssh"
+      }
+    },
+    "stale_live": {
+      "diagnosis": "http_issue",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:01.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-1",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:01.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {
+          "live": "latest_probe_missing_or_stale"
+        }
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": "http_evidence_incomplete_at_ssh_start"
+      }
+    },
+    "stale_list_after_ssh": {
+      "diagnosis": "http_issue",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:08.300+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.250+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:01.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {
+          "list": "latest_probe_missing_or_stale"
+        }
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:08.300+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:08.300+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": "http_or_db_evidence_expired_at_decision"
+      }
+    },
+    "ssh_unavailable": {
+      "diagnosis": "db_dependency_suspected",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:01.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {}
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": null,
+        "deferred_reason": "ssh_unavailable"
+      }
+    },
+    "ssh_over_5s": {
+      "diagnosis": "insufficient_evidence",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:10.300+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:10.300+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {
+          "live": "latest_probe_missing_or_stale",
+          "ready": "latest_probe_missing_or_stale",
+          "list": "latest_probe_missing_or_stale"
+        }
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:10.300+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:10.300+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": "ssh_budget_exceeded"
+      }
+    },
+    "db_running": {
+      "diagnosis": "db_dependency_suspected",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:01.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {}
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "running",
+        "deferred_reason": "db_already_running"
+      }
+    },
+    "unknown_db": {
+      "diagnosis": "db_dependency_suspected",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:01.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {}
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "unknown",
+        "deferred_reason": "db_exit_unconfirmed"
+      }
+    },
+    "clock_rollback": {
+      "diagnosis": "http_issue",
+      "proposal": null,
+      "as_of_utc": "2026-12-03T12:33:05.800+00:00",
+      "failure_evidence": {
+        "checked_at": "2026-12-03T12:33:05.800+00:00",
+        "latest_max_age_s": 4.0,
+        "streak_max_span_s": 5.0,
+        "probes": {
+          "live": [
+            {
+              "observed_at": "2026-12-03T12:33:05.000+00:00",
+              "status": 200,
+              "error": null,
+              "request_id": "replay-live-5",
+              "vm_log": null
+            }
+          ],
+          "ready": [
+            {
+              "observed_at": "2026-12-03T12:33:03.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-3.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.2",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:05.600+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-ready-5.6",
+              "vm_log": null
+            }
+          ],
+          "list": [
+            {
+              "observed_at": "2026-12-03T12:33:00.000+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-0",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:02.100+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-2.1",
+              "vm_log": null
+            },
+            {
+              "observed_at": "2026-12-03T12:33:04.200+00:00",
+              "status": 503,
+              "error": null,
+              "request_id": "replay-list-4.2",
+              "vm_log": null
+            }
+          ]
+        },
+        "blocked_routes": {
+          "ready": "no_three_consecutive_503_within_lane_span"
+        }
+      },
+      "inspection_review": {
+        "http_snapshot_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_started_at_pc_utc": "2026-12-03T12:33:05.250+00:00",
+        "ssh_completed_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "decision_at_pc_utc": "2026-12-03T12:33:05.800+00:00",
+        "observed_db_state": "exited",
+        "deferred_reason": "contradictory_http_sample_during_ssh"
+      }
+    }
+  },
+  "recorded_earlier_s1_inspection_replay": {
+    "diagnosis": "db_stopped",
+    "proposal": {
+      "action": "start_postgresql",
+      "requires_operator_approval": true
+    },
+    "as_of_utc": "2026-12-02T11:40:22.450+00:00",
+    "failure_evidence": {
+      "checked_at": "2026-12-02T11:40:21.902+00:00",
+      "latest_max_age_s": 4.0,
+      "streak_max_span_s": 5.0,
+      "probes": {
+        "live": [
+          {
+            "observed_at": "2026-12-02T11:40:21.283+00:00",
+            "status": 200,
+            "error": null,
+            "request_id": "474bc4d2-f09a-4309-ad28-95445353eee2",
+            "vm_log": {
+              "timestamp": "2026-12-02T11:40:21.300+00:00",
+              "request_id": "474bc4d2-f09a-4309-ad28-95445353eee2",
+              "method": "GET",
+              "path": "/health/live",
+              "status_code": 200,
+              "duration_ms": 1.939
+            }
+          }
+        ],
+        "ready": [
+          {
+            "observed_at": "2026-12-02T11:40:17.540+00:00",
+            "status": 503,
+            "error": null,
+            "request_id": "a87ef9fa-1190-45b7-9f60-62e8faa8de87",
+            "vm_log": null
+          },
+          {
+            "observed_at": "2026-12-02T11:40:19.662+00:00",
+            "status": 503,
+            "error": null,
+            "request_id": "7d3ba75b-dcc7-47ba-8545-ac6dba444285",
+            "vm_log": null
+          },
+          {
+            "observed_at": "2026-12-02T11:40:21.786+00:00",
+            "status": 503,
+            "error": null,
+            "request_id": "84e560c5-2527-437f-93e3-4f0c0cc17eb6",
+            "vm_log": {
+              "timestamp": "2026-12-02T11:40:19.803+00:00",
+              "request_id": "84e560c5-2527-437f-93e3-4f0c0cc17eb6",
+              "method": "GET",
+              "path": "/health/ready",
+              "status_code": 503,
+              "duration_ms": 2003.054
+            }
+          }
+        ],
+        "list": [
+          {
+            "observed_at": "2026-12-02T11:40:17.041+00:00",
+            "status": 503,
+            "error": null,
+            "request_id": "a0b11056-29f8-433f-877f-36f1ea7f77a9",
+            "vm_log": null
+          },
+          {
+            "observed_at": "2026-12-02T11:40:19.132+00:00",
+            "status": 503,
+            "error": null,
+            "request_id": "d79fe556-d11d-427e-8ba2-b6f4421d9c7b",
+            "vm_log": null
+          },
+          {
+            "observed_at": "2026-12-02T11:40:21.252+00:00",
+            "status": 503,
+            "error": null,
+            "request_id": "765e5ced-48e5-4bf4-87d5-54466e9ce666",
+            "vm_log": {
+              "timestamp": "2026-12-02T11:40:19.271+00:00",
+              "request_id": "765e5ced-48e5-4bf4-87d5-54466e9ce666",
+              "method": "GET",
+              "path": "/notices",
+              "status_code": 503,
+              "duration_ms": 2002.124
+            }
+          }
+        ]
+      },
+      "blocked_routes": {}
+    },
+    "inspection_review": {
+      "http_snapshot_at_pc_utc": "2026-12-02T11:40:21.902+00:00",
+      "ssh_started_at_pc_utc": "2026-12-02T11:40:21.902+00:00",
+      "ssh_completed_at_pc_utc": "2026-12-02T11:40:22.450+00:00",
+      "decision_at_pc_utc": "2026-12-02T11:40:22.450+00:00",
+      "observed_db_state": "exited",
+      "deferred_reason": null
+    }
+  },
+  "new_policy_independent_200ms_replay_without_ssh": {
+    "http_issue": 23,
+    "db_dependency_suspected": 275
+  },
+  "sqlite": {
+    "mode": "test",
+    "proposal_count": 1,
+    "proposal_id": "846d5cd5031742e880ffd17422ed6efd",
+    "repeat_changed": false,
+    "status_after_recovery": "closed"
+  },
+  "tests": {
+    "diagnosis": {
+      "count": 10,
+      "exit_code": 0
+    },
+    "watch": {
+      "count": 16,
+      "exit_code": 0
+    },
+    "approvals": {
+      "count": 14,
+      "exit_code": 0
+    },
+    "recovery": {
+      "count": 10,
+      "exit_code": 0
+    },
+    "recovery_graph": {
+      "count": 14,
+      "exit_code": 0
+    }
+  },
+  "langgraph_version": "1.2.25"
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S2 요청량 증가 | 축제 공지</title>
+  <link rel="stylesheet" href="/demo/live.css">
+  <script defer src="/demo/growth.js"></script>
+</head>
+<body>
+<main class="live-main">
+  <nav class="live-nav" aria-label="체험 메뉴"><a href="/">체험 홈</a><a href="/demo/approval.html">S1 승인 복구</a></nav>
+  <header class="live-header">
+    <p class="eyebrow">단국대학교 축제 공지 · 기말과제</p>
+    <h1>S2 요청량 증가</h1>
+    <p>격리된 Solid Cloud API에 공지 목록 조회를 보냅니다. 구간마다 15초씩 초당 2 → 5 → 10 → 20 → 40 → 2회로 변경합니다.</p>
+    <div class="live-actions"><button type="button" id="begin" disabled>S2 부하 시험 시작</button></div>
+    <p id="availability" class="live-note" aria-live="polite">시험 준비 상태 확인 중</p>
+    <p id="feedback" class="live-error" role="status"></p>
+  </header>
+  <section class="live-panel" aria-labelledby="measure-heading">
+    <h2 id="measure-heading">이번 실제 측정 · DB 연결 풀 적용</h2>
+    <p id="phase" class="stage" aria-live="polite">대기 중</p>
+    <p id="run-metadata" class="live-note" hidden></p>
+    <p id="summary" class="live-note">측정이 끝나면 구간별 결과가 표시됩니다.</p>
+    <div id="growth-headline" class="result-metrics" hidden>
+      <div><span>실제 최고 요청률</span><strong id="peak-value">—</strong></div>
+      <div id="success-metric"><span>전체 공지 조회 성공</span><strong id="success-value">—</strong></div>
+      <div><span>평시 요청률 복귀</span><strong id="return-value">—</strong></div>
+    </div>
+    <figure id="load-chart" class="load-chart" hidden>
+      <figcaption id="load-chart-caption">측정 구간</figcaption>
+      <ol id="load-bars"></ol>
+    </figure>
+    <details id="growth-results" class="growth-details" hidden>
+      <summary>구간별 응답시간과 DB·CPU 수치</summary>
+      <div class="growth-scroll" role="region" aria-label="이번 측정 결과 표" tabindex="0">
+      <table class="growth-table">
+        <thead><tr><th scope="col">구간</th><th scope="col">실제 요청/초</th><th scope="col">조회 성공</th><th scope="col">요청 p95</th><th scope="col">앱 p95</th><th scope="col">신규 DB 세션</th><th scope="col">VM CPU 최고</th></tr></thead>
+        <tbody id="measurements"></tbody>
+      </table>
+      </div>
+      <p class="live-note">요청 p95는 시험 VM 내부의 요청 응답시간입니다. 앱 p95는 같은 요청 ID의 서버 로그 처리시간입니다.</p>
+    </details>
+    <details id="growth-evidence" class="growth-details" hidden>
+      <summary>이번 회차 증빙 보기</summary>
+      <p id="evidence-status" class="live-note" role="status"></p>
+      <details id="evidence-example" class="growth-details" hidden>
+        <summary>대표 요청 ID 대조</summary>
+        <div class="evidence-pair">
+          <article>
+            <h3>VM 측정기가 받은 응답</h3>
+            <p class="evidence-id" id="sample-response-id"></p>
+            <p id="sample-response"></p>
+          </article>
+          <article>
+            <h3>같은 VM의 앱 로그</h3>
+            <p class="evidence-id" id="sample-log-id"></p>
+            <p id="sample-log"></p>
+          </article>
+        </div>
+      </details>
+      <p><a id="evidence-download" hidden>마스킹된 전체 표본 JSON 내려받기</a></p>
+    </details>
+  </section>
+  <section class="live-panel trial-panel" aria-labelledby="reference-heading">
+    <h2 id="reference-heading">기존 10배 실험의 개선 전후 · 목표 초당 20회</h2>
+    <div class="growth-comparisons">
+      <article class="comparison-panel">
+        <h3>서버 앱 p95</h3>
+        <dl>
+          <div><dt>연결 풀 적용 전</dt><dd>51.84–61.50 ms</dd>
+            <span class="comparison-bar" aria-hidden="true"><i style="--fill:87.86%"></i></span></div>
+          <div><dt>연결 풀 적용 후</dt><dd>7.40–8.62 ms</dd>
+            <span class="comparison-bar is-after" aria-hidden="true"><i style="--fill:12.31%"></i></span></div>
+        </dl>
+      </article>
+      <article class="comparison-panel">
+        <h3>신규 DB 세션</h3>
+        <dl>
+          <div><dt>연결 풀 적용 전</dt><dd>313–316건</dd>
+            <span class="comparison-bar" aria-hidden="true"><i style="--fill:98.75%"></i></span></div>
+          <div><dt>연결 풀 적용 후</dt><dd>9–11건</dd>
+            <span class="comparison-bar is-after" aria-hidden="true"><i style="--fill:3.44%"></i></span></div>
+        </dl>
+      </article>
+    </div>
+    <p class="live-note">12월 2일에 개선 전후를 각각 두 번 측정한 범위입니다. 막대 길이는 범위의 최댓값을 나타냅니다.</p>
+  </section>
+</main>
+</body>
+</html>

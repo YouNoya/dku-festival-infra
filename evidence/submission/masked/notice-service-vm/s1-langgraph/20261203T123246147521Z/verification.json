@@ -1,0 +1,1476 @@
+{
+  "started_at_utc": "2026-12-03T12:32:46.147521+00:00",
+  "verified": false,
+  "ssh_hostname": "infra-notices-vm",
+  "container_before": {
+    "api": {
+      "id": "[CONTAINER-01]",
+      "state": "running",
+      "started_at": "2026-12-02T11:02:13.515061282Z",
+      "health": "healthy",
+      "volumes": []
+    },
+    "db": {
+      "id": "[CONTAINER-02]",
+      "state": "running",
+      "started_at": "2026-12-02T11:52:54.031983962Z",
+      "health": "healthy",
+      "volumes": [
+        "infra-notices_notices_data"
+      ]
+    }
+  },
+  "vm_unit": "notice-approved-drill-fca0be5f4ecf",
+  "timer_preflight_passed": true,
+  "http_before": {
+    "version": {
+      "started_at_utc": "2026-12-03T12:32:55.993+00:00",
+      "status": 200,
+      "request_id": "6a89f36c-b914-401d-8c73-d72e67b1433c",
+      "error": null,
+      "response_bytes": 36,
+      "client_ms": 27.068,
+      "version": "0.2.0",
+      "db_pool_size": 4
+    },
+    "list": {
+      "started_at_utc": "2026-12-03T12:32:56.009+00:00",
+      "status": 200,
+      "request_id": "3e7abf3d-09d0-4dcf-8597-17e0e9040d1a",
+      "error": null,
+      "response_bytes": 349,
+      "client_ms": 123.175
+    },
+    "live": {
+      "started_at_utc": "2026-12-03T12:32:56.136+00:00",
+      "status": 200,
+      "request_id": "c67ca3a6-4b85-457b-b07d-50db70ca4e9c",
+      "error": null,
+      "response_bytes": 18,
+      "client_ms": 128.22
+    },
+    "ready": {
+      "started_at_utc": "2026-12-03T12:32:56.265+00:00",
+      "status": 200,
+      "request_id": "a2cd4dc2-6e3b-465b-9e50-0e1999380c10",
+      "error": null,
+      "response_bytes": 18,
+      "client_ms": 158.741
+    }
+  },
+  "notice_before": {
+    "id": 1,
+    "status": 200,
+    "list_matches_detail": true
+  },
+  "sample_intervals_s": {
+    "list": 0.5,
+    "live": 1.0,
+    "ready": 1.0
+  },
+  "http_samples": {
+    "list": [
+      {
+        "started_at_utc": "2026-12-03T12:32:56.712+00:00",
+        "status": 200,
+        "request_id": "9c9ac92a-5d92-4b30-8d7a-004a5421fbec",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 124.899,
+        "finished_at_utc": "2026-12-03T12:32:56.837+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:57.234+00:00",
+        "status": 200,
+        "request_id": "a0c1a1dc-240b-4140-8e86-5c1c929bfc00",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 40.772,
+        "finished_at_utc": "2026-12-03T12:32:57.267+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:57.733+00:00",
+        "status": 200,
+        "request_id": "93e9d860-95d4-4d50-86e6-cc7c9716acef",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 21.92,
+        "finished_at_utc": "2026-12-03T12:32:57.749+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:58.251+00:00",
+        "status": 200,
+        "request_id": "bf501271-e2a3-4725-8a5c-322f5a45c84e",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 38.844,
+        "finished_at_utc": "2026-12-03T12:32:58.284+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:58.763+00:00",
+        "status": 200,
+        "request_id": "3825db2b-ac46-4832-a395-4d9c6ee58aac",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 124.207,
+        "finished_at_utc": "2026-12-03T12:32:58.874+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:59.289+00:00",
+        "status": 503,
+        "request_id": "8704ae2d-c8a8-47a6-921e-3a61fd409c28",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2278.121,
+        "finished_at_utc": "2026-12-03T12:33:01.562+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:01.562+00:00",
+        "status": 503,
+        "request_id": "5eb18d5f-2d72-4f1d-b328-3fc8d8bc6389",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2143.357,
+        "finished_at_utc": "2026-12-03T12:33:03.707+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:03.707+00:00",
+        "status": 503,
+        "request_id": "718ca8f2-9a54-4104-afaa-c8ca82ca6f6b",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2109.734,
+        "finished_at_utc": "2026-12-03T12:33:05.816+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:05.816+00:00",
+        "status": 503,
+        "request_id": "d625185c-229f-453a-85ff-fa2fc9b61ab7",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2115.974,
+        "finished_at_utc": "2026-12-03T12:33:07.931+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:07.931+00:00",
+        "status": 503,
+        "request_id": "1d6475da-1c6e-49e2-9a65-ec23906325e4",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2075.08,
+        "finished_at_utc": "2026-12-03T12:33:10.007+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:10.007+00:00",
+        "status": 503,
+        "request_id": "d476cffd-54e3-4b57-8b99-f56e54d15f14",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2113.269,
+        "finished_at_utc": "2026-12-03T12:33:12.118+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:12.118+00:00",
+        "status": 503,
+        "request_id": "a1025391-6c5d-4cb9-9086-38d04d165667",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2106.406,
+        "finished_at_utc": "2026-12-03T12:33:14.231+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:14.231+00:00",
+        "status": 503,
+        "request_id": "e2d2391f-540e-4e12-bcd7-416986e8f1f8",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2108.879,
+        "finished_at_utc": "2026-12-03T12:33:16.336+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:16.336+00:00",
+        "status": 503,
+        "request_id": "6423660e-15d9-4ad9-a875-cec73b4c7c68",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2108.419,
+        "finished_at_utc": "2026-12-03T12:33:18.442+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:18.442+00:00",
+        "status": 503,
+        "request_id": "59a76194-95a0-4828-8ee4-ff70ea3be52e",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2110.842,
+        "finished_at_utc": "2026-12-03T12:33:20.560+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:20.560+00:00",
+        "status": 503,
+        "request_id": "0adcd649-087b-425e-a53f-4608b397d9e6",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2115.566,
+        "finished_at_utc": "2026-12-03T12:33:22.669+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:22.669+00:00",
+        "status": 503,
+        "request_id": "83b19889-1697-42a8-8057-0e9d2bde756b",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2125.226,
+        "finished_at_utc": "2026-12-03T12:33:24.801+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:24.801+00:00",
+        "status": 503,
+        "request_id": "a5399c2c-51b2-402f-9826-0c85a1464b9d",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2121.249,
+        "finished_at_utc": "2026-12-03T12:33:26.921+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:26.921+00:00",
+        "status": 503,
+        "request_id": "34616c50-df20-48b2-af7f-d2c4ac7eb865",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2144.445,
+        "finished_at_utc": "2026-12-03T12:33:29.065+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:29.065+00:00",
+        "status": 503,
+        "request_id": "25c3eec8-947c-4da2-ae3e-b18568be426c",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2287.975,
+        "finished_at_utc": "2026-12-03T12:33:31.356+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:31.356+00:00",
+        "status": 503,
+        "request_id": "0ef4b9bd-68d0-476a-a674-3ef3fca0b60f",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2088.2,
+        "finished_at_utc": "2026-12-03T12:33:33.434+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:33.434+00:00",
+        "status": 503,
+        "request_id": "8ca0f882-510f-4058-8e2b-7312cf492ce1",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2115.266,
+        "finished_at_utc": "2026-12-03T12:33:35.553+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:35.553+00:00",
+        "status": 503,
+        "request_id": "51d73787-50d3-4ef5-8eff-4c8412deebf9",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2125.969,
+        "finished_at_utc": "2026-12-03T12:33:37.685+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:37.685+00:00",
+        "status": 503,
+        "request_id": "14569e7f-9b79-4e0a-8989-3500e4b0c2a6",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2124.028,
+        "finished_at_utc": "2026-12-03T12:33:39.802+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:39.802+00:00",
+        "status": 503,
+        "request_id": "6b875094-a6da-48cb-a7c2-7213c2a35fc2",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2103.807,
+        "finished_at_utc": "2026-12-03T12:33:41.904+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:41.904+00:00",
+        "status": 503,
+        "request_id": "a0648902-702e-46ac-ba7c-6c170086336e",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2109.781,
+        "finished_at_utc": "2026-12-03T12:33:44.017+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:44.017+00:00",
+        "status": 503,
+        "request_id": "11237948-17fb-4dc4-a7b8-39c2f225b1d3",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2091.848,
+        "finished_at_utc": "2026-12-03T12:33:46.114+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:46.114+00:00",
+        "status": 503,
+        "request_id": "77da684a-c886-4c5e-a9b5-86f499cc21a9",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2121.622,
+        "finished_at_utc": "2026-12-03T12:33:48.232+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:48.232+00:00",
+        "status": 503,
+        "request_id": "c126d520-db78-4ac3-a7ee-f99db46fc7a6",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2126.63,
+        "finished_at_utc": "2026-12-03T12:33:50.360+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:50.360+00:00",
+        "status": 503,
+        "request_id": "99f361b8-c765-4739-89f8-15abf69c5430",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2158.307,
+        "finished_at_utc": "2026-12-03T12:33:52.522+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:52.522+00:00",
+        "status": 503,
+        "request_id": "29571707-653f-4e3c-99c9-adf895152234",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2122.807,
+        "finished_at_utc": "2026-12-03T12:33:54.641+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:54.641+00:00",
+        "status": 503,
+        "request_id": "b2f61842-48f2-406d-aa2f-87cf173ff7dc",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2111.427,
+        "finished_at_utc": "2026-12-03T12:33:56.752+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:56.752+00:00",
+        "status": 503,
+        "request_id": "44794b98-465b-41bc-ae6b-4870469fca18",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2124.004,
+        "finished_at_utc": "2026-12-03T12:33:58.874+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:58.874+00:00",
+        "status": 503,
+        "request_id": "ab8899d7-199d-4b8e-af49-3cc353d835e5",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2127.703,
+        "finished_at_utc": "2026-12-03T12:34:01.003+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:01.003+00:00",
+        "status": 200,
+        "request_id": "b1302664-9235-45bb-a088-e905c3b642f7",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 1179.807,
+        "finished_at_utc": "2026-12-03T12:34:02.189+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:02.189+00:00",
+        "status": 200,
+        "request_id": "897d0934-a9e2-43d3-b007-2a9f9b520462",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 126.122,
+        "finished_at_utc": "2026-12-03T12:34:02.311+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:02.721+00:00",
+        "status": 200,
+        "request_id": "f49370e9-778e-4ab7-ab9f-63deca84d2f9",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 118.54,
+        "finished_at_utc": "2026-12-03T12:34:02.838+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:03.230+00:00",
+        "status": 200,
+        "request_id": "a089498a-cf2e-4b41-8838-97bbae32f558",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 53.857,
+        "finished_at_utc": "2026-12-03T12:34:03.277+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:03.737+00:00",
+        "status": 200,
+        "request_id": "27720f57-115f-4fa3-82e8-72c955ee53c5",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 134.365,
+        "finished_at_utc": "2026-12-03T12:34:03.869+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:04.247+00:00",
+        "status": 200,
+        "request_id": "e27e989f-7f41-41ca-91ac-92854d49fa19",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 132.186,
+        "finished_at_utc": "2026-12-03T12:34:04.374+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:04.757+00:00",
+        "status": 200,
+        "request_id": "0b7b0af4-ce90-4074-bc65-a74e58fa0f7b",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 135.087,
+        "finished_at_utc": "2026-12-03T12:34:04.885+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:05.280+00:00",
+        "status": 200,
+        "request_id": "3c6aaed0-2e30-4011-aaf7-f8d76d3f8308",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 135.202,
+        "finished_at_utc": "2026-12-03T12:34:05.415+00:00"
+      }
+    ],
+    "live": [
+      {
+        "started_at_utc": "2026-12-03T12:32:56.712+00:00",
+        "status": 200,
+        "request_id": "011acf4c-7114-47c0-81ad-41b02841d4e0",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 123.947,
+        "finished_at_utc": "2026-12-03T12:32:56.837+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:57.733+00:00",
+        "status": 200,
+        "request_id": "e515c554-fa0c-41f7-9767-593c673d7b21",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 21.517,
+        "finished_at_utc": "2026-12-03T12:32:57.749+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:58.747+00:00",
+        "status": 200,
+        "request_id": "f2d50e18-650e-4e62-b74d-0e7acae8e1b5",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 140.08,
+        "finished_at_utc": "2026-12-03T12:32:58.874+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:59.769+00:00",
+        "status": 200,
+        "request_id": "a300a1c0-5139-49c5-8bf8-8321e02ae8ff",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 86.925,
+        "finished_at_utc": "2026-12-03T12:32:59.850+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:00.793+00:00",
+        "status": 200,
+        "request_id": "1e301070-77ea-4c41-be74-355b15da837f",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 38.888,
+        "finished_at_utc": "2026-12-03T12:33:00.826+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:01.800+00:00",
+        "status": 200,
+        "request_id": "0363b8a9-6833-4f02-a99d-f8321fedacaf",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 120.406,
+        "finished_at_utc": "2026-12-03T12:33:01.911+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:02.822+00:00",
+        "status": 200,
+        "request_id": "f5a697c7-a66c-48af-8801-1fa5763eaa81",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 118.03,
+        "finished_at_utc": "2026-12-03T12:33:02.941+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:03.829+00:00",
+        "status": 200,
+        "request_id": "c6af11f3-67f5-4cf1-b333-a07bea62fd50",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 132.256,
+        "finished_at_utc": "2026-12-03T12:33:03.958+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:04.838+00:00",
+        "status": 200,
+        "request_id": "aa780278-ea98-4c93-84de-7ad21cea3106",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 123.088,
+        "finished_at_utc": "2026-12-03T12:33:04.961+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:05.846+00:00",
+        "status": 200,
+        "request_id": "000413d2-0f10-4135-96e2-35bea4e38110",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 135.695,
+        "finished_at_utc": "2026-12-03T12:33:05.974+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:06.872+00:00",
+        "status": 200,
+        "request_id": "fb32003a-6566-4e18-b2ae-793c53450e51",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 135.517,
+        "finished_at_utc": "2026-12-03T12:33:07.000+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:07.866+00:00",
+        "status": 200,
+        "request_id": "278ee554-a8ba-4cc2-82b6-351662980318",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 134.178,
+        "finished_at_utc": "2026-12-03T12:33:07.993+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:08.884+00:00",
+        "status": 200,
+        "request_id": "d29da229-427c-416b-9436-793ba3d86a58",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 135.431,
+        "finished_at_utc": "2026-12-03T12:33:09.020+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:09.893+00:00",
+        "status": 200,
+        "request_id": "387a99f2-83b0-422b-9d1f-95ff5adcaa19",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 118.588,
+        "finished_at_utc": "2026-12-03T12:33:10.007+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:10.903+00:00",
+        "status": 200,
+        "request_id": "1c594547-c5fa-419d-9020-056fdb2cdd6f",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 133.771,
+        "finished_at_utc": "2026-12-03T12:33:11.031+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:11.925+00:00",
+        "status": 200,
+        "request_id": "63c867b4-fa24-4bd1-82c9-fd1990befb00",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 135.023,
+        "finished_at_utc": "2026-12-03T12:33:12.060+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:12.945+00:00",
+        "status": 200,
+        "request_id": "6f3ee118-f405-4baf-ab6d-b59dc68c8198",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 134.491,
+        "finished_at_utc": "2026-12-03T12:33:13.077+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:13.967+00:00",
+        "status": 200,
+        "request_id": "d78ab82a-b091-4f9e-9887-22c448518f1d",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 135.055,
+        "finished_at_utc": "2026-12-03T12:33:14.095+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:14.971+00:00",
+        "status": 200,
+        "request_id": "64b0a7b3-3083-4f4b-8b0a-0c1e8549db6e",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 118.771,
+        "finished_at_utc": "2026-12-03T12:33:15.084+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:15.981+00:00",
+        "status": 200,
+        "request_id": "bb059fcf-3855-43d1-b726-b68db3f01526",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 134.114,
+        "finished_at_utc": "2026-12-03T12:33:16.109+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:16.990+00:00",
+        "status": 200,
+        "request_id": "86227767-d74b-4752-9f73-07392305ee9d",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 117.619,
+        "finished_at_utc": "2026-12-03T12:33:17.102+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:18.011+00:00",
+        "status": 200,
+        "request_id": "a892fdd7-8c2c-4010-8b4c-8daa429d05fe",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 117.992,
+        "finished_at_utc": "2026-12-03T12:33:18.123+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:19.035+00:00",
+        "status": 200,
+        "request_id": "f8ff6461-66a8-400c-934a-27892da23f8a",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 118.171,
+        "finished_at_utc": "2026-12-03T12:33:19.146+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:20.057+00:00",
+        "status": 200,
+        "request_id": "2f7c48e2-44cd-42be-9794-d3b86af9ace3",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 87.665,
+        "finished_at_utc": "2026-12-03T12:33:20.137+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:21.078+00:00",
+        "status": 200,
+        "request_id": "51279d4c-03f4-4ac1-8783-6aa3c4459fde",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 85.653,
+        "finished_at_utc": "2026-12-03T12:33:21.158+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:22.081+00:00",
+        "status": 200,
+        "request_id": "7eb363db-b0da-48be-af23-76508e411ca0",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 136.541,
+        "finished_at_utc": "2026-12-03T12:33:22.218+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:23.101+00:00",
+        "status": 200,
+        "request_id": "df8602ae-d278-4133-97be-947df6d858b3",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 134.989,
+        "finished_at_utc": "2026-12-03T12:33:23.231+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:24.123+00:00",
+        "status": 200,
+        "request_id": "75df4192-2b37-4406-8104-f4b7c9367d22",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 361.158,
+        "finished_at_utc": "2026-12-03T12:33:24.476+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:25.127+00:00",
+        "status": 200,
+        "request_id": "de61d969-5cbf-4b71-941c-e4dc4cb49e66",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 120.386,
+        "finished_at_utc": "2026-12-03T12:33:25.241+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:26.151+00:00",
+        "status": 200,
+        "request_id": "c04890d9-7c0b-42ad-bf82-5733463b40da",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 135.328,
+        "finished_at_utc": "2026-12-03T12:33:26.287+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:27.161+00:00",
+        "status": 200,
+        "request_id": "46d09f67-5995-4632-9708-104f48ef4c89",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 124.205,
+        "finished_at_utc": "2026-12-03T12:33:27.273+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:28.182+00:00",
+        "status": 200,
+        "request_id": "bb896497-1870-4390-926d-a813ff597842",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 119.477,
+        "finished_at_utc": "2026-12-03T12:33:28.293+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:29.204+00:00",
+        "status": 200,
+        "request_id": "6b394335-7213-41cc-af4a-e95a7d43ee6e",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 185.532,
+        "finished_at_utc": "2026-12-03T12:33:29.379+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:30.227+00:00",
+        "status": 200,
+        "request_id": "1ef6bf1e-2fc1-4cca-8c39-f0c893eb1467",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 85.56,
+        "finished_at_utc": "2026-12-03T12:33:30.310+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:31.250+00:00",
+        "status": 200,
+        "request_id": "bc3f7340-303f-427f-a519-e51f41b34126",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 164.167,
+        "finished_at_utc": "2026-12-03T12:33:31.410+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:32.252+00:00",
+        "status": 200,
+        "request_id": "9ba124cc-4963-4c14-a3f8-27c5cb38b90a",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 136.393,
+        "finished_at_utc": "2026-12-03T12:33:32.381+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:33.274+00:00",
+        "status": 200,
+        "request_id": "5311b646-580b-426e-acb1-e5f74f161246",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 135.364,
+        "finished_at_utc": "2026-12-03T12:33:33.402+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:34.291+00:00",
+        "status": 200,
+        "request_id": "b7b02128-d8e0-476c-8f24-72407d71bce6",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 114.307,
+        "finished_at_utc": "2026-12-03T12:33:34.406+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:35.310+00:00",
+        "status": 200,
+        "request_id": "17b0e56e-a941-4a97-a2bd-e284c0e3c852",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 126.696,
+        "finished_at_utc": "2026-12-03T12:33:35.423+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:36.314+00:00",
+        "status": 200,
+        "request_id": "8870f908-fbae-464d-bfd3-195aec3d2b6a",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 138.015,
+        "finished_at_utc": "2026-12-03T12:33:36.441+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:37.337+00:00",
+        "status": 200,
+        "request_id": "afad7593-87f0-4c0a-b263-29ac58b110bf",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 136.474,
+        "finished_at_utc": "2026-12-03T12:33:37.474+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:38.342+00:00",
+        "status": 200,
+        "request_id": "4ab65ecf-1dad-444f-8c32-f47b6dd669d6",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 93.777,
+        "finished_at_utc": "2026-12-03T12:33:38.429+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:39.354+00:00",
+        "status": 200,
+        "request_id": "00c09840-d3b6-4b44-8db5-7967f91e5841",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 133.807,
+        "finished_at_utc": "2026-12-03T12:33:39.481+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:40.375+00:00",
+        "status": 200,
+        "request_id": "86fa09da-7078-4cdc-b36b-4fe6a234ffd4",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 168.914,
+        "finished_at_utc": "2026-12-03T12:33:40.534+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:41.378+00:00",
+        "status": 200,
+        "request_id": "6c0c63c7-eeab-4d2d-aa14-9e7871ae46d3",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 118.066,
+        "finished_at_utc": "2026-12-03T12:33:41.494+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:42.400+00:00",
+        "status": 200,
+        "request_id": "3a0d7d1c-cc27-4023-a74e-e60fd8dad565",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 118.969,
+        "finished_at_utc": "2026-12-03T12:33:42.511+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:43.423+00:00",
+        "status": 200,
+        "request_id": "e9ad0260-68f9-43a8-bbbd-d53b514992f6",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 124.007,
+        "finished_at_utc": "2026-12-03T12:33:43.535+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:44.447+00:00",
+        "status": 200,
+        "request_id": "633d682d-e7f0-49d8-9fc4-2b4a5c5f4e81",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 136.181,
+        "finished_at_utc": "2026-12-03T12:33:44.577+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:45.469+00:00",
+        "status": 200,
+        "request_id": "d96669e6-e860-4ea1-abed-cdcf5fed7267",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 134.078,
+        "finished_at_utc": "2026-12-03T12:33:45.602+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:46.477+00:00",
+        "status": 200,
+        "request_id": "e4af23b9-8673-42ec-bf88-b0928cd21e3b",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 118.979,
+        "finished_at_utc": "2026-12-03T12:33:46.589+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:47.499+00:00",
+        "status": 200,
+        "request_id": "776680fd-f5f9-434f-90db-18b3b65ca374",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 154.594,
+        "finished_at_utc": "2026-12-03T12:33:47.645+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:48.502+00:00",
+        "status": 200,
+        "request_id": "749d88b9-07cd-437d-8b21-f69d977892a1",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 137.539,
+        "finished_at_utc": "2026-12-03T12:33:48.632+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:49.526+00:00",
+        "status": 200,
+        "request_id": "f3663d79-8fd8-4c1b-8b38-3a4cde614d2f",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 139.411,
+        "finished_at_utc": "2026-12-03T12:33:49.655+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:50.546+00:00",
+        "status": 200,
+        "request_id": "989331a3-51a6-4e0d-aad1-d258bd783441",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 132.539,
+        "finished_at_utc": "2026-12-03T12:33:50.673+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:51.545+00:00",
+        "status": 200,
+        "request_id": "1265df06-db09-4a93-bdd3-b412548300a6",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 185.04,
+        "finished_at_utc": "2026-12-03T12:33:51.730+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:52.549+00:00",
+        "status": 200,
+        "request_id": "bafb559d-201e-4daa-a886-d064f3db7035",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 132.816,
+        "finished_at_utc": "2026-12-03T12:33:52.681+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:53.563+00:00",
+        "status": 200,
+        "request_id": "f66c3a01-15a2-4b0e-b936-0914317fefde",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 100.335,
+        "finished_at_utc": "2026-12-03T12:33:53.663+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:54.577+00:00",
+        "status": 200,
+        "request_id": "bd81c071-7d29-40ed-aa36-95d53a49b8a4",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 103.218,
+        "finished_at_utc": "2026-12-03T12:33:54.672+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:55.582+00:00",
+        "status": 200,
+        "request_id": "c4129479-b7b9-48e7-b846-83076ba561da",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 86.906,
+        "finished_at_utc": "2026-12-03T12:33:55.662+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:56.606+00:00",
+        "status": 200,
+        "request_id": "6b585096-0e40-438a-989f-7689299d79be",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 116.143,
+        "finished_at_utc": "2026-12-03T12:33:56.717+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:57.624+00:00",
+        "status": 200,
+        "request_id": "98ac9ef7-5d35-4e19-8699-5f12f41adf39",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 181.274,
+        "finished_at_utc": "2026-12-03T12:33:57.798+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:58.618+00:00",
+        "status": 200,
+        "request_id": "b37d6278-5454-4c07-ab6d-0562a82bcd1e",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 132.716,
+        "finished_at_utc": "2026-12-03T12:33:58.745+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:59.636+00:00",
+        "status": 200,
+        "request_id": "4ecc8a58-b87b-4f80-9f89-c84a556a757c",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 132.801,
+        "finished_at_utc": "2026-12-03T12:33:59.766+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:00.638+00:00",
+        "status": 200,
+        "request_id": "72d8018b-93a1-433a-a68b-9e776f79ba5b",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 117.914,
+        "finished_at_utc": "2026-12-03T12:34:00.748+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:01.655+00:00",
+        "status": 200,
+        "request_id": "4ec4e53b-6702-4e48-91fb-75c44ad8ec79",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 119.105,
+        "finished_at_utc": "2026-12-03T12:34:01.768+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:02.657+00:00",
+        "status": 200,
+        "request_id": "90ee6ac9-05f9-44c5-9061-baacb0b09b7f",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 52.812,
+        "finished_at_utc": "2026-12-03T12:34:02.705+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:03.674+00:00",
+        "status": 200,
+        "request_id": "f5786f9c-b809-4769-8a58-3a298bac4eab",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 17.73,
+        "finished_at_utc": "2026-12-03T12:34:03.690+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:04.677+00:00",
+        "status": 200,
+        "request_id": "53eb0f78-44b0-449b-8b2d-c9bd11aff284",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 54.093,
+        "finished_at_utc": "2026-12-03T12:34:04.725+00:00"
+      }
+    ],
+    "ready": [
+      {
+        "started_at_utc": "2026-12-03T12:32:56.712+00:00",
+        "status": 200,
+        "request_id": "a817f738-77da-43d2-8573-e7b35ff91017",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 123.188,
+        "finished_at_utc": "2026-12-03T12:32:56.837+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:57.733+00:00",
+        "status": 200,
+        "request_id": "876db050-05ea-4a70-b980-f70fae9c513e",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 53.877,
+        "finished_at_utc": "2026-12-03T12:32:57.788+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:58.731+00:00",
+        "status": 200,
+        "request_id": "ffbe06e9-41ed-4213-8f22-9c5f48c8551b",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 54.547,
+        "finished_at_utc": "2026-12-03T12:32:58.779+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:32:59.753+00:00",
+        "status": 503,
+        "request_id": "d9bc8288-cd65-40e3-9bfb-19e40e31a992",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2069.592,
+        "finished_at_utc": "2026-12-03T12:33:01.819+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:01.823+00:00",
+        "status": 503,
+        "request_id": "0a3a297c-eef6-47eb-bdbe-85ad700cf28b",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2108.525,
+        "finished_at_utc": "2026-12-03T12:33:03.932+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:03.932+00:00",
+        "status": 503,
+        "request_id": "54719b81-8b54-4157-8d33-0e6b367446a1",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2114.368,
+        "finished_at_utc": "2026-12-03T12:33:06.040+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:06.040+00:00",
+        "status": 503,
+        "request_id": "a1ff90f0-a2ca-4774-9af6-70989d8f86c5",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2113.586,
+        "finished_at_utc": "2026-12-03T12:33:08.158+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:08.158+00:00",
+        "status": 503,
+        "request_id": "e3e774cc-a2c0-4a42-9812-e2eb0e7658df",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2156.57,
+        "finished_at_utc": "2026-12-03T12:33:10.310+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:10.310+00:00",
+        "status": 503,
+        "request_id": "f0e90560-f2c1-47d9-b300-f1aa97d4a54c",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2156.526,
+        "finished_at_utc": "2026-12-03T12:33:12.468+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:12.468+00:00",
+        "status": 503,
+        "request_id": "ed875e9a-70ac-4d19-8bec-0a12d58a6dd1",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2105.895,
+        "finished_at_utc": "2026-12-03T12:33:14.575+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:14.575+00:00",
+        "status": 503,
+        "request_id": "7ca6e966-1179-4fde-a6e2-4007b10412fb",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2111.467,
+        "finished_at_utc": "2026-12-03T12:33:16.685+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:16.685+00:00",
+        "status": 503,
+        "request_id": "16e92c98-d267-4fc9-b994-e5c218d60f7c",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2110.237,
+        "finished_at_utc": "2026-12-03T12:33:18.797+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:18.797+00:00",
+        "status": 503,
+        "request_id": "9f65d72c-6260-4919-8e56-ffe97727e9d9",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2111.698,
+        "finished_at_utc": "2026-12-03T12:33:20.905+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:20.905+00:00",
+        "status": 503,
+        "request_id": "afbab267-f025-4921-abf5-72eeb0d8629f",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2130.957,
+        "finished_at_utc": "2026-12-03T12:33:23.039+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:23.039+00:00",
+        "status": 503,
+        "request_id": "c4264e61-c8ec-4944-9ca1-f7e4e5a26565",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2106.106,
+        "finished_at_utc": "2026-12-03T12:33:25.143+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:25.143+00:00",
+        "status": 503,
+        "request_id": "249d37c0-4249-4689-94a9-8897284c089d",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2134.993,
+        "finished_at_utc": "2026-12-03T12:33:27.286+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:27.286+00:00",
+        "status": 503,
+        "request_id": "a5d232bb-0ac1-4bcb-8da9-8d11ac1db525",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2103.928,
+        "finished_at_utc": "2026-12-03T12:33:29.379+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:29.379+00:00",
+        "status": 503,
+        "request_id": "195773d0-a575-4619-9ec1-4350e52fcad4",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2112.466,
+        "finished_at_utc": "2026-12-03T12:33:31.501+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:31.501+00:00",
+        "status": 503,
+        "request_id": "1b087b2a-fcda-4221-979d-e81f18ecdb9b",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2114.073,
+        "finished_at_utc": "2026-12-03T12:33:33.614+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:33.614+00:00",
+        "status": 503,
+        "request_id": "7490e557-d392-434c-8641-55d80ba5ebc8",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2103.128,
+        "finished_at_utc": "2026-12-03T12:33:35.720+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:35.720+00:00",
+        "status": 503,
+        "request_id": "29f786a0-6bc4-49dd-b4f6-addff4c1b28a",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2123.184,
+        "finished_at_utc": "2026-12-03T12:33:37.838+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:37.838+00:00",
+        "status": 503,
+        "request_id": "2860de88-7334-4016-b6ce-3ea2fca242b6",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2094.715,
+        "finished_at_utc": "2026-12-03T12:33:39.930+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:39.930+00:00",
+        "status": 503,
+        "request_id": "3aaa49a4-00b9-43fe-b4cf-b26eebb0b51c",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2102.095,
+        "finished_at_utc": "2026-12-03T12:33:42.034+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:42.034+00:00",
+        "status": 503,
+        "request_id": "28584e01-f1ff-4b46-9a32-262913a5713b",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2127.968,
+        "finished_at_utc": "2026-12-03T12:33:44.168+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:44.168+00:00",
+        "status": 503,
+        "request_id": "2b55a23c-5778-4708-b9cf-27d0c3d390fe",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2106.653,
+        "finished_at_utc": "2026-12-03T12:33:46.269+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:46.269+00:00",
+        "status": 503,
+        "request_id": "86f20549-4992-4139-b096-2cf51f7567c7",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2103.827,
+        "finished_at_utc": "2026-12-03T12:33:48.375+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:48.375+00:00",
+        "status": 503,
+        "request_id": "4b4f5821-4723-4643-b067-2f01bbf40cb8",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2109.486,
+        "finished_at_utc": "2026-12-03T12:33:50.485+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:50.485+00:00",
+        "status": 503,
+        "request_id": "5be74936-3dd2-474a-88d2-0c22770f8f47",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2128.847,
+        "finished_at_utc": "2026-12-03T12:33:52.616+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:52.616+00:00",
+        "status": 503,
+        "request_id": "23aadfd5-1050-4884-bd28-841c99f5a6f7",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2093.765,
+        "finished_at_utc": "2026-12-03T12:33:54.704+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:54.704+00:00",
+        "status": 503,
+        "request_id": "38165605-8908-4866-8e8a-3c384ea87be6",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2075.63,
+        "finished_at_utc": "2026-12-03T12:33:56.781+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:56.781+00:00",
+        "status": 503,
+        "request_id": "8834fc33-602d-45dd-bcd9-0fbb08d9c2d2",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2122.543,
+        "finished_at_utc": "2026-12-03T12:33:58.906+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:33:58.906+00:00",
+        "status": 503,
+        "request_id": "e4151e81-8fb6-4d66-8613-5003d8e20438",
+        "error": null,
+        "response_bytes": 33,
+        "client_ms": 2129.096,
+        "finished_at_utc": "2026-12-03T12:34:01.035+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:01.035+00:00",
+        "status": 200,
+        "request_id": "369c2265-a9d4-4f84-b2b8-1f76659f8097",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 1148.736,
+        "finished_at_utc": "2026-12-03T12:34:02.189+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:02.189+00:00",
+        "status": 200,
+        "request_id": "16a99710-a915-4d8f-9728-8b277ceb63ab",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 126.568,
+        "finished_at_utc": "2026-12-03T12:34:02.311+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:03.216+00:00",
+        "status": 200,
+        "request_id": "1d47bb68-0737-4c3e-ad3c-5205341f5ced",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 47.073,
+        "finished_at_utc": "2026-12-03T12:34:03.263+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:04.231+00:00",
+        "status": 200,
+        "request_id": "1d597fa3-639e-4a6a-a119-49cb1fbb6e73",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 58.266,
+        "finished_at_utc": "2026-12-03T12:34:04.279+00:00"
+      },
+      {
+        "started_at_utc": "2026-12-03T12:34:05.248+00:00",
+        "status": 200,
+        "request_id": "9e98f09a-3a8b-4338-aa72-a3504e50f03d",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 36.96,
+        "finished_at_utc": "2026-12-03T12:34:05.280+00:00"
+      }
+    ]
+  },
+  "http_after": {
+    "version": {
+      "started_at_utc": "2026-12-03T12:34:02.991+00:00",
+      "status": 200,
+      "request_id": "ae1b63c0-1e2c-4dda-8d70-161dd2170f35",
+      "error": null,
+      "response_bytes": 36,
+      "client_ms": 127.611,
+      "version": "0.2.0",
+      "db_pool_size": 4
+    },
+    "list": {
+      "started_at_utc": "2026-12-03T12:34:03.118+00:00",
+      "status": 200,
+      "request_id": "58da6d8e-5e84-4e71-870a-ef58796d3a62",
+      "error": null,
+      "response_bytes": 349,
+      "client_ms": 126.382
+    },
+    "live": {
+      "started_at_utc": "2026-12-03T12:34:03.245+00:00",
+      "status": 200,
+      "request_id": "49272320-70e0-459d-a7f4-f1abecb65634",
+      "error": null,
+      "response_bytes": 18,
+      "client_ms": 64.221
+    },
+    "ready": {
+      "started_at_utc": "2026-12-03T12:34:03.310+00:00",
+      "status": 200,
+      "request_id": "36811a06-1ab4-4051-bb80-f9f6ee016440",
+      "error": null,
+      "response_bytes": 18,
+      "client_ms": 127.493
+    }
+  },
+  "container_after": {
+    "api": {
+      "id": "[CONTAINER-01]",
+      "state": "running",
+      "started_at": "2026-12-02T11:02:13.515061282Z",
+      "health": "healthy",
+      "volumes": []
+    },
+    "db": {
+      "id": "[CONTAINER-02]",
+      "state": "running",
+      "started_at": "2026-12-03T12:33:59.825585224Z",
+      "health": "healthy",
+      "volumes": [
+        "infra-notices_notices_data"
+      ]
+    }
+  },
+  "notice": {
+    "id": 1,
+    "status": 200,
+    "same_as_before": true
+  },
+  "vm_events": {
+    "fallback_armed": "2026-12-03T12:32:59.159+00:00",
+    "db_stop_requested": "2026-12-03T12:32:59.161+00:00",
+    "db_stopped": "2026-12-03T12:32:59.665+00:00"
+  },
+  "source": {
+    "executor_markers": [],
+    "executor_timeline": [],
+    "fallback_markers": [
+      "NOTICE_FALLBACK_START",
+      "NOTICE_FALLBACK_RETURNED"
+    ],
+    "fallback_timer_state_before_disarm": "inactive"
+  },
+  "error": "RuntimeError"
+}

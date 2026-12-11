@@ -1,0 +1,314 @@
+{
+  "verified": true,
+  "failure_stage": null,
+  "error": null,
+  "vm": "infra-notices-vm",
+  "app_version": "0.2.0",
+  "db_pool_size": 4,
+  "timer_preflight_passed": true,
+  "timer_cleanup": "disarmed",
+  "notice_before": {
+    "id": 1,
+    "status": 200,
+    "list_matches_detail": true
+  },
+  "notice_after": {
+    "id": 1,
+    "status": 200,
+    "same_as_before": true
+  },
+  "before_http": {
+    "version": 200,
+    "list": 200,
+    "live": 200,
+    "ready": 200
+  },
+  "after_http": {
+    "version": 200,
+    "list": 200,
+    "live": 200,
+    "ready": 200
+  },
+  "final_states": {
+    "api": [
+      "running",
+      "healthy"
+    ],
+    "db": [
+      "running",
+      "healthy"
+    ]
+  },
+  "confirmed_db_stops": 1,
+  "api_not_restarted": true,
+  "db_volume_preserved": true,
+  "approved_db_start_calls": 1,
+  "fallback_db_start_calls": 0,
+  "actual_db_start_path": "langgraph_approved",
+  "approval": {
+    "outcome": "approved",
+    "operator": "과제 검증",
+    "at": "2026-12-04T06:29:27.595+00:00"
+  },
+  "proposal_id": "07631fb0240b453ea13b47656ec918d5",
+  "proposal_final_status": "closed",
+  "execution_id": "7103eaeb7445476ba221c04d06bd0f01",
+  "command_status": "succeeded",
+  "recovery_verification_status": "verified",
+  "duplicate_execution_id": "7103eaeb7445476ba221c04d06bd0f01",
+  "duplicate_same_execution": true,
+  "fixed_journal_same_before_and_after_duplicate": true,
+  "paused_and_restored_same_checkpoint": true,
+  "checkpoint_interrupt_id": "e315b70c1e5142222e592908db679945",
+  "checkpoint_process_ids": {
+    "pause": 27764,
+    "restore": 19156,
+    "resume": 10904,
+    "duplicate": 35808
+  },
+  "checkpoint_thread_ids": {
+    "pause": "07631fb0240b453ea13b47656ec918d5",
+    "restore": "07631fb0240b453ea13b47656ec918d5",
+    "resume": "07631fb0240b453ea13b47656ec918d5",
+    "duplicate": "07631fb0240b453ea13b47656ec918d5"
+  },
+  "watcher_failure_probes": {
+    "live": [
+      {
+        "request_id": "90d44b36-ce4f-42e6-8f81-7af57db84d51",
+        "status": 200,
+        "at_pc": "2026-12-04T06:29:23.247+00:00",
+        "matched_to_watcher": true,
+        "vm_log": {
+          "timestamp": "2026-12-04T06:29:23.158+00:00",
+          "request_id": "90d44b36-ce4f-42e6-8f81-7af57db84d51",
+          "method": "GET",
+          "path": "/health/live",
+          "status_code": 200,
+          "duration_ms": 1.822
+        }
+      }
+    ],
+    "ready": [
+      {
+        "request_id": "4c301077-5dc9-4484-9784-7fd13e0fe9f5",
+        "status": 503,
+        "at_pc": "2026-12-04T06:29:19.168+00:00",
+        "matched_to_watcher": true,
+        "vm_log": {
+          "timestamp": "2026-12-04T06:29:17.087+00:00",
+          "request_id": "4c301077-5dc9-4484-9784-7fd13e0fe9f5",
+          "method": "GET",
+          "path": "/health/ready",
+          "status_code": 503,
+          "duration_ms": 2002.441
+        }
+      },
+      {
+        "request_id": "218ddcbc-21a4-41f9-8bd9-881442dab7c8",
+        "status": 503,
+        "at_pc": "2026-12-04T06:29:21.346+00:00",
+        "matched_to_watcher": true,
+        "vm_log": {
+          "timestamp": "2026-12-04T06:29:19.254+00:00",
+          "request_id": "218ddcbc-21a4-41f9-8bd9-881442dab7c8",
+          "method": "GET",
+          "path": "/health/ready",
+          "status_code": 503,
+          "duration_ms": 2001.963
+        }
+      },
+      {
+        "request_id": "df658e1f-9a7a-4e08-925b-fbe686d0bd6e",
+        "status": 503,
+        "at_pc": "2026-12-04T06:29:23.446+00:00",
+        "matched_to_watcher": true,
+        "vm_log": {
+          "timestamp": "2026-12-04T06:29:21.372+00:00",
+          "request_id": "df658e1f-9a7a-4e08-925b-fbe686d0bd6e",
+          "method": "GET",
+          "path": "/health/ready",
+          "status_code": 503,
+          "duration_ms": 2001.526
+        }
+      }
+    ],
+    "list": [
+      {
+        "request_id": "76b96378-42a2-40d6-8f54-17b9c7442a1d",
+        "status": 503,
+        "at_pc": "2026-12-04T06:29:18.819+00:00",
+        "matched_to_watcher": true,
+        "vm_log": {
+          "timestamp": "2026-12-04T06:29:16.749+00:00",
+          "request_id": "76b96378-42a2-40d6-8f54-17b9c7442a1d",
+          "method": "GET",
+          "path": "/notices",
+          "status_code": 503,
+          "duration_ms": 2002.786
+        }
+      },
+      {
+        "request_id": "951d94c4-1c8d-4f79-8510-ccd35a178f6d",
+        "status": 503,
+        "at_pc": "2026-12-04T06:29:20.958+00:00",
+        "matched_to_watcher": true,
+        "vm_log": {
+          "timestamp": "2026-12-04T06:29:18.873+00:00",
+          "request_id": "951d94c4-1c8d-4f79-8510-ccd35a178f6d",
+          "method": "GET",
+          "path": "/notices",
+          "status_code": 503,
+          "duration_ms": 2002.621
+        }
+      },
+      {
+        "request_id": "2935cd54-a13d-4d15-a76c-ab0490821b15",
+        "status": 503,
+        "at_pc": "2026-12-04T06:29:23.078+00:00",
+        "matched_to_watcher": true,
+        "vm_log": {
+          "timestamp": "2026-12-04T06:29:20.998+00:00",
+          "request_id": "2935cd54-a13d-4d15-a76c-ab0490821b15",
+          "method": "GET",
+          "path": "/notices",
+          "status_code": 503,
+          "duration_ms": 2002.643
+        }
+      }
+    ]
+  },
+  "watcher_initial_samples": {
+    "path_recovery": {
+      "ready": {
+        "first_503": "2026-12-04T06:29:19.168+00:00",
+        "first_200": "2026-12-04T06:29:45.385+00:00",
+        "third_200": "2026-12-04T06:29:46.718+00:00"
+      },
+      "list": {
+        "first_503": "2026-12-04T06:29:18.819+00:00",
+        "first_200": "2026-12-04T06:29:45.360+00:00",
+        "third_200": "2026-12-04T06:29:45.895+00:00"
+      }
+    },
+    "first_503": "2026-12-04T06:29:18.819+00:00",
+    "both_routes_three_200": "2026-12-04T06:29:46.718+00:00",
+    "counts": {
+      "live": {
+        "200": 85
+      },
+      "ready": {
+        "200": 58,
+        "503": 13
+      },
+      "list": {
+        "200": 112,
+        "503": 13
+      }
+    }
+  },
+  "independent_http": {
+    "path_recovery": {
+      "ready": {
+        "first_503": "2026-12-04T06:29:19.528+00:00",
+        "first_200": "2026-12-04T06:29:45.385+00:00",
+        "third_200": "2026-12-04T06:29:47.083+00:00"
+      },
+      "list": {
+        "first_503": "2026-12-04T06:29:19.020+00:00",
+        "first_200": "2026-12-04T06:29:45.360+00:00",
+        "third_200": "2026-12-04T06:29:45.967+00:00"
+      }
+    },
+    "first_503": "2026-12-04T06:29:19.020+00:00",
+    "both_routes_three_200": "2026-12-04T06:29:47.083+00:00",
+    "counts": {
+      "list": {
+        "200": 29,
+        "503": 13
+      },
+      "live": {
+        "200": 42
+      },
+      "ready": {
+        "200": 15,
+        "503": 13
+      }
+    }
+  },
+  "deferred": {},
+  "ssh_inspection_review": {
+    "http_snapshot_at_pc_utc": "2026-12-04T06:29:23.598+00:00",
+    "ssh_started_at_pc_utc": "2026-12-04T06:29:23.598+00:00",
+    "ssh_completed_at_pc_utc": "2026-12-04T06:29:24.293+00:00",
+    "decision_at_pc_utc": "2026-12-04T06:29:24.302+00:00",
+    "observed_db_state": "exited",
+    "deferred_reason": null
+  },
+  "pc_timeline_utc": {
+    "watch_first_503": "2026-12-04T06:29:18.819+00:00",
+    "independent_first_503": "2026-12-04T06:29:19.020+00:00",
+    "suspicion": "2026-12-04T06:29:23.598+00:00",
+    "proposal": "2026-12-04T06:29:24.302+00:00",
+    "approval": "2026-12-04T06:29:27.595+00:00",
+    "graph_resume_requested": "2026-12-04T06:29:27.619+00:00",
+    "watch_recovered": "2026-12-04T06:29:47.488+00:00",
+    "independent_both_routes_three_200": "2026-12-04T06:29:47.083+00:00"
+  },
+  "vm_timeline_utc": {
+    "fallback_armed": "2026-12-04T06:29:16.625+00:00",
+    "db_stop_requested": "2026-12-04T06:29:16.626+00:00",
+    "db_stopped": "2026-12-04T06:29:16.990+00:00",
+    "dispatch": "2026-12-04T06:29:35.020+00:00",
+    "returned": "2026-12-04T06:29:35.534+00:00"
+  },
+  "elapsed_s": {
+    "watch_first_503_to_suspicion": 4.779,
+    "watch_first_503_to_proposal": 5.483,
+    "watch_first_503_to_recovered": 28.669,
+    "independent_first_503_to_three_200_both_routes": 28.063,
+    "vm_db_stopped_to_approved_dispatch": 18.03,
+    "vm_approved_dispatch_to_return": 0.514,
+    "vm_db_stopped_to_fallback_start": null
+  },
+  "local_test_counts": {
+    "diagnosis": 10,
+    "watch": 16,
+    "approvals": 14,
+    "recovery": 10,
+    "recovery_graph": 14
+  },
+  "prior_rule_at_actual_detection_cutoff": {
+    "as_of_utc": "2026-12-04T06:29:23.598+00:00",
+    "diagnosis": "db_dependency_suspected",
+    "recent_statuses": {
+      "live": [
+        200,
+        200,
+        200
+      ],
+      "ready": [
+        503,
+        503,
+        503
+      ],
+      "list": [
+        503,
+        503,
+        503
+      ]
+    }
+  },
+  "ssh_events": [
+    {
+      "kind": "ssh_evidence_unavailable",
+      "at_pc_utc": "2026-12-04T06:29:34.963+00:00",
+      "error": "TimeoutExpired"
+    },
+    {
+      "kind": "ssh_evidence_restored",
+      "at_pc_utc": "2026-12-04T06:29:35.866+00:00",
+      "error": null
+    }
+  ]
+}

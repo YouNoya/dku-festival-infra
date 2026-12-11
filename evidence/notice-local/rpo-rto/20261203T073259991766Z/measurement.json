@@ -1,0 +1,54 @@
+{
+  "verified": true,
+  "scope": "local PostgreSQL logical restore, single run",
+  "isolation": {
+    "source": {
+      "network_none": true,
+      "fresh_volume": true,
+      "cleaned": true
+    },
+    "target": {
+      "network_none": true,
+      "fresh_volume": true,
+      "cleaned": true,
+      "empty_schema_before_restore": true
+    }
+  },
+  "notices": {
+    "fixture_a_id": 1,
+    "fixture_b_id": 2,
+    "source_at_backup_count": 1,
+    "source_at_fault_count": 2,
+    "restored_count": 1,
+    "a_readable_and_matches": true,
+    "b_readable": false,
+    "not_restored_count": 1
+  },
+  "measurements": {
+    "rpo_s": 0.951422,
+    "rpo_bounds_s": [
+      0.88198,
+      1.020863
+    ],
+    "rto_s": 6.820204,
+    "target_prepare_s": 5.044358,
+    "archive_stage_s": 0.442829,
+    "pg_restore_s": 0.314795,
+    "sql_verification_s": 1.018222
+  },
+  "backup_data_reference_at_utc": "2026-12-03T07:33:06.585152+00:00",
+  "clock": "PC perf_counter_ns, UTC display anchored once at run start",
+  "events_utc": {
+    "a_commit_acknowledged": "2026-12-03T07:33:06.119760+00:00",
+    "snapshot_requested": "2026-12-03T07:33:06.515710+00:00",
+    "snapshot_confirmed": "2026-12-03T07:33:06.654593+00:00",
+    "backup_completed": "2026-12-03T07:33:06.953791+00:00",
+    "b_commit_acknowledged": "2026-12-03T07:33:07.189551+00:00",
+    "b_read_confirmed": "2026-12-03T07:33:07.536570+00:00",
+    "failure_declared": "2026-12-03T07:33:07.536573+00:00",
+    "target_ready": "2026-12-03T07:33:12.580931+00:00",
+    "restore_started": "2026-12-03T07:33:13.023760+00:00",
+    "restore_finished": "2026-12-03T07:33:13.338555+00:00",
+    "recovery_verified": "2026-12-03T07:33:14.356777+00:00"
+  }
+}

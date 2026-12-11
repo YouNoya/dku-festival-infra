@@ -1,0 +1,36 @@
+name: infra-notices
+
+services:
+  api:
+    build: ./notice-api
+    ports:
+      - "127.0.0.1:${NOTICES_PORT:-18080}:8000"
+    environment:
+      PGHOST: db
+      PGDATABASE: notices
+      PGUSER: notices
+      NOTICES_DB_POOL_SIZE: "${NOTICES_DB_POOL_SIZE:-4}"
+      PGPASSWORD: ${NOTICES_DB_PASSWORD:?Set NOTICES_DB_PASSWORD via .env.notices}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+
+  db:
+    image: postgres:17.11
+    environment:
+      POSTGRES_DB: notices
+      POSTGRES_USER: notices
+      POSTGRES_PASSWORD: ${NOTICES_DB_PASSWORD:?Set NOTICES_DB_PASSWORD via .env.notices}
+    volumes:
+      - notices_data:/var/lib/postgresql/data
+      - ./notice-api/schema.sql:/docker-entrypoint-initdb.d/01-notices.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "notices", "-d", "notices"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+volumes:
+  notices_data:

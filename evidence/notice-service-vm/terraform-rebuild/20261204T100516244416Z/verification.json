@@ -1,0 +1,503 @@
+{
+  "started_utc": "2026-12-04T10:05:16.244416+00:00",
+  "verified": true,
+  "commands": [
+    {
+      "stage": "preflight",
+      "exit_code": 0
+    },
+    {
+      "stage": "init",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "init",
+        "-input=false",
+        "-no-color",
+        "-plugin-dir=<service-source>\\.terraform\\providers"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 1.437
+    },
+    {
+      "stage": "fmt",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "fmt",
+        "-check",
+        "-recursive",
+        "-no-color"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.148
+    },
+    {
+      "stage": "validate",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "validate",
+        "-json"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.653
+    },
+    {
+      "stage": "initial-create-plan",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "plan",
+        "-input=false",
+        "-no-color",
+        "-var-file=<trial-local>\\trial.tfvars.json",
+        "-out=<trial-local>\\initial-create.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.924
+    },
+    {
+      "stage": "initial-create-plan-review",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "show",
+        "-json",
+        "<trial-local>\\initial-create.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.411,
+      "action": "create",
+      "creates": 1,
+      "updates": 0,
+      "deletes": 0,
+      "only_trial_vm": true
+    },
+    {
+      "stage": "initial-create-apply",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "apply",
+        "-input=false",
+        "-no-color",
+        "<trial-local>\\initial-create.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 22.321
+    },
+    {
+      "stage": "state-list",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "state",
+        "list"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.188
+    },
+    {
+      "stage": "state-outputs",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "output",
+        "-json"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.175
+    },
+    {
+      "stage": "initial-create-ssh",
+      "exit_code": 0
+    },
+    {
+      "stage": "initial-create-cloud-init",
+      "exit_code": 0
+    },
+    {
+      "stage": "initial-create-deploy",
+      "exit_code": 0
+    },
+    {
+      "stage": "initial-create-api-verify",
+      "exit_code": 0
+    },
+    {
+      "stage": "state-list",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "state",
+        "list"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.165
+    },
+    {
+      "stage": "state-outputs",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "output",
+        "-json"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.176
+    },
+    {
+      "stage": "initial-delete-plan",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "plan",
+        "-input=false",
+        "-no-color",
+        "-var-file=<trial-local>\\trial.tfvars.json",
+        "-out=<trial-local>\\initial-delete.tfplan",
+        "-destroy"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 1.188
+    },
+    {
+      "stage": "initial-delete-plan-review",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "show",
+        "-json",
+        "<trial-local>\\initial-delete.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.478,
+      "action": "delete",
+      "creates": 0,
+      "updates": 0,
+      "deletes": 1,
+      "only_trial_vm": true
+    },
+    {
+      "stage": "initial-delete-apply",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "apply",
+        "-input=false",
+        "-no-color",
+        "<trial-local>\\initial-delete.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 15.916
+    },
+    {
+      "stage": "state-list",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "state",
+        "list"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.19
+    },
+    {
+      "stage": "state-list",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "state",
+        "list"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.208
+    },
+    {
+      "stage": "recreate-plan",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "plan",
+        "-input=false",
+        "-no-color",
+        "-var-file=<trial-local>\\trial.tfvars.json",
+        "-out=<trial-local>\\recreate.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.866
+    },
+    {
+      "stage": "recreate-plan-review",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "show",
+        "-json",
+        "<trial-local>\\recreate.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.393,
+      "action": "create",
+      "creates": 1,
+      "updates": 0,
+      "deletes": 0,
+      "only_trial_vm": true
+    },
+    {
+      "stage": "recreate-apply",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "apply",
+        "-input=false",
+        "-no-color",
+        "<trial-local>\\recreate.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 22.32
+    },
+    {
+      "stage": "state-list",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "state",
+        "list"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.186
+    },
+    {
+      "stage": "state-outputs",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "output",
+        "-json"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.195
+    },
+    {
+      "stage": "recreate-ssh",
+      "exit_code": 0
+    },
+    {
+      "stage": "recreate-cloud-init",
+      "exit_code": 0
+    },
+    {
+      "stage": "recreate-deploy",
+      "exit_code": 0
+    },
+    {
+      "stage": "recreate-api-verify",
+      "exit_code": 0
+    },
+    {
+      "stage": "state-list",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "state",
+        "list"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.19
+    },
+    {
+      "stage": "state-outputs",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "output",
+        "-json"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.174
+    },
+    {
+      "stage": "final-delete-plan",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "plan",
+        "-input=false",
+        "-no-color",
+        "-var-file=<trial-local>\\trial.tfvars.json",
+        "-out=<trial-local>\\final-delete.tfplan",
+        "-destroy"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 1.143
+    },
+    {
+      "stage": "final-delete-plan-review",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "show",
+        "-json",
+        "<trial-local>\\final-delete.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.431,
+      "action": "delete",
+      "creates": 0,
+      "updates": 0,
+      "deletes": 1,
+      "only_trial_vm": true
+    },
+    {
+      "stage": "final-delete-apply",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "apply",
+        "-input=false",
+        "-no-color",
+        "<trial-local>\\final-delete.tfplan"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 15.985
+    },
+    {
+      "stage": "state-list",
+      "command": [
+        "terraform",
+        "-chdir=<trial-config>",
+        "state",
+        "list"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.186
+    }
+  ],
+  "cycles": [
+    {
+      "stage": "initial-create",
+      "running": true,
+      "root_volumes": 1,
+      "ssh_guest_identity_match": true,
+      "cloud_init_completed": true,
+      "api": {
+        "app_version": "0.2.0",
+        "db_pool_size": 4,
+        "version_status": 200,
+        "create_status": 201,
+        "list_status": 200,
+        "detail_status": 200,
+        "list_and_detail_match": true,
+        "live_status": 200,
+        "ready_status": 200,
+        "db_host_ports": 0,
+        "persisted_after_api_restart": true
+      },
+      "request_id_matches_log": true
+    },
+    {
+      "stage": "recreate",
+      "running": true,
+      "root_volumes": 1,
+      "ssh_guest_identity_match": true,
+      "cloud_init_completed": true,
+      "api": {
+        "app_version": "0.2.0",
+        "db_pool_size": 4,
+        "version_status": 200,
+        "create_status": 201,
+        "list_status": 200,
+        "detail_status": 200,
+        "list_and_detail_match": true,
+        "live_status": 200,
+        "ready_status": 200,
+        "db_host_ports": 0,
+        "persisted_after_api_restart": true
+      },
+      "request_id_matches_log": true
+    }
+  ],
+  "isolated_state": true,
+  "expected_resources": {
+    "vm": 1,
+    "root_gib": 20
+  },
+  "preflight": {
+    "quota_available": {
+      "vmavailable": 4,
+      "cpuavailable": 4,
+      "memoryavailable": 8192,
+      "volumeavailable": 4,
+      "primarystorageavailable": 40
+    },
+    "vm_count": 4,
+    "volume_count": 4,
+    "basic_vm": "Running",
+    "failover_vms": {
+      "api-a": "Running",
+      "api-b": "Running",
+      "gateway": "Running"
+    },
+    "basic_http": {
+      "live": 200,
+      "ready": 200,
+      "version": 200,
+      "list": 200
+    },
+    "failover_http": {
+      "live": 200,
+      "ready": 200,
+      "version": 200,
+      "list": 200
+    }
+  },
+  "copied_terraform_sha256": {
+    "main.tf": "d72741c636b4bb30885542b68b42d278b920e011a045f1390c8f1566ca3e9a77",
+    "variables.tf": "1dc6cb09ba38dc3d3e6f712812f6f187c08e74254a3e6217e8dd3b3e2a6aed7e",
+    "versions.tf": "e86b6d58eda0e84579c653c2cd7aec068dc37ae019eef451b18065c20a45eeed",
+    "outputs.tf": "3cb0bb4d0ccb6f661866d9ecbdc557639adc53b2d9302289f6431c185ad86688",
+    "cloud-init.yaml.tftpl": "e725f65926f2e682351c727a0b2f9a40e1e0d6589222a6d4c51e5a1e03f3f23d",
+    ".terraform.lock.hcl": "f0d8a761294ca1e56867c575bbc57e53d5345efef94a1dbc9fc7f146670df66d"
+  },
+  "initial-delete": {
+    "state_resource_count": 0,
+    "trial_vm_remaining": 0,
+    "trial_root_remaining": 0,
+    "account_vm_count": 4,
+    "account_volume_count": 4
+  },
+  "identity_comparison": {
+    "same_vm": false,
+    "same_root_volume": false
+  },
+  "final-delete": {
+    "state_resource_count": 0,
+    "trial_vm_remaining": 0,
+    "trial_root_remaining": 0,
+    "account_vm_count": 4,
+    "account_volume_count": 4
+  },
+  "final_protected": {
+    "basic_vm": "Running",
+    "failover_vms": {
+      "api-a": "Running",
+      "api-b": "Running",
+      "gateway": "Running"
+    },
+    "basic_http": {
+      "live": 200,
+      "ready": 200,
+      "version": 200,
+      "list": 200
+    },
+    "failover_http": {
+      "live": 200,
+      "ready": 200,
+      "version": 200,
+      "list": 200
+    }
+  },
+  "finished_utc": "2026-12-04T10:12:49.938629+00:00"
+}

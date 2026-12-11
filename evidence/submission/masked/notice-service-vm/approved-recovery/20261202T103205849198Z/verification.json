@@ -1,0 +1,374 @@
+{
+  "started_at_utc": "2026-12-02T10:32:05.849198+00:00",
+  "verified": true,
+  "container_before": {
+    "api": {
+      "id": "[CONTAINER-03]",
+      "state": "running",
+      "started_at": "2026-12-01T11:51:09.351253623Z",
+      "health": "healthy",
+      "volumes": []
+    },
+    "db": {
+      "id": "[CONTAINER-02]",
+      "state": "running",
+      "started_at": "2026-12-02T07:57:33.81778734Z",
+      "health": "healthy",
+      "volumes": [
+        "infra-notices_notices_data"
+      ]
+    }
+  },
+  "vm_unit": "notice-approved-drill-d4fbb84f670b",
+  "timer_preflight_passed": true,
+  "vm_events": {
+    "fallback_armed": "2026-12-02T10:32:16.305+00:00",
+    "db_stop_requested": "2026-12-02T10:32:16.307+00:00",
+    "db_stopped": "2026-12-02T10:32:16.722+00:00"
+  },
+  "proposal_id": "2e49a121ba0e481ebf1a62dbcdb80f80",
+  "approval": {
+    "changed": true,
+    "proposal": {
+      "id": "2e49a121ba0e481ebf1a62dbcdb80f80",
+      "vm": "infra-notices-vm",
+      "service": "db",
+      "action": "start_postgresql",
+      "detected_at": "2026-12-02T10:32:19.192+00:00",
+      "confirmed_at": "2026-12-02T10:32:19.730+00:00",
+      "recovered_at": null,
+      "status": "approved",
+      "decision": {
+        "outcome": "approved",
+        "operator": "과제 검증",
+        "at": "2026-12-02T10:32:20.206+00:00"
+      },
+      "evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "bca4bf0e-e493-49c8-9e01-c28f7d8e83f9",
+          "observed_at": "2026-12-02T10:32:18.623+00:00",
+          "vm_log": {
+            "timestamp": "2026-12-02T10:32:18.605+00:00",
+            "request_id": "bca4bf0e-e493-49c8-9e01-c28f7d8e83f9",
+            "method": "GET",
+            "path": "/health/live",
+            "status_code": 200,
+            "duration_ms": 1.199
+          }
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "087b9f9b-0ab9-46d6-9476-98dbc1fe0e75",
+          "observed_at": "2026-12-02T10:32:18.593+00:00",
+          "vm_log": {
+            "timestamp": "2026-12-02T10:32:18.577+00:00",
+            "request_id": "087b9f9b-0ab9-46d6-9476-98dbc1fe0e75",
+            "method": "GET",
+            "path": "/health/ready",
+            "status_code": 503,
+            "duration_ms": 4.585
+          }
+        },
+        "list": {
+          "status": 503,
+          "request_id": "85f79b83-13b2-4502-8f8a-42dc440368c9",
+          "observed_at": "2026-12-02T10:32:19.149+00:00",
+          "vm_log": {
+            "timestamp": "2026-12-02T10:32:19.134+00:00",
+            "request_id": "85f79b83-13b2-4502-8f8a-42dc440368c9",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 503,
+            "duration_ms": 8.675
+          }
+        },
+        "db": {
+          "state": "exited",
+          "health": "unhealthy",
+          "db_sampled_at_vm_utc": "2026-12-02T10:32:19.607+00:00",
+          "ssh_received_at_pc_utc": "2026-12-02T10:32:19.730+00:00"
+        }
+      }
+    }
+  },
+  "result": {
+    "reason": "executed",
+    "db_before": {
+      "id": "[CONTAINER-02]",
+      "state": "exited",
+      "finished_at": "2026-12-02T10:32:16.507846598Z",
+      "started_at": "2026-12-02T07:57:33.81778734Z",
+      "health": "unhealthy"
+    },
+    "proposal": {
+      "id": "2e49a121ba0e481ebf1a62dbcdb80f80",
+      "vm": "infra-notices-vm",
+      "service": "db",
+      "action": "start_postgresql",
+      "detected_at": "2026-12-02T10:32:19.192+00:00",
+      "confirmed_at": "2026-12-02T10:32:19.730+00:00",
+      "recovered_at": "2026-12-02T10:32:25.378+00:00",
+      "status": "closed",
+      "decision": {
+        "outcome": "approved",
+        "operator": "과제 검증",
+        "at": "2026-12-02T10:32:20.206+00:00"
+      },
+      "evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "bca4bf0e-e493-49c8-9e01-c28f7d8e83f9",
+          "observed_at": "2026-12-02T10:32:18.623+00:00",
+          "vm_log": {
+            "timestamp": "2026-12-02T10:32:18.605+00:00",
+            "request_id": "bca4bf0e-e493-49c8-9e01-c28f7d8e83f9",
+            "method": "GET",
+            "path": "/health/live",
+            "status_code": 200,
+            "duration_ms": 1.199
+          }
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "087b9f9b-0ab9-46d6-9476-98dbc1fe0e75",
+          "observed_at": "2026-12-02T10:32:18.593+00:00",
+          "vm_log": {
+            "timestamp": "2026-12-02T10:32:18.577+00:00",
+            "request_id": "087b9f9b-0ab9-46d6-9476-98dbc1fe0e75",
+            "method": "GET",
+            "path": "/health/ready",
+            "status_code": 503,
+            "duration_ms": 4.585
+          }
+        },
+        "list": {
+          "status": 503,
+          "request_id": "85f79b83-13b2-4502-8f8a-42dc440368c9",
+          "observed_at": "2026-12-02T10:32:19.149+00:00",
+          "vm_log": {
+            "timestamp": "2026-12-02T10:32:19.134+00:00",
+            "request_id": "85f79b83-13b2-4502-8f8a-42dc440368c9",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 503,
+            "duration_ms": 8.675
+          }
+        },
+        "db": {
+          "state": "exited",
+          "health": "unhealthy",
+          "db_sampled_at_vm_utc": "2026-12-02T10:32:19.607+00:00",
+          "ssh_received_at_pc_utc": "2026-12-02T10:32:19.730+00:00"
+        }
+      }
+    },
+    "execution": {
+      "proposal_id": "2e49a121ba0e481ebf1a62dbcdb80f80",
+      "execution_id": "74269ed262b844e5b9f6860001465270",
+      "claimed_at": "2026-12-02T10:32:21.007+00:00",
+      "container_id": "[CONTAINER-02]",
+      "command_status": "succeeded",
+      "command_at": "2026-12-02T10:32:22.117+00:00",
+      "command_detail": "started",
+      "verification_status": "verified",
+      "verified_at": "2026-12-02T10:32:26.835+00:00",
+      "verification": {
+        "verified": true,
+        "consecutive_http_200": 3,
+        "observed": [
+          {
+            "live": {
+              "started_at_utc": "2026-12-02T10:32:23.300+00:00",
+              "status": 200,
+              "request_id": "6e75ed8a-bbc1-4bcf-a772-6ce5c678c5e1",
+              "error": null,
+              "response_bytes": 18,
+              "client_ms": 47.976
+            },
+            "ready": {
+              "started_at_utc": "2026-12-02T10:32:23.349+00:00",
+              "status": 200,
+              "request_id": "f8f319ab-3973-4709-85bc-f1fd488e8ec1",
+              "error": null,
+              "response_bytes": 18,
+              "client_ms": 108.516
+            },
+            "list": {
+              "started_at_utc": "2026-12-02T10:32:23.457+00:00",
+              "status": 200,
+              "request_id": "785cba47-4fb4-428b-b8aa-04767d9974ca",
+              "error": null,
+              "response_bytes": 209,
+              "client_ms": 132.35
+            }
+          },
+          {
+            "live": {
+              "started_at_utc": "2026-12-02T10:32:24.590+00:00",
+              "status": 200,
+              "request_id": "7f60320a-ab33-4848-b1d8-ae8d4d722c11",
+              "error": null,
+              "response_bytes": 18,
+              "client_ms": 62.685
+            },
+            "ready": {
+              "started_at_utc": "2026-12-02T10:32:24.649+00:00",
+              "status": 200,
+              "request_id": "f26c150b-90fb-42a3-b661-c075e657574e",
+              "error": null,
+              "response_bytes": 18,
+              "client_ms": 130.994
+            },
+            "list": {
+              "started_at_utc": "2026-12-02T10:32:24.778+00:00",
+              "status": 200,
+              "request_id": "34f79902-15ac-405f-b7e0-28b359f2a2b3",
+              "error": null,
+              "response_bytes": 209,
+              "client_ms": 124.529
+            }
+          },
+          {
+            "live": {
+              "started_at_utc": "2026-12-02T10:32:25.909+00:00",
+              "status": 200,
+              "request_id": "b8a23f31-e16b-4cf9-857e-001fbd201cf2",
+              "error": null,
+              "response_bytes": 18,
+              "client_ms": 41.653
+            },
+            "ready": {
+              "started_at_utc": "2026-12-02T10:32:25.950+00:00",
+              "status": 200,
+              "request_id": "3309b67c-ba27-45dd-8465-da37b8cd5f34",
+              "error": null,
+              "response_bytes": 18,
+              "client_ms": 121.309
+            },
+            "list": {
+              "started_at_utc": "2026-12-02T10:32:26.072+00:00",
+              "status": 200,
+              "request_id": "5900076c-1275-442a-9f40-519fb4337ad0",
+              "error": null,
+              "response_bytes": 209,
+              "client_ms": 141.9
+            }
+          }
+        ],
+        "db": {
+          "id": "[CONTAINER-02]",
+          "state": "running",
+          "finished_at": "2026-12-02T10:32:16.507846598Z",
+          "started_at": "2026-12-02T10:32:21.759499243Z",
+          "health": "healthy"
+        },
+        "notice": {
+          "id": 1,
+          "status": 200,
+          "request_id": "ad76f692-5695-4b1a-998c-d32b607558d9",
+          "matches_verification_notice": true
+        }
+      }
+    }
+  },
+  "duplicate": {
+    "reason": "existing_execution",
+    "execution_id": "74269ed262b844e5b9f6860001465270"
+  },
+  "watch_recovered_at": "2026-12-02T10:32:25.378+00:00",
+  "proposal_final": {
+    "id": "2e49a121ba0e481ebf1a62dbcdb80f80",
+    "vm": "infra-notices-vm",
+    "service": "db",
+    "action": "start_postgresql",
+    "detected_at": "2026-12-02T10:32:19.192+00:00",
+    "confirmed_at": "2026-12-02T10:32:19.730+00:00",
+    "recovered_at": "2026-12-02T10:32:25.378+00:00",
+    "status": "closed",
+    "decision": {
+      "outcome": "approved",
+      "operator": "과제 검증",
+      "at": "2026-12-02T10:32:20.206+00:00"
+    },
+    "evidence": {
+      "live": {
+        "status": 200,
+        "request_id": "bca4bf0e-e493-49c8-9e01-c28f7d8e83f9",
+        "observed_at": "2026-12-02T10:32:18.623+00:00",
+        "vm_log": {
+          "timestamp": "2026-12-02T10:32:18.605+00:00",
+          "request_id": "bca4bf0e-e493-49c8-9e01-c28f7d8e83f9",
+          "method": "GET",
+          "path": "/health/live",
+          "status_code": 200,
+          "duration_ms": 1.199
+        }
+      },
+      "ready": {
+        "status": 503,
+        "request_id": "087b9f9b-0ab9-46d6-9476-98dbc1fe0e75",
+        "observed_at": "2026-12-02T10:32:18.593+00:00",
+        "vm_log": {
+          "timestamp": "2026-12-02T10:32:18.577+00:00",
+          "request_id": "087b9f9b-0ab9-46d6-9476-98dbc1fe0e75",
+          "method": "GET",
+          "path": "/health/ready",
+          "status_code": 503,
+          "duration_ms": 4.585
+        }
+      },
+      "list": {
+        "status": 503,
+        "request_id": "85f79b83-13b2-4502-8f8a-42dc440368c9",
+        "observed_at": "2026-12-02T10:32:19.149+00:00",
+        "vm_log": {
+          "timestamp": "2026-12-02T10:32:19.134+00:00",
+          "request_id": "85f79b83-13b2-4502-8f8a-42dc440368c9",
+          "method": "GET",
+          "path": "/notices",
+          "status_code": 503,
+          "duration_ms": 8.675
+        }
+      },
+      "db": {
+        "state": "exited",
+        "health": "unhealthy",
+        "db_sampled_at_vm_utc": "2026-12-02T10:32:19.607+00:00",
+        "ssh_received_at_pc_utc": "2026-12-02T10:32:19.730+00:00"
+      }
+    }
+  },
+  "container_after": {
+    "api": {
+      "id": "[CONTAINER-03]",
+      "state": "running",
+      "started_at": "2026-12-01T11:51:09.351253623Z",
+      "health": "healthy",
+      "volumes": []
+    },
+    "db": {
+      "id": "[CONTAINER-02]",
+      "state": "running",
+      "started_at": "2026-12-02T10:32:21.759499243Z",
+      "health": "healthy",
+      "volumes": [
+        "infra-notices_notices_data"
+      ]
+    }
+  },
+  "notice": {
+    "id": 1,
+    "status": 200,
+    "same_as_before": true
+  },
+  "source": {
+    "executor_markers": [
+      "execution=74269ed262b844e5b9f6860001465270 dispatch",
+      "execution=74269ed262b844e5b9f6860001465270 returned"
+    ],
+    "fallback_markers": [],
+    "fallback_timer_state_before_disarm": "active"
+  },
+  "fallback_disarmed_after_health_check": true
+}

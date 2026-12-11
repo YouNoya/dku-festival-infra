@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="단국대학교 축제 공지 기말과제 시연. 공연장 변경, 입장과 셔틀 안내를 조회합니다.">
+  <title>단국대학교 축제 공지</title>
+  <link rel="stylesheet" href="/festival/assets/festival.css">
+  <script src="/festival/assets/festival.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#board">공지로 이동</a>
+  <header class="topbar">
+    <div class="wrap bar-content">
+      <a class="identity" href="/festival" data-nav>
+        <span class="stage-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>축제 현장 안내</span>
+      </a>
+      <span class="demo-label">기말과제 시연</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">단국대학교<br>축제 공지</h1>
+        <p>공연 장소 변경, 입장 대기줄, 셔틀 안내를 확인하세요.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-orbit"></span>
+        <span class="art-orbit art-orbit-inner"></span>
+        <span class="art-glow"></span>
+        <span class="art-beam art-beam-left"></span>
+        <span class="art-beam art-beam-right"></span>
+        <span class="art-stage">
+          <span class="art-screen"></span>
+          <span class="art-column"></span>
+          <span class="art-column art-column-right"></span>
+          <span class="art-deck"></span>
+        </span>
+        <span class="art-star art-star-one"></span>
+        <span class="art-star art-star-two"></span>
+      </div>
+    </section>
+
+    <section id="board" aria-labelledby="board-title">
+      <div class="board-heading">
+        <div>
+          <h2 id="board-title" tabindex="-1">최신 공지</h2>
+          <p id="board-meta" hidden></p>
+        </div>
+        <a id="back-link" class="quiet-button" href="/festival" data-nav hidden>목록으로</a>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite">
+        <span class="loading-indicator" aria-hidden="true"></span>
+        <div>
+          <p id="feedback-title">공지를 불러오는 중</p>
+          <p id="feedback-message"></p>
+        </div>
+        <button class="quiet-button" id="retry" type="button" hidden>다시 시도</button>
+      </div>
+
+      <div id="list-view" hidden>
+        <a class="featured" id="featured" href="/festival" data-nav hidden>
+          <span class="flag" aria-hidden="true">!</span>
+          <div class="featured-copy">
+            <p class="featured-label">긴급 공지</p>
+            <h3 id="featured-title"></h3>
+            <p id="featured-excerpt"></p>
+            <time id="featured-time"></time>
+          </div>
+          <span class="read-action">상세 보기</span>
+        </a>
+        <ul class="notice-list" id="notice-list" aria-label="공지 목록"></ul>
+        <nav id="pagination" class="pagination" aria-label="공지 페이지" hidden>
+          <a id="previous-page" class="quiet-button" data-nav>이전 페이지</a>
+          <span id="page-indicator"></span>
+          <a id="next-page" class="quiet-button" data-nav>다음 페이지</a>
+        </nav>
+      </div>
+
+      <article id="detail-view" aria-labelledby="notice-title" hidden>
+        <div class="detail-header">
+          <span id="detail-urgent" class="urgent-tag" hidden>긴급 공지</span>
+          <h3 id="notice-title" tabindex="-1"></h3>
+          <p class="detail-date">등록 <time id="notice-time"></time></p>
+        </div>
+        <p class="notice-body" id="notice-body"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>인프라 설계 및 구축 기말과제 · 실습용 공지</span>
+    <span>등록 시각은 한국 표준시(KST)</span>
+  </footer>
+</body>
+</html>

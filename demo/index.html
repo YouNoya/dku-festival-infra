@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="공지 API의 실제 S1 장애 감지와 승인 복구 기록을 단계별로 보는 시연입니다.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>공지 서비스 장애 대응 시연</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#timeline">타임라인으로 이동</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>공지 서비스 운영 시연</span>
+      </div>
+      <a class="evidence-link" href="./assets/s1-recovery.png" target="_blank" rel="noopener">
+        <span class="document-icon" aria-hidden="true"></span>실측 증빙 보기
+      </a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-main">
+        <p class="record-label"><span aria-hidden="true"></span>저장된 실측 기록</p>
+        <h1 id="page-title">공지 서비스 장애 대응 시연</h1>
+        <p class="intro-copy">PostgreSQL 중단을 감지하고, 운영자 승인으로 공지 조회를 복구한 과정을 살펴봅니다.</p>
+        <div class="replay-controls">
+          <button type="button" class="primary-button" id="play" disabled>
+            <span class="player-icon" aria-hidden="true"></span><span id="play-label">S1 실험 재생</span>
+          </button>
+          <p class="replay-hint" id="replay-hint">단계를 선택해 해당 시점의 근거를 확인하세요.</p>
+        </div>
+      </div>
+      <aside class="run-meta" aria-label="실험 정보">
+        <span class="run-scenario">S1 · 승인 기반 복구</span>
+        <p id="run-date"></p>
+        <span class="run-zone">한국 표준시 (KST)</span>
+      </aside>
+    </section>
+
+    <p id="load-error" class="load-error" role="alert" hidden></p>
+
+    <div class="workspace">
+      <section class="surface timeline" id="timeline" aria-labelledby="timeline-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="timeline-title">장애 대응 타임라인</h2>
+            <p>감지부터 기존 공지 조회까지</p>
+          </div>
+          <span class="step-count" id="step-count" aria-label="선택한 단계"></span>
+        </div>
+        <div class="timeline-body">
+          <ol class="step-list" id="step-list" aria-label="S1 실험 단계"></ol>
+          <div class="detail" id="stage-detail" aria-live="polite" aria-atomic="true">
+            <div class="clock-row"><span id="phase-clock" class="clock"></span><time id="phase-time"></time></div>
+            <h3 id="detail-heading">실측 기록을 불러오는 중</h3>
+            <p id="detail-text" class="detail-copy"></p>
+            <dl id="phase-facts" class="facts"></dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface status-panel" aria-labelledby="status-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="status-title">공지 서비스 상태</h2>
+            <p id="status-caption">선택한 단계의 관측 근거</p>
+          </div>
+        </div>
+        <div class="status-body">
+          <p class="state-pill" id="service-state"></p>
+          <dl class="health-list">
+            <div><dt>앱 응답<code>/health/live</code></dt><dd class="http-code" id="live-code">—</dd></div>
+            <div><dt>준비 상태<code>/health/ready</code></dt><dd class="http-code" id="ready-code">—</dd></div>
+            <div><dt>공지 목록<code>/notices</code></dt><dd class="http-code" id="list-code">—</dd></div>
+          </dl>
+          <p class="notice-result" id="notice-result"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="metrics" aria-labelledby="metrics-title">
+      <h2 id="metrics-title">해당 회차 실측 결과</h2>
+      <div class="metric-grid">
+        <article class="surface metric recovery-metric">
+          <h3>두 조회 경로 회복</h3>
+          <p class="metric-value"><span id="recovery-duration">—</span><span class="metric-unit">초</span></p>
+          <p>PC 독립 관측 첫 503부터 준비 상태·목록 각각 연속 세 번 200까지</p>
+          <p class="measure-range" id="measure-range"></p>
+        </article>
+        <article class="surface metric">
+          <h3>승인 경로 DB 시작</h3>
+          <p class="metric-value"><span id="approved-starts">—</span><span class="metric-unit">건</span></p>
+          <p id="fallback-result"></p>
+        </article>
+        <article class="surface metric">
+          <h3>중복 재개의 추가 호출</h3>
+          <p class="metric-value"><span id="duplicate-starts">—</span><span class="metric-unit">건</span></p>
+          <p>재개 후 동일 실행 ID 반환, VM 저널에서 추가 시작 호출 없음</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">인프라 설계 및 구축 기말과제 · 단계별 재생 · 시간은 실측 KST</footer>
+</body>
+</html>

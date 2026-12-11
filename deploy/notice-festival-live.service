@@ -1,0 +1,23 @@
+[Unit]
+Description=Public festival connection to the base Solid Cloud API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=notice-festival-live
+Environment=HOME=/var/lib/notice-festival-live
+LoadCredential=sync-token:/etc/notice-review-sync/token
+ExecStart=/usr/bin/python3 -B -s -E /usr/local/lib/notice-festival-live/serve_festival_public.py
+Restart=on-failure
+RestartSec=180
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

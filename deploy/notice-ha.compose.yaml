@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:17.11
+    network_mode: host
+    command: ["postgres", "-c", "port=25432", "-c", "listen_addresses=127.0.0.1"]
+    env_file: .ha.env
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./init-repl.sh:/docker-entrypoint-initdb.d/00-repl.sh:ro
+      - ./notice-api/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "25432", "-U", "notices"]
+      interval: 2s
+      timeout: 1s
+      retries: 20
+  api:
+    build: ./notice-api
+    network_mode: host
+    command: ["python", "-m", "uvicorn", "app:app", "--host", "127.0.0.1", "--port", "18080", "--no-access-log"]
+    environment:
+      PGHOST: "127.0.0.1"
+      PGPORT: "25432"
+      PGDATABASE: notices
+      PGUSER: notices
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Required}
+      PGTARGETSESSIONATTRS: read-write
+      NOTICES_DB_POOL_SIZE: "4"
+volumes:
+  data:
+    name: ${HA_DATA_VOLUME:?Required}

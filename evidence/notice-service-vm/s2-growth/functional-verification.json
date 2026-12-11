@@ -1,0 +1,23 @@
+{
+  "live": 200,
+  "ready": 200,
+  "old_notice_1_status": 200,
+  "created_fixture_id": 2,
+  "post_status": 201,
+  "detail_status": 200,
+  "list_status": 200,
+  "payloads_match": true,
+  "post_vm_log": {
+    "timestamp": "2026-12-02T11:06:22.879+00:00",
+    "request_id": "d353a064-484b-4ac9-94a4-39777cc3a0df",
+    "method": "POST",
+    "path": "/notices",
+    "status_code": 201,
+    "duration_ms": 36.847
+  },
+  "watch_smoke": {
+    "healthy_all_http_200": true,
+    "proposal_count": 0,
+    "evidence": "evidence/notice-service-vm/s2-growth/watch-smoke.jsonl"
+  }
+}

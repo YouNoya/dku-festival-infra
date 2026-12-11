@@ -1,0 +1,2156 @@
+{
+  "started_at_utc": "2026-12-01T12:04:30.785+00:00",
+  "release": {
+    "recorded_version": "0.1.0",
+    "recorded_deployed_at_utc": "2026-12-01T11:49:18Z",
+    "record_source": "docs/NOTICE_VM.md"
+  },
+  "conditions": {
+    "method": "GET",
+    "path": "/notices?page=1&page_size=20",
+    "interval_s": 0.5,
+    "count_per_round": 40,
+    "round_count": 3,
+    "socket_timeout_s": 3,
+    "warmup_per_round": 3,
+    "concurrency": 1,
+    "http_connection": "new per request",
+    "percentile_method": "nearest rank",
+    "port": 18083,
+    "reused_tunnel": false,
+    "existing_tunnel_probe_vm_log": null
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "health_before": {
+        "live": {
+          "started_at_utc": "2026-12-01T12:04:31.701+00:00",
+          "status": 200,
+          "request_id": "5331c28c-0ab5-4330-baac-a5d0b923969c",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 211.438
+        },
+        "ready": {
+          "started_at_utc": "2026-12-01T12:04:31.913+00:00",
+          "status": 200,
+          "request_id": "3d0e223b-b965-4178-b7b0-b31f7e90dd5d",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 125.776
+        }
+      },
+      "health_after": {
+        "live": {
+          "started_at_utc": "2026-12-01T12:04:53.452+00:00",
+          "status": 200,
+          "request_id": "429a2163-e417-4b7e-941f-3ed301c65f2c",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 127.703
+        },
+        "ready": {
+          "started_at_utc": "2026-12-01T12:04:53.585+00:00",
+          "status": 200,
+          "request_id": "2a15d1df-8b57-4053-a5fc-9aedbf413ca4",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 153.879
+        }
+      },
+      "samples": [
+        {
+          "started_at_utc": "2026-12-01T12:04:33.893+00:00",
+          "status": 200,
+          "request_id": "21ae4feb-e713-49ae-84e0-f5389bf5fcda",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 30.266,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:34.139+00:00",
+            "request_id": "21ae4feb-e713-49ae-84e0-f5389bf5fcda",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.606
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:34.394+00:00",
+          "status": 200,
+          "request_id": "893fadce-e4e3-4762-bd94-483b13c20d57",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 32.814,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:34.639+00:00",
+            "request_id": "893fadce-e4e3-4762-bd94-483b13c20d57",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.879
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:34.894+00:00",
+          "status": 200,
+          "request_id": "a03bcf8c-2948-4d8b-91e3-0a30a411d8da",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 106.726,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:35.153+00:00",
+            "request_id": "a03bcf8c-2948-4d8b-91e3-0a30a411d8da",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.164
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:35.394+00:00",
+          "status": 200,
+          "request_id": "96d2611c-ac62-436e-853f-a3b27fea4ad9",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 49.624,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:35.643+00:00",
+            "request_id": "96d2611c-ac62-436e-853f-a3b27fea4ad9",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.631
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:35.895+00:00",
+          "status": 200,
+          "request_id": "eb33ee7a-7168-4271-b247-8fe2f3f3aae8",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 50.287,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:36.145+00:00",
+            "request_id": "eb33ee7a-7168-4271-b247-8fe2f3f3aae8",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 22.52
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:36.395+00:00",
+          "status": 200,
+          "request_id": "baa443ee-c7d7-4b43-9d43-4dd5b25031f3",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 100.994,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:36.657+00:00",
+            "request_id": "baa443ee-c7d7-4b43-9d43-4dd5b25031f3",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 22.866
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:36.896+00:00",
+          "status": 200,
+          "request_id": "86279201-5587-4509-8098-96c8a6917c17",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 51.506,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:37.159+00:00",
+            "request_id": "86279201-5587-4509-8098-96c8a6917c17",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.176
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:37.396+00:00",
+          "status": 200,
+          "request_id": "797dc827-51f6-4df4-a141-253ce8315577",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 41.604,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:37.644+00:00",
+            "request_id": "797dc827-51f6-4df4-a141-253ce8315577",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.152
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:37.896+00:00",
+          "status": 200,
+          "request_id": "3c34fcac-ef97-4728-8500-9562da164856",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 307.776,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:38.416+00:00",
+            "request_id": "3c34fcac-ef97-4728-8500-9562da164856",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.612
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:38.397+00:00",
+          "status": 200,
+          "request_id": "98d0095d-3bae-4f6c-b015-68f238bb60b3",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 57.822,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:38.658+00:00",
+            "request_id": "98d0095d-3bae-4f6c-b015-68f238bb60b3",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.398
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:38.898+00:00",
+          "status": 200,
+          "request_id": "c1510b01-3d53-4ccf-ab4d-7ceab2778874",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 208.02,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:39.275+00:00",
+            "request_id": "c1510b01-3d53-4ccf-ab4d-7ceab2778874",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.975
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:39.399+00:00",
+          "status": 200,
+          "request_id": "9d2901d3-6960-4cc1-9dc7-6e6bb7159a95",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 243.658,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:39.687+00:00",
+            "request_id": "9d2901d3-6960-4cc1-9dc7-6e6bb7159a95",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.19
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:39.899+00:00",
+          "status": 200,
+          "request_id": "ba8ee984-31f6-4697-b5a5-8cd6a287ec82",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 45.8,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:40.158+00:00",
+            "request_id": "ba8ee984-31f6-4697-b5a5-8cd6a287ec82",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.12
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:40.400+00:00",
+          "status": 200,
+          "request_id": "1e9a2810-fbc8-499b-b5a0-c88a5318cc04",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 46.388,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:40.655+00:00",
+            "request_id": "1e9a2810-fbc8-499b-b5a0-c88a5318cc04",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.793
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:40.900+00:00",
+          "status": 200,
+          "request_id": "3aaa7485-1c77-45d6-9d2b-a29fdb9da7dd",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 149.246,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:41.250+00:00",
+            "request_id": "3aaa7485-1c77-45d6-9d2b-a29fdb9da7dd",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.371
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:41.402+00:00",
+          "status": 200,
+          "request_id": "e143ca71-a5a9-4d1d-8eb0-8a05bd80959d",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 40.956,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:41.655+00:00",
+            "request_id": "e143ca71-a5a9-4d1d-8eb0-8a05bd80959d",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.385
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:41.902+00:00",
+          "status": 200,
+          "request_id": "4b47c0fb-49d5-47a5-b708-138731ee0b2f",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 167.973,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:42.211+00:00",
+            "request_id": "4b47c0fb-49d5-47a5-b708-138731ee0b2f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 23.535
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:42.403+00:00",
+          "status": 200,
+          "request_id": "f70078de-2c36-4b04-9f63-a99d3c90ad3a",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 143.307,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:42.714+00:00",
+            "request_id": "f70078de-2c36-4b04-9f63-a99d3c90ad3a",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.364
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:42.903+00:00",
+          "status": 200,
+          "request_id": "d4cf178e-d032-4572-aeb5-65dad1f19b8b",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 95.674,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:43.181+00:00",
+            "request_id": "d4cf178e-d032-4572-aeb5-65dad1f19b8b",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.682
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:43.404+00:00",
+          "status": 200,
+          "request_id": "a69f8ee4-771b-4f55-a2e8-b2a1fe2f107f",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 52.564,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:43.661+00:00",
+            "request_id": "a69f8ee4-771b-4f55-a2e8-b2a1fe2f107f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.046
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:43.904+00:00",
+          "status": 200,
+          "request_id": "aa2e43fd-f9f6-46a0-a7e9-ae809d9ad140",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 74.032,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:44.161+00:00",
+            "request_id": "aa2e43fd-f9f6-46a0-a7e9-ae809d9ad140",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.569
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:44.405+00:00",
+          "status": 200,
+          "request_id": "fb664169-7bca-42a2-a9e1-6760d77250b6",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 90.397,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:44.654+00:00",
+            "request_id": "fb664169-7bca-42a2-a9e1-6760d77250b6",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 21.65
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:44.905+00:00",
+          "status": 200,
+          "request_id": "41311394-4b03-4cdc-89ab-9e2db1a456b9",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 58.121,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:45.156+00:00",
+            "request_id": "41311394-4b03-4cdc-89ab-9e2db1a456b9",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.529
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:45.405+00:00",
+          "status": 200,
+          "request_id": "8b7d3f41-fb1f-401d-a2f0-0fbe409eaca2",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 50.95,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:45.666+00:00",
+            "request_id": "8b7d3f41-fb1f-401d-a2f0-0fbe409eaca2",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.122
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:45.906+00:00",
+          "status": 200,
+          "request_id": "68c33829-d26d-44b1-9c4e-e7bf6fed7c0e",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 53.27,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:46.158+00:00",
+            "request_id": "68c33829-d26d-44b1-9c4e-e7bf6fed7c0e",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.611
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:46.406+00:00",
+          "status": 200,
+          "request_id": "e6c2de3f-068d-47ba-aeb2-119650f477f2",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 49.681,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:46.663+00:00",
+            "request_id": "e6c2de3f-068d-47ba-aeb2-119650f477f2",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.1
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:46.906+00:00",
+          "status": 200,
+          "request_id": "b13c7e15-24e2-404c-8c63-0e89021bedd3",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 38.306,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:47.156+00:00",
+            "request_id": "b13c7e15-24e2-404c-8c63-0e89021bedd3",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.214
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:47.407+00:00",
+          "status": 200,
+          "request_id": "d1823128-7863-41eb-9787-66c66b7538c7",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 122.334,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:47.660+00:00",
+            "request_id": "d1823128-7863-41eb-9787-66c66b7538c7",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 20.569
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:47.907+00:00",
+          "status": 200,
+          "request_id": "566da23a-358b-4a11-8c45-413a8c330339",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 89.088,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:48.203+00:00",
+            "request_id": "566da23a-358b-4a11-8c45-413a8c330339",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.943
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:48.408+00:00",
+          "status": 200,
+          "request_id": "bc8d5ae1-dcf1-494b-81f9-f5a5e1762b7f",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 30.679,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:48.650+00:00",
+            "request_id": "bc8d5ae1-dcf1-494b-81f9-f5a5e1762b7f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.72
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:48.908+00:00",
+          "status": 200,
+          "request_id": "ccfedaf9-80c8-450c-92ce-fc9d92077cce",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 52.687,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:49.171+00:00",
+            "request_id": "ccfedaf9-80c8-450c-92ce-fc9d92077cce",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.257
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:49.409+00:00",
+          "status": 200,
+          "request_id": "eed0c5fd-ce02-4be6-9a21-03ac2a824bec",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 264.63,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:49.804+00:00",
+            "request_id": "eed0c5fd-ce02-4be6-9a21-03ac2a824bec",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.657
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:49.909+00:00",
+          "status": 200,
+          "request_id": "17eaea08-35b3-4cea-959a-be6aefac1ed7",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 94.896,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:50.195+00:00",
+            "request_id": "17eaea08-35b3-4cea-959a-be6aefac1ed7",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.25
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:50.410+00:00",
+          "status": 200,
+          "request_id": "0d16c50e-1ddf-43d2-a7b8-993d3b5f9dfc",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 80.671,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:50.664+00:00",
+            "request_id": "0d16c50e-1ddf-43d2-a7b8-993d3b5f9dfc",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.788
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:50.910+00:00",
+          "status": 200,
+          "request_id": "6554cfe4-a50e-45e7-a47d-e7b73d42170d",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 60.837,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:51.180+00:00",
+            "request_id": "6554cfe4-a50e-45e7-a47d-e7b73d42170d",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.786
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:51.411+00:00",
+          "status": 200,
+          "request_id": "49c41134-6bb7-4a20-987c-e272d71e6642",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 41.529,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:51.660+00:00",
+            "request_id": "49c41134-6bb7-4a20-987c-e272d71e6642",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.52
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:51.911+00:00",
+          "status": 200,
+          "request_id": "e2456745-13d2-43e7-97fd-3e30c93c8604",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 90.834,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:52.213+00:00",
+            "request_id": "e2456745-13d2-43e7-97fd-3e30c93c8604",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.522
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:52.412+00:00",
+          "status": 200,
+          "request_id": "c61367f5-e773-4400-adca-8b03c5e1d0cf",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 48.653,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:52.670+00:00",
+            "request_id": "c61367f5-e773-4400-adca-8b03c5e1d0cf",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.798
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:52.912+00:00",
+          "status": 200,
+          "request_id": "df55911e-b8ab-4da0-905d-2afd7e3962c6",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 83.176,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:53.164+00:00",
+            "request_id": "df55911e-b8ab-4da0-905d-2afd7e3962c6",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 43.564
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:53.412+00:00",
+          "status": 200,
+          "request_id": "f48379a2-57e8-45c2-a12f-7d41b5421526",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 51.2,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:53.661+00:00",
+            "request_id": "f48379a2-57e8-45c2-a12f-7d41b5421526",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.65
+          }
+        }
+      ],
+      "summary": {
+        "total": 40,
+        "http_200_complete": 40,
+        "success_rate_pct": 100.0,
+        "http_non_200": 0,
+        "timeouts": 0,
+        "other_errors": 0,
+        "client_ms": {
+          "p50": 57.822,
+          "p95": 243.658
+        },
+        "vm_ms": {
+          "p50": 12.122,
+          "p95": 22.866
+        },
+        "matched_logs": 40
+      }
+    },
+    {
+      "round": 2,
+      "health_before": {
+        "live": {
+          "started_at_utc": "2026-12-01T12:04:53.745+00:00",
+          "status": 200,
+          "request_id": "8915f846-95a7-425d-b802-2cbcde34db2f",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 484.927
+        },
+        "ready": {
+          "started_at_utc": "2026-12-01T12:04:54.218+00:00",
+          "status": 200,
+          "request_id": "dca8864b-5b07-47be-b86b-c87ab23a1409",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 82.811
+        }
+      },
+      "health_after": {
+        "live": {
+          "started_at_utc": "2026-12-01T12:05:15.572+00:00",
+          "status": 200,
+          "request_id": "9e60a8c6-b50f-4dd6-8ac0-647e13fb7d88",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 99.063
+        },
+        "ready": {
+          "started_at_utc": "2026-12-01T12:05:15.677+00:00",
+          "status": 200,
+          "request_id": "8568825a-432b-427d-8d0a-21a1b5cff3c6",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 107.215
+        }
+      },
+      "samples": [
+        {
+          "started_at_utc": "2026-12-01T12:04:56.029+00:00",
+          "status": 200,
+          "request_id": "3c8934c7-c771-43bb-b2ea-40ea851d0ff7",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 29.661,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:56.266+00:00",
+            "request_id": "3c8934c7-c771-43bb-b2ea-40ea851d0ff7",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.339
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:56.529+00:00",
+          "status": 200,
+          "request_id": "6d17db22-f623-4020-b834-46aa0ae5aaa5",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 194.623,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:56.828+00:00",
+            "request_id": "6d17db22-f623-4020-b834-46aa0ae5aaa5",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.684
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:57.029+00:00",
+          "status": 200,
+          "request_id": "f63bc1e5-ebd1-4d7e-a682-61c6b25bf585",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 42.385,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:57.277+00:00",
+            "request_id": "f63bc1e5-ebd1-4d7e-a682-61c6b25bf585",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.084
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:57.530+00:00",
+          "status": 200,
+          "request_id": "61ab4d2a-2833-4da4-935f-5becce05b7b2",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 34.624,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:57.774+00:00",
+            "request_id": "61ab4d2a-2833-4da4-935f-5becce05b7b2",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.493
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:58.031+00:00",
+          "status": 200,
+          "request_id": "36cc1568-b6a2-4276-ab05-644d8fb3b2a3",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 29.287,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:58.269+00:00",
+            "request_id": "36cc1568-b6a2-4276-ab05-644d8fb3b2a3",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.423
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:58.531+00:00",
+          "status": 200,
+          "request_id": "ce4a431f-cd10-4b50-a313-8a97089a5fc8",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 80.727,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:58.781+00:00",
+            "request_id": "ce4a431f-cd10-4b50-a313-8a97089a5fc8",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 22.014
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:59.032+00:00",
+          "status": 200,
+          "request_id": "3b840e1e-92ac-4395-810e-8001e9adb7fb",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 45.385,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:59.278+00:00",
+            "request_id": "3b840e1e-92ac-4395-810e-8001e9adb7fb",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.832
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:04:59.533+00:00",
+          "status": 200,
+          "request_id": "5f981b4a-3f3b-4f4f-a191-4d6351aedfe1",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 35.834,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:04:59.777+00:00",
+            "request_id": "5f981b4a-3f3b-4f4f-a191-4d6351aedfe1",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.983
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:00.034+00:00",
+          "status": 200,
+          "request_id": "827e89a4-3f2f-4069-9f33-5748ca07dc53",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 54.926,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:00.276+00:00",
+            "request_id": "827e89a4-3f2f-4069-9f33-5748ca07dc53",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 13.724
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:00.534+00:00",
+          "status": 200,
+          "request_id": "265b8444-741b-4952-846c-01ae457b1afd",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 39.24,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:00.781+00:00",
+            "request_id": "265b8444-741b-4952-846c-01ae457b1afd",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.128
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:01.035+00:00",
+          "status": 200,
+          "request_id": "46e19dc7-3d04-47a1-bede-5742540b3ee7",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 41.097,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:01.283+00:00",
+            "request_id": "46e19dc7-3d04-47a1-bede-5742540b3ee7",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.28
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:01.536+00:00",
+          "status": 200,
+          "request_id": "e9fed313-9569-4e32-acf6-4e91e1edbe1a",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 52.382,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:01.787+00:00",
+            "request_id": "e9fed313-9569-4e32-acf6-4e91e1edbe1a",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.227
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:02.036+00:00",
+          "status": 200,
+          "request_id": "afe4909c-b48e-4f29-9233-9d7db0dd20a6",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 37.49,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:02.281+00:00",
+            "request_id": "afe4909c-b48e-4f29-9233-9d7db0dd20a6",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.641
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:02.537+00:00",
+          "status": 200,
+          "request_id": "8ed3ce56-4dcd-4d28-b95c-806e68cc5698",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 32.341,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:02.775+00:00",
+            "request_id": "8ed3ce56-4dcd-4d28-b95c-806e68cc5698",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 13.651
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:03.037+00:00",
+          "status": 200,
+          "request_id": "fe5fef4a-634a-4048-8b24-42f6bc09b5a6",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 33.372,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:03.278+00:00",
+            "request_id": "fe5fef4a-634a-4048-8b24-42f6bc09b5a6",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.591
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:03.537+00:00",
+          "status": 200,
+          "request_id": "2913fba0-e6d5-4383-a0f4-d4cbea0f5c6c",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 69.115,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:03.780+00:00",
+            "request_id": "2913fba0-e6d5-4383-a0f4-d4cbea0f5c6c",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 24.723
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:04.038+00:00",
+          "status": 200,
+          "request_id": "51da8611-5440-4c0b-86fb-45ea03e9cb6c",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 80.254,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:04.276+00:00",
+            "request_id": "51da8611-5440-4c0b-86fb-45ea03e9cb6c",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 23.926
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:04.538+00:00",
+          "status": 200,
+          "request_id": "fbf1a8d5-1dd0-432e-b369-dff6afbc06dc",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 37.466,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:04.782+00:00",
+            "request_id": "fbf1a8d5-1dd0-432e-b369-dff6afbc06dc",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.875
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:05.039+00:00",
+          "status": 200,
+          "request_id": "8a8335bc-8439-4bde-86a0-449d710814b3",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 30.521,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:05.274+00:00",
+            "request_id": "8a8335bc-8439-4bde-86a0-449d710814b3",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.97
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:05.539+00:00",
+          "status": 200,
+          "request_id": "b7ffcbe7-ff01-4e17-9a34-a5667f78a3d1",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 24.402,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:05.771+00:00",
+            "request_id": "b7ffcbe7-ff01-4e17-9a34-a5667f78a3d1",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.157
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:06.040+00:00",
+          "status": 200,
+          "request_id": "c315d7d6-27ae-41e8-a7bc-c028a6083baa",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 42.616,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:06.289+00:00",
+            "request_id": "c315d7d6-27ae-41e8-a7bc-c028a6083baa",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.566
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:06.540+00:00",
+          "status": 200,
+          "request_id": "f2823254-0f1e-4020-9bbe-0b4d6deaf544",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 31.99,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:06.779+00:00",
+            "request_id": "f2823254-0f1e-4020-9bbe-0b4d6deaf544",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.021
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:07.040+00:00",
+          "status": 200,
+          "request_id": "d793c9d0-2eff-4c69-951f-593e3d053b02",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 44.832,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:07.284+00:00",
+            "request_id": "d793c9d0-2eff-4c69-951f-593e3d053b02",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.578
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:07.541+00:00",
+          "status": 200,
+          "request_id": "083700fd-12bf-469a-a7c8-411b6d15b178",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 37.465,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:07.782+00:00",
+            "request_id": "083700fd-12bf-469a-a7c8-411b6d15b178",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.447
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:08.041+00:00",
+          "status": 200,
+          "request_id": "c4d1283c-3113-4ab6-b1d0-900d6ea04504",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 37.313,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:08.285+00:00",
+            "request_id": "c4d1283c-3113-4ab6-b1d0-900d6ea04504",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.459
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:08.542+00:00",
+          "status": 200,
+          "request_id": "6e235591-57e4-40a9-99e6-825994d86066",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 53.492,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:08.795+00:00",
+            "request_id": "6e235591-57e4-40a9-99e6-825994d86066",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.212
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:09.042+00:00",
+          "status": 200,
+          "request_id": "b5462fbf-a3bc-4d2c-9f19-13524706f0ef",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 40.744,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:09.290+00:00",
+            "request_id": "b5462fbf-a3bc-4d2c-9f19-13524706f0ef",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.58
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:09.542+00:00",
+          "status": 200,
+          "request_id": "fd6a308c-0246-401e-8d28-ca1266a9f800",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 297.433,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:10.017+00:00",
+            "request_id": "fd6a308c-0246-401e-8d28-ca1266a9f800",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 23.895
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:10.043+00:00",
+          "status": 200,
+          "request_id": "369065d4-8f18-47d4-b5cc-a985a046d8c0",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 30.163,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:10.278+00:00",
+            "request_id": "369065d4-8f18-47d4-b5cc-a985a046d8c0",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.921
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:10.544+00:00",
+          "status": 200,
+          "request_id": "4dfbc14d-c3a6-46ff-ba38-f25bfa9fc0d1",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 44.629,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:10.791+00:00",
+            "request_id": "4dfbc14d-c3a6-46ff-ba38-f25bfa9fc0d1",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.247
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:11.044+00:00",
+          "status": 200,
+          "request_id": "b998ec45-5cd1-441a-ad75-b458b0f1a190",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 44.849,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:11.294+00:00",
+            "request_id": "b998ec45-5cd1-441a-ad75-b458b0f1a190",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.033
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:11.545+00:00",
+          "status": 200,
+          "request_id": "4e550041-8410-4d84-ac8e-960befcc4db6",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 28.766,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:11.778+00:00",
+            "request_id": "4e550041-8410-4d84-ac8e-960befcc4db6",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.953
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:12.045+00:00",
+          "status": 200,
+          "request_id": "c09ba56e-dccf-4048-a083-b20ec9d20d91",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 32.567,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:12.283+00:00",
+            "request_id": "c09ba56e-dccf-4048-a083-b20ec9d20d91",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.416
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:12.546+00:00",
+          "status": 200,
+          "request_id": "d09cfb99-ad5d-450e-a689-1def30d01b86",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 40.194,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:12.784+00:00",
+            "request_id": "d09cfb99-ad5d-450e-a689-1def30d01b86",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.757
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:13.046+00:00",
+          "status": 200,
+          "request_id": "cfe2f725-8aed-42d8-a1ed-a8b90480d6e1",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 59.344,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:13.291+00:00",
+            "request_id": "cfe2f725-8aed-42d8-a1ed-a8b90480d6e1",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.123
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:13.546+00:00",
+          "status": 200,
+          "request_id": "2d4f8de7-58c6-4067-868c-d679c0217daf",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 40.738,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:13.783+00:00",
+            "request_id": "2d4f8de7-58c6-4067-868c-d679c0217daf",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.995
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:14.047+00:00",
+          "status": 200,
+          "request_id": "42c06301-79aa-4259-971d-106e6aafcf4e",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 47.752,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:14.288+00:00",
+            "request_id": "42c06301-79aa-4259-971d-106e6aafcf4e",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 19.409
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:14.548+00:00",
+          "status": 200,
+          "request_id": "908c6d5c-693c-49c9-a637-f3467a2f94df",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 35.212,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:14.787+00:00",
+            "request_id": "908c6d5c-693c-49c9-a637-f3467a2f94df",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.749
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:15.048+00:00",
+          "status": 200,
+          "request_id": "9e05a0d4-bd03-4460-9f00-1fc38f3f38c5",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 89.071,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:15.287+00:00",
+            "request_id": "9e05a0d4-bd03-4460-9f00-1fc38f3f38c5",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 23.796
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:15.549+00:00",
+          "status": 200,
+          "request_id": "f63748d9-89e3-4c09-90e2-c91ed80674fa",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 28.423,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:15.781+00:00",
+            "request_id": "f63748d9-89e3-4c09-90e2-c91ed80674fa",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.753
+          }
+        }
+      ],
+      "summary": {
+        "total": 40,
+        "http_200_complete": 40,
+        "success_rate_pct": 100.0,
+        "http_non_200": 0,
+        "timeouts": 0,
+        "other_errors": 0,
+        "client_ms": {
+          "p50": 40.194,
+          "p95": 89.071
+        },
+        "vm_ms": {
+          "p50": 11.753,
+          "p95": 23.895
+        },
+        "matched_logs": 40
+      }
+    },
+    {
+      "round": 3,
+      "health_before": {
+        "live": {
+          "started_at_utc": "2026-12-01T12:05:15.775+00:00",
+          "status": 200,
+          "request_id": "7da45a7d-9453-4dc1-b709-dad60ae1b9b5",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 126.86
+        },
+        "ready": {
+          "started_at_utc": "2026-12-01T12:05:15.911+00:00",
+          "status": 200,
+          "request_id": "d2adba65-8591-416e-a56f-6c905fc5e74a",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 125.683
+        }
+      },
+      "health_after": {
+        "live": {
+          "started_at_utc": "2026-12-01T12:05:37.363+00:00",
+          "status": 200,
+          "request_id": "02055317-2b15-41d5-bbc1-101ed6bed597",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 104.336
+        },
+        "ready": {
+          "started_at_utc": "2026-12-01T12:05:37.467+00:00",
+          "status": 200,
+          "request_id": "8eeb3f9f-dc57-4aa0-b443-b07873ea2649",
+          "error": null,
+          "response_bytes": 18,
+          "client_ms": 116.265
+        }
+      },
+      "samples": [
+        {
+          "started_at_utc": "2026-12-01T12:05:17.793+00:00",
+          "status": 200,
+          "request_id": "82c5aaa6-4e57-4f66-9acc-52be24eec414",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 41.511,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:18.038+00:00",
+            "request_id": "82c5aaa6-4e57-4f66-9acc-52be24eec414",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.305
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:18.293+00:00",
+          "status": 200,
+          "request_id": "4da33137-e570-4eec-b248-ec59fc1146f9",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 40.426,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:18.529+00:00",
+            "request_id": "4da33137-e570-4eec-b248-ec59fc1146f9",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 19.989
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:18.794+00:00",
+          "status": 200,
+          "request_id": "6a7ee52d-6ad8-4722-80f7-60432f776391",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 62.113,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:19.044+00:00",
+            "request_id": "6a7ee52d-6ad8-4722-80f7-60432f776391",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.621
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:19.294+00:00",
+          "status": 200,
+          "request_id": "721e63b5-94f8-4a9f-8ede-0e7406a70ebd",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 49.339,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:19.547+00:00",
+            "request_id": "721e63b5-94f8-4a9f-8ede-0e7406a70ebd",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.011
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:19.794+00:00",
+          "status": 200,
+          "request_id": "58a2ff1b-2dca-4d4f-a00d-b7adebc29c3a",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 79.773,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:20.039+00:00",
+            "request_id": "58a2ff1b-2dca-4d4f-a00d-b7adebc29c3a",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.576
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:20.295+00:00",
+          "status": 200,
+          "request_id": "a56a4ce3-81e2-412d-8a73-13b6af74c2cb",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 100.167,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:20.560+00:00",
+            "request_id": "a56a4ce3-81e2-412d-8a73-13b6af74c2cb",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 24.092
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:20.796+00:00",
+          "status": 200,
+          "request_id": "941e6fe0-6d1a-409d-a46c-dde4b1f4fbb8",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 58.18,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:21.036+00:00",
+            "request_id": "941e6fe0-6d1a-409d-a46c-dde4b1f4fbb8",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.122
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:21.296+00:00",
+          "status": 200,
+          "request_id": "73054293-01fb-4b88-b2f1-996c59b083b0",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 85.151,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:21.548+00:00",
+            "request_id": "73054293-01fb-4b88-b2f1-996c59b083b0",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 13.144
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:21.796+00:00",
+          "status": 200,
+          "request_id": "47bc3685-d135-474c-ae53-d1fd1b312c3b",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 116.942,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:22.097+00:00",
+            "request_id": "47bc3685-d135-474c-ae53-d1fd1b312c3b",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.458
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:22.297+00:00",
+          "status": 200,
+          "request_id": "320cc159-e221-46ee-896d-f80cb74bb5d5",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 96.543,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:22.559+00:00",
+            "request_id": "320cc159-e221-46ee-896d-f80cb74bb5d5",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.923
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:22.798+00:00",
+          "status": 200,
+          "request_id": "6ce8c44a-5faf-4c8f-b06a-4bf1f7201309",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 28.543,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:23.029+00:00",
+            "request_id": "6ce8c44a-5faf-4c8f-b06a-4bf1f7201309",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.178
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:23.298+00:00",
+          "status": 200,
+          "request_id": "c0decd23-b870-467e-a188-e32cddee1806",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 28.467,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:23.529+00:00",
+            "request_id": "c0decd23-b870-467e-a188-e32cddee1806",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.986
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:23.799+00:00",
+          "status": 200,
+          "request_id": "de3f6f46-fa3b-489a-9ee9-a7960528b10c",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 36.151,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:24.040+00:00",
+            "request_id": "de3f6f46-fa3b-489a-9ee9-a7960528b10c",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.328
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:24.300+00:00",
+          "status": 200,
+          "request_id": "cc7e0b80-2984-43df-823c-2b8a6b366aae",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 96.237,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:24.544+00:00",
+            "request_id": "cc7e0b80-2984-43df-823c-2b8a6b366aae",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.077
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:24.800+00:00",
+          "status": 200,
+          "request_id": "e1fd81f4-5318-4979-abdb-847191aedfad",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 72.489,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:25.061+00:00",
+            "request_id": "e1fd81f4-5318-4979-abdb-847191aedfad",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.254
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:25.301+00:00",
+          "status": 200,
+          "request_id": "024d1570-085a-45c9-9ea9-30d61e28b66e",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 51.369,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:25.547+00:00",
+            "request_id": "024d1570-085a-45c9-9ea9-30d61e28b66e",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.074
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:25.802+00:00",
+          "status": 200,
+          "request_id": "96199be6-93c8-4b15-91a4-74113983ec7c",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 97.775,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:26.050+00:00",
+            "request_id": "96199be6-93c8-4b15-91a4-74113983ec7c",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 22.0
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:26.302+00:00",
+          "status": 200,
+          "request_id": "b372ecce-5f83-4086-8470-98baf4602322",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 58.113,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:26.559+00:00",
+            "request_id": "b372ecce-5f83-4086-8470-98baf4602322",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.571
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:26.802+00:00",
+          "status": 200,
+          "request_id": "264634ea-f566-4344-8503-e941ce6fde56",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 78.962,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:27.058+00:00",
+            "request_id": "264634ea-f566-4344-8503-e941ce6fde56",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 19.594
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:27.303+00:00",
+          "status": 200,
+          "request_id": "f50f49ca-0dd8-4e4a-b649-0aaadda3a2dd",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 43.362,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:27.550+00:00",
+            "request_id": "f50f49ca-0dd8-4e4a-b649-0aaadda3a2dd",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.388
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:27.804+00:00",
+          "status": 200,
+          "request_id": "ff8e831c-d18f-488a-b307-048e68a4277e",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 32.338,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:28.038+00:00",
+            "request_id": "ff8e831c-d18f-488a-b307-048e68a4277e",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.783
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:28.304+00:00",
+          "status": 200,
+          "request_id": "b6546021-7281-4c5d-bfff-1990466948b1",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 47.021,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:28.553+00:00",
+            "request_id": "b6546021-7281-4c5d-bfff-1990466948b1",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.84
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:28.804+00:00",
+          "status": 200,
+          "request_id": "b4d18a29-d23b-4791-a1b6-d66537f59228",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 96.067,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:29.071+00:00",
+            "request_id": "b4d18a29-d23b-4791-a1b6-d66537f59228",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.188
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:29.305+00:00",
+          "status": 200,
+          "request_id": "9ab84186-a618-4f50-9c39-019865017105",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 85.012,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:29.543+00:00",
+            "request_id": "9ab84186-a618-4f50-9c39-019865017105",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.591
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:29.806+00:00",
+          "status": 200,
+          "request_id": "03d35106-c4ec-4252-a0af-76de0b6c4c71",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 39.177,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:30.044+00:00",
+            "request_id": "03d35106-c4ec-4252-a0af-76de0b6c4c71",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.687
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:30.307+00:00",
+          "status": 200,
+          "request_id": "b9d80996-6c12-4720-baf1-1b8ba1f9bdd4",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 34.673,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:30.542+00:00",
+            "request_id": "b9d80996-6c12-4720-baf1-1b8ba1f9bdd4",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.324
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:30.808+00:00",
+          "status": 200,
+          "request_id": "4d622f6a-d5de-4661-a0de-e8f8744e7a55",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 74.997,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:31.077+00:00",
+            "request_id": "4d622f6a-d5de-4661-a0de-e8f8744e7a55",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.883
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:31.308+00:00",
+          "status": 200,
+          "request_id": "f869a1d9-7ebf-4264-9c22-a67de8e6b054",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 172.256,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:31.594+00:00",
+            "request_id": "f869a1d9-7ebf-4264-9c22-a67de8e6b054",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 26.225
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:31.809+00:00",
+          "status": 200,
+          "request_id": "dbeb3c36-b6ea-4f4e-818a-6e1c68661e29",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 38.75,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:32.050+00:00",
+            "request_id": "dbeb3c36-b6ea-4f4e-818a-6e1c68661e29",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.912
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:32.310+00:00",
+          "status": 200,
+          "request_id": "fcc88301-a216-426e-84ea-a4222be80e4e",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 38.845,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:32.545+00:00",
+            "request_id": "fcc88301-a216-426e-84ea-a4222be80e4e",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.253
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:32.810+00:00",
+          "status": 200,
+          "request_id": "194c8f03-b852-47f8-99fa-5e2165337247",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 32.884,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:33.044+00:00",
+            "request_id": "194c8f03-b852-47f8-99fa-5e2165337247",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.123
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:33.311+00:00",
+          "status": 200,
+          "request_id": "782a753a-d5ae-4551-8cde-179d08b1fcf9",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 30.654,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:33.545+00:00",
+            "request_id": "782a753a-d5ae-4551-8cde-179d08b1fcf9",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.077
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:33.811+00:00",
+          "status": 200,
+          "request_id": "f8a09b0e-3298-4928-85c2-c060dcaa329b",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 45.808,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:34.058+00:00",
+            "request_id": "f8a09b0e-3298-4928-85c2-c060dcaa329b",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.339
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:34.312+00:00",
+          "status": 200,
+          "request_id": "de6a6db5-36e7-4f27-82ef-76308ce9c450",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 33.143,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:34.545+00:00",
+            "request_id": "de6a6db5-36e7-4f27-82ef-76308ce9c450",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.329
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:34.812+00:00",
+          "status": 200,
+          "request_id": "262cfc88-b078-4bbd-b898-af7f273178f2",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 30.601,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:35.044+00:00",
+            "request_id": "262cfc88-b078-4bbd-b898-af7f273178f2",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 11.767
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:35.312+00:00",
+          "status": 200,
+          "request_id": "f962e90d-9716-49e9-a5bb-229cfe84b2da",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 85.019,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:35.557+00:00",
+            "request_id": "f962e90d-9716-49e9-a5bb-229cfe84b2da",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 20.902
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:35.813+00:00",
+          "status": 200,
+          "request_id": "cb6998ba-a967-40e5-bef2-0f4ab2b6b503",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 55.689,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:36.069+00:00",
+            "request_id": "cb6998ba-a967-40e5-bef2-0f4ab2b6b503",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.733
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:36.313+00:00",
+          "status": 200,
+          "request_id": "2220debf-e9b9-4d87-8bb8-80f97e27ff9c",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 74.647,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:36.572+00:00",
+            "request_id": "2220debf-e9b9-4d87-8bb8-80f97e27ff9c",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 10.983
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:36.814+00:00",
+          "status": 200,
+          "request_id": "bb46cc7e-6248-4bbb-933e-f1f28fa5686e",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 176.729,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:37.088+00:00",
+            "request_id": "bb46cc7e-6248-4bbb-933e-f1f28fa5686e",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 24.713
+          }
+        },
+        {
+          "started_at_utc": "2026-12-01T12:05:37.314+00:00",
+          "status": 200,
+          "request_id": "62a0e0eb-b443-4bb3-ae95-c9ebd7a69c69",
+          "error": null,
+          "response_bytes": 209,
+          "client_ms": 48.928,
+          "vm_log": {
+            "timestamp": "2026-12-01T12:05:37.564+00:00",
+            "request_id": "62a0e0eb-b443-4bb3-ae95-c9ebd7a69c69",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 200,
+            "duration_ms": 12.747
+          }
+        }
+      ],
+      "summary": {
+        "total": 40,
+        "http_200_complete": 40,
+        "success_rate_pct": 100.0,
+        "http_non_200": 0,
+        "timeouts": 0,
+        "other_errors": 0,
+        "client_ms": {
+          "p50": 51.369,
+          "p95": 116.942
+        },
+        "vm_ms": {
+          "p50": 11.923,
+          "p95": 24.092
+        },
+        "matched_logs": 40
+      }
+    }
+  ],
+  "version_before": {
+    "started_at_utc": "2026-12-01T12:04:30.785+00:00",
+    "status": 200,
+    "request_id": "2ac2ecd4-519e-44b9-be6e-adbd8bf97d3b",
+    "error": null,
+    "response_bytes": 19,
+    "client_ms": 618.778,
+    "version": "0.1.0"
+  },
+  "initial_health": {
+    "live": {
+      "started_at_utc": "2026-12-01T12:04:31.405+00:00",
+      "status": 200,
+      "request_id": "406dca5b-d346-4f3c-a9e0-fdb1fd5f38ea",
+      "error": null,
+      "response_bytes": 18,
+      "client_ms": 167.467
+    },
+    "ready": {
+      "started_at_utc": "2026-12-01T12:04:31.573+00:00",
+      "status": 200,
+      "request_id": "1cb72994-6636-4a66-b7e6-b977476bd76a",
+      "error": null,
+      "response_bytes": 18,
+      "client_ms": 130.144
+    }
+  },
+  "version_after": {
+    "started_at_utc": "2026-12-01T12:05:37.584+00:00",
+    "status": 200,
+    "request_id": "5d45fa9c-3ca8-4883-b247-23b459bac713",
+    "error": null,
+    "response_bytes": 19,
+    "client_ms": 124.957,
+    "version": "0.1.0"
+  },
+  "finished_at_utc": "2026-12-01T12:05:38.767+00:00"
+}

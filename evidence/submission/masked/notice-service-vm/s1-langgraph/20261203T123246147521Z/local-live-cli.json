@@ -1,0 +1,69 @@
+{
+  "mode": "isolated test of the live CLI with the remote backend replaced",
+  "paused": {
+    "thread_id": "dac87c3814f14f68b6197f561d908310",
+    "process_id": 32052,
+    "phase": "waiting_for_approval",
+    "interrupt_id": "91ab6136ec7f40e1880c7c6758873918",
+    "recovery_reason": null,
+    "command_result": null,
+    "proposal_status": "pending",
+    "decision": null,
+    "execution_id": null,
+    "verification_status": null
+  },
+  "restored": {
+    "thread_id": "dac87c3814f14f68b6197f561d908310",
+    "process_id": 684,
+    "phase": "waiting_for_approval",
+    "interrupt_id": "91ab6136ec7f40e1880c7c6758873918",
+    "recovery_reason": null,
+    "command_result": null,
+    "proposal_status": "pending",
+    "decision": null,
+    "execution_id": null,
+    "verification_status": null
+  },
+  "approved": {
+    "outcome": "approved",
+    "operator": "[OPERATOR-01]",
+    "at": "2026-12-03T12:39:10.310+00:00"
+  },
+  "resumed": {
+    "thread_id": "dac87c3814f14f68b6197f561d908310",
+    "process_id": 27308,
+    "phase": "completed",
+    "interrupt_id": null,
+    "recovery_reason": "executed",
+    "command_result": "succeeded",
+    "proposal_status": "approved",
+    "decision": {
+      "outcome": "approved",
+      "operator": "[OPERATOR-01]",
+      "at": "2026-12-03T12:39:10.310+00:00"
+    },
+    "execution_id": "6de1dd8b99294ee7bbc6b5d14a7fe10d",
+    "verification_status": "verified"
+  },
+  "repeated": {
+    "thread_id": "dac87c3814f14f68b6197f561d908310",
+    "process_id": 29176,
+    "phase": "completed",
+    "interrupt_id": null,
+    "recovery_reason": "executed",
+    "command_result": "succeeded",
+    "proposal_status": "approved",
+    "decision": {
+      "outcome": "approved",
+      "operator": "[OPERATOR-01]",
+      "at": "2026-12-03T12:39:10.310+00:00"
+    },
+    "execution_id": "6de1dd8b99294ee7bbc6b5d14a7fe10d",
+    "verification_status": "verified"
+  },
+  "mock_dispatches": [
+    {
+      "execution_id": "6de1dd8b99294ee7bbc6b5d14a7fe10d"
+    }
+  ]
+}

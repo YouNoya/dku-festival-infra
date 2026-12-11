@@ -1,0 +1,127 @@
+{
+  "verified": false,
+  "error": "RuntimeError",
+  "checks": {
+    "vm_host": "infra-notices-vm",
+    "version": "0.2.0",
+    "db_pool_size": 4,
+    "preflight_http": {
+      "version": 200,
+      "list": 200,
+      "live": 200,
+      "ready": 200
+    },
+    "final_http": {
+      "version": 200,
+      "list": 200,
+      "live": 200,
+      "ready": 200
+    },
+    "timer_preflight_passed": true,
+    "fallback_timer_armed_at_vm_utc": "2026-12-03T12:32:59.159+00:00",
+    "fallback_disarmed_after_health_check": false,
+    "proposal_id": null,
+    "before_process_id": null,
+    "after_process_id": null,
+    "resume_process_id": null,
+    "interrupt_id": null,
+    "same_pending_checkpoint": null,
+    "approval": null,
+    "execution_id": null,
+    "command_status": null,
+    "verification_status": null,
+    "duplicate_execution_id": null,
+    "duplicate_added_no_dispatch": null,
+    "actual_db_start_source": "vm_fallback_timer",
+    "approved_dispatches": 0,
+    "fallback_dispatches": 1,
+    "final_proposal_status": null,
+    "final_notice": {
+      "id": 1,
+      "status": 200,
+      "same_as_before": true
+    },
+    "final_health": {
+      "api": "healthy",
+      "db": "healthy"
+    },
+    "api_container_unchanged": true,
+    "db_volume_unchanged": true
+  },
+  "failure_stage": "wait_for_fresh_proposal",
+  "watch_events_observed": [
+    "session_started",
+    "tunnel_connected",
+    "healthy",
+    "session_finished"
+  ],
+  "confirmed_vm_stops": 1,
+  "cleanup_issue": "The fallback timer had already expired; the earlier harness attempted to stop its unloaded unit.",
+  "actual_langgraph_approval_or_execution": false,
+  "separate_local_cli_evidence": "local-live-cli.json",
+  "pc_events_utc": {
+    "first_503": "2026-12-03T12:33:01.562+00:00",
+    "diagnosis": null,
+    "proposal": null,
+    "approved": null,
+    "resume_requested": null,
+    "first_200": {
+      "list": "2026-12-03T12:34:02.189+00:00",
+      "ready": "2026-12-03T12:34:02.189+00:00"
+    },
+    "third_consecutive_200": {
+      "list": "2026-12-03T12:34:02.838+00:00",
+      "ready": "2026-12-03T12:34:03.263+00:00"
+    },
+    "watch_recovered": null
+  },
+  "vm_events_utc": {
+    "fallback_armed": "2026-12-03T12:32:59.159+00:00",
+    "db_stop_requested": "2026-12-03T12:32:59.161+00:00",
+    "db_stopped": "2026-12-03T12:32:59.665+00:00",
+    "NOTICE_FALLBACK_START": "2026-12-03T12:33:59.735+00:00",
+    "NOTICE_FALLBACK_RETURNED": "2026-12-03T12:34:00.157+00:00",
+    "approved_dispatches": [],
+    "approved_returns": []
+  },
+  "elapsed_seconds": {
+    "pc_first_503_to_diagnosis": null,
+    "pc_first_503_to_proposal": null,
+    "pc_first_503_to_both_routes_three_200": 61.701,
+    "pc_first_503_to_watch_recovered": null,
+    "vm_db_stopped_to_fallback_dispatch": 60.07,
+    "vm_db_stopped_to_approved_dispatch": null,
+    "vm_approved_dispatch_to_return": null
+  },
+  "probes": {
+    "intervals_s": {
+      "list": 0.5,
+      "live": 1.0,
+      "ready": 1.0
+    },
+    "counts": {
+      "list": {
+        "200": 13,
+        "503": 29
+      },
+      "live": {
+        "200": 68
+      },
+      "ready": {
+        "200": 8,
+        "503": 29
+      }
+    }
+  },
+  "local_test_counts": {
+    "diagnosis": 10,
+    "watch": 7,
+    "approvals": 14,
+    "recovery": 10,
+    "langgraph": 14
+  },
+  "prior_s1": {
+    "actual_db_start_count": 1,
+    "pc_first_503_to_both_routes_three_200_s": 15.357
+  }
+}

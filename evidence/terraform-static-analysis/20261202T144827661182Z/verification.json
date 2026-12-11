@@ -1,0 +1,67 @@
+{
+  "target": "terraform/notice-service",
+  "versions": [
+    "TFLint version 0.66.0",
+    "+ ruleset.terraform (0.17.0-bundled)"
+  ],
+  "preset": "recommended",
+  "official_release": "https://github.com/terraform-linters/tflint/releases/tag/v0.66.0",
+  "official_rules_reference": "https://github.com/terraform-linters/tflint-ruleset-terraform/blob/main/docs/rules/README.md",
+  "archive_sha256": "e3acd1d89c735ce6e09108c9277f26076ebeb385c1f77a73c1cbf1826ed626a7",
+  "matches_official_published_checksum": true,
+  "tflint_command": "tflint --config=.tflint.hcl --format=json --no-color",
+  "recommended_rules_listed_in_official_docs": [
+    "terraform_deprecated_index",
+    "terraform_deprecated_interpolation",
+    "terraform_deprecated_lookup",
+    "terraform_empty_list_equality",
+    "terraform_json_syntax",
+    "terraform_map_duplicate_keys",
+    "terraform_module_pinned_source",
+    "terraform_module_version",
+    "terraform_required_providers",
+    "terraform_required_version",
+    "terraform_typed_variables",
+    "terraform_unused_declarations",
+    "terraform_workspace_remote"
+  ],
+  "scan_inputs_sha256": {
+    "main.tf": "dc3098ad9e05db766bdd9676884c77295183aa46bfb53189a5a8c59c219f9cfd",
+    "outputs.tf": "3cb0bb4d0ccb6f661866d9ecbdc557639adc53b2d9302289f6431c185ad86688",
+    "variables.tf": "7dd54a29373c48f8c4b03b72687910f9f464b32e2402efe67bf00cd20d0cde6c",
+    "versions.tf": "e86b6d58eda0e84579c653c2cd7aec068dc37ae019eef451b18065c20a45eeed",
+    "cloud-init.yaml.tftpl": "fdf96538820cd12bd01b17ec8a2b055c75d9df07273c2ed3f93ca24dff85639b"
+  },
+  "outcome": {
+    "exit_code": 0,
+    "issues": [],
+    "warnings": 0,
+    "errors": 0,
+    "findings_remediated": 0,
+    "findings_deferred": 0,
+    "configuration_changed": ".tflint.hcl only",
+    "terraform_source_unchanged": true
+  },
+  "final_validation": {
+    "control_exit_code": 2,
+    "control_findings": [
+      {
+        "rule": "terraform_typed_variables",
+        "severity": "warning",
+        "line": 5
+      }
+    ],
+    "fmt_exit_code": 0,
+    "scratch_provider_init_exit_code": 0,
+    "validate_exit_code": 0,
+    "valid": true,
+    "validate_error_count": 0,
+    "validate_warning_count": 0,
+    "source_matches_initial_scan": true
+  },
+  "coverage_limitations": [
+    "Terraform language only with bundled rules.",
+    "No validation of actual CloudStack zones, templates, service offerings, cloud networking, or VPN/firewall policy."
+  ],
+  "capture_method": "Chrome screenshot of actual CLI stdout and observed process exit codes with workspace-relative labels."
+}

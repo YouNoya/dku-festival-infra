@@ -1,0 +1,9 @@
+{
+  "terraform_apply": "1 added, 0 changed, 0 destroyed",
+  "state": "Running",
+  "cpus": 1,
+  "memory_mib": 2048,
+  "root_volume_gib": 20.0,
+  "ip": "[MASKED]",
+  "public_key_authentication": true
+}

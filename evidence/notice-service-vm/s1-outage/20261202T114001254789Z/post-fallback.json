@@ -1,0 +1,144 @@
+{
+  "checked_at_pc_utc": "2026-12-02T11:42:26.810+00:00",
+  "vm_drill_timestamps": {
+    "fallback_armed": "2026-12-02T11:40:12.240+00:00",
+    "db_stop_requested": "2026-12-02T11:40:12.242+00:00",
+    "db_stopped": "2026-12-02T11:40:12.908+00:00"
+  },
+  "fallback_vm_timestamps": {
+    "NOTICE_FALLBACK_START": [
+      "2026-12-02T11:41:12.424+00:00"
+    ],
+    "NOTICE_FALLBACK_RETURNED": [
+      "2026-12-02T11:41:12.740+00:00"
+    ]
+  },
+  "db_started_at_vm_utc": "2026-12-02T11:41:12.51489639Z",
+  "comparison": {
+    "api_id_unchanged": true,
+    "api_started_at_unchanged": true,
+    "db_id_unchanged": true,
+    "db_volumes_unchanged": true
+  },
+  "container_health": {
+    "api": "healthy",
+    "db": "healthy"
+  },
+  "http": [
+    {
+      "version": {
+        "started_at_utc": "2026-12-02T11:42:23.257+00:00",
+        "status": 200,
+        "request_id": "a2e42c6f-ffa0-47e6-a037-ae38316a5719",
+        "error": null,
+        "response_bytes": 36,
+        "client_ms": 51.662,
+        "version": "0.2.0",
+        "db_pool_size": 4
+      },
+      "list": {
+        "started_at_utc": "2026-12-02T11:42:23.309+00:00",
+        "status": 200,
+        "request_id": "629d9ad0-ede8-4314-8b14-b30d2f393d48",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 129.595
+      },
+      "live": {
+        "started_at_utc": "2026-12-02T11:42:23.439+00:00",
+        "status": 200,
+        "request_id": "8e070094-6932-4181-941d-4a12c25e52f5",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 123.688
+      },
+      "ready": {
+        "started_at_utc": "2026-12-02T11:42:23.562+00:00",
+        "status": 200,
+        "request_id": "43174d81-b107-4a78-9d55-5b853034bb58",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 121.683
+      }
+    },
+    {
+      "version": {
+        "started_at_utc": "2026-12-02T11:42:24.685+00:00",
+        "status": 200,
+        "request_id": "79473b95-2ea2-4172-a22b-22701c9c8cde",
+        "error": null,
+        "response_bytes": 36,
+        "client_ms": 32.089,
+        "version": "0.2.0",
+        "db_pool_size": 4
+      },
+      "list": {
+        "started_at_utc": "2026-12-02T11:42:24.717+00:00",
+        "status": 200,
+        "request_id": "5eef7f37-5933-45c1-b04c-07c0ffc72c1f",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 122.478
+      },
+      "live": {
+        "started_at_utc": "2026-12-02T11:42:24.840+00:00",
+        "status": 200,
+        "request_id": "8fd7b825-4236-40fc-a093-99f06673d311",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 122.384
+      },
+      "ready": {
+        "started_at_utc": "2026-12-02T11:42:24.962+00:00",
+        "status": 200,
+        "request_id": "a57fa361-17a9-44aa-9503-0547f3f61b4d",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 128.001
+      }
+    },
+    {
+      "version": {
+        "started_at_utc": "2026-12-02T11:42:26.091+00:00",
+        "status": 200,
+        "request_id": "7235c7b6-ced7-4444-97a2-3ef941607d52",
+        "error": null,
+        "response_bytes": 36,
+        "client_ms": 41.419,
+        "version": "0.2.0",
+        "db_pool_size": 4
+      },
+      "list": {
+        "started_at_utc": "2026-12-02T11:42:26.133+00:00",
+        "status": 200,
+        "request_id": "f5d79c1e-c78f-4e97-b963-bfa8e506174e",
+        "error": null,
+        "response_bytes": 349,
+        "client_ms": 124.237
+      },
+      "live": {
+        "started_at_utc": "2026-12-02T11:42:26.257+00:00",
+        "status": 200,
+        "request_id": "30732dba-c6f5-44a2-8039-ccab63581fbc",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 122.552
+      },
+      "ready": {
+        "started_at_utc": "2026-12-02T11:42:26.380+00:00",
+        "status": 200,
+        "request_id": "68030959-5397-4d8f-bef8-dcf6a8e3f9fa",
+        "error": null,
+        "response_bytes": 18,
+        "client_ms": 125.238
+      }
+    }
+  ],
+  "notice": {
+    "id": 1,
+    "status": 200,
+    "same_id_as_before": true,
+    "list_matches_detail_after": true
+  },
+  "open_incident_present": false
+}

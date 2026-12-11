@@ -1,0 +1,8 @@
+{
+  "ssh_exit_code": 0,
+  "attempts": 1,
+  "os": "Ubuntu 24.04",
+  "login_user": "ubuntu",
+  "cloud_init_marker_matches": true,
+  "output": "OS=ubuntu VERSION=24.04\nubuntu\ninfra-smoke-1967c9cc\ninfra-smoke-1967c9cc"
+}

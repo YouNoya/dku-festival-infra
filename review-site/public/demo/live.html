@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>공지 조회 실시간 장애 전환 · 기말과제</title>
+  <link rel="stylesheet" href="/assets/review.css">
+  <link rel="stylesheet" href="/demo/live.css">
+  <script src="/demo/live.js" defer></script>
+</head>
+<body>
+  <main class="live-main">
+    <nav class="live-nav" aria-label="체험 메뉴">
+      <a href="/" id="home-link">체험 홈</a>
+      <a href="/demo/index.html" id="archive-link">승인 복구 실측 재생</a>
+    </nav>
+    <header class="live-header">
+      <p class="eyebrow">단국대학교 축제 공지 · 기말과제</p>
+      <h1>공지 조회 실시간 장애 전환</h1>
+      <p id="intro">시험을 시작한 뒤 축제 공지를 열면, 관람객과 같은 화면에서 실제 조회 실패와 회복을 확인할 수 있습니다.</p>
+      <div class="live-actions">
+        <button id="start-s1" type="button" hidden>실시간 장애 전환 시작</button>
+        <a id="trial-open" target="_blank" rel="noopener" hidden>시험 공지 직접 열기 ↗</a>
+        <a id="public-open" target="_blank" rel="noopener" hidden>평가자 관측 화면 ↗</a>
+      </div>
+      <p id="start-status" class="live-note" hidden role="status"></p>
+      <p id="error" class="live-error" hidden role="alert"></p>
+      <p id="connection-error" class="live-error" hidden role="status"></p>
+    </header>
+    <section class="live-grid" aria-label="장애 전환 실측">
+      <article class="live-panel">
+        <h2>공지 조회 상태</h2>
+        <p id="stage" class="stage" role="status">기록 확인 중</p>
+        <dl>
+          <div><dt>마지막 HTTP 응답</dt><dd id="http">—</dd></div>
+          <div><dt>응답한 API</dt><dd id="backend">—</dd></div>
+          <div><dt>중단 요청부터 연속 정상 확인까지</dt><dd id="elapsed">—</dd></div>
+        </dl>
+        <p id="observed" class="live-note">조회 응답은 시험 환경에서 측정합니다.</p>
+      </article>
+      <article class="live-panel live-history">
+        <h2>실측 타임라인</h2>
+        <p id="history-note" class="live-note">관측 시각은 한국 표준시입니다.</p>
+        <ol id="events"></ol>
+      </article>
+    </section>
+    <section class="live-panel trial-panel" id="hosted-preview" hidden>
+      <h2>시험 공지 상세</h2>
+      <p id="hosted-result" class="stage"></p>
+      <p id="hosted-explanation" class="live-note"></p>
+    </section>
+    <section class="live-panel trial-panel" id="trial-preview" hidden>
+      <h2>시험 공지 화면</h2>
+      <p class="live-note">아래 화면은 격리된 Solid Cloud 시험 API에 직접 조회합니다.</p>
+      <iframe id="trial-frame" title="시험 공지 실제 조회"></iframe>
+    </section>
+  </main>
+</body>
+</html>

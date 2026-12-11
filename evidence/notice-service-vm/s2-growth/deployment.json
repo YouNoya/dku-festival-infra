@@ -1,0 +1,15 @@
+{
+  "deployed_at_utc": "2026-12-02T11:02:19.541834+00:00",
+  "version": "0.2.0",
+  "db_pool_size": 4,
+  "same_db_id": true,
+  "same_db_started_at": true,
+  "same_db_volumes": true,
+  "api_recreated": true,
+  "installed_dependency_changes": {
+    "psycopg-pool": [
+      null,
+      "3.3.0"
+    ]
+  }
+}

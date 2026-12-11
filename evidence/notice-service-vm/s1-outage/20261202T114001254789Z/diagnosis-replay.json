@@ -1,0 +1,100 @@
+{
+  "path": "evidence/notice-service-vm/s1-outage/20261202T114001254789Z",
+  "timeline_kst": {
+    "fallback_armed": "2026-12-02T20:40:12.240+09:00",
+    "db_stop_requested": "2026-12-02T20:40:12.242+09:00",
+    "db_stopped": "2026-12-02T20:40:12.908+09:00",
+    "first_503": "2026-12-02T20:40:14.730+09:00",
+    "dependency_suspected": "2026-12-02T20:40:21.902+09:00",
+    "ssh_exit_confirmed": "2026-12-02T20:40:22.450+09:00",
+    "last_observed_503": "2026-12-02T20:40:35.648+09:00",
+    "watch_ended": "2026-12-02T20:41:02.057+09:00",
+    "fallback_start": "2026-12-02T20:41:12.424+09:00",
+    "fallback_return": "2026-12-02T20:41:12.740+09:00",
+    "db_container_started": "2026-12-02T20:41:12.514+09:00",
+    "post_check_clock_pc": "2026-12-02T20:42:26.810+09:00",
+    "http_round_last_request_begun_pc": [
+      "2026-12-02T20:42:23.562+09:00",
+      "2026-12-02T20:42:24.962+09:00",
+      "2026-12-02T20:42:26.380+09:00"
+    ]
+  },
+  "intervals_s": {
+    "list": 0.5,
+    "live": 1.0,
+    "ready": 1.0
+  },
+  "status_counts": {
+    "list": {
+      "200": 6,
+      "503": 11
+    },
+    "live": {
+      "200": 25
+    },
+    "ready": {
+      "200": 3,
+      "503": 11
+    }
+  },
+  "first_503_to_suspect_pc_s": 7.172,
+  "first_503_to_exited_pc_s": 7.72,
+  "stop_confirmed_to_fallback_start_vm_s": 59.516,
+  "stop_confirmed_to_fallback_return_vm_s": 59.832,
+  "fallback_command_vm_s": 0.316,
+  "oldest_list_sample_age_before_inspect_s": 4.861,
+  "oldest_list_sample_age_at_inspect_response_s": 5.409,
+  "ssh_evidence_duration_s": 0.548,
+  "replay": {
+    "first_diag": "db_dependency_suspected",
+    "after_inspect_diag": "http_issue",
+    "count_at_first": {
+      "live": 3,
+      "ready": 3,
+      "list": 3
+    },
+    "count_after_inspect": {
+      "live": 3,
+      "ready": 3,
+      "list": 2
+    },
+    "db_state": "exited",
+    "proposal": null
+  },
+  "request_id_correlation": {
+    "live": {
+      "status": 200,
+      "request_id": "474bc4d2-f09a-4309-ad28-95445353eee2",
+      "matches_vm_log": true,
+      "vm_duration_ms": 1.939
+    },
+    "ready": {
+      "status": 503,
+      "request_id": "84e560c5-2527-437f-93e3-4f0c0cc17eb6",
+      "matches_vm_log": true,
+      "vm_duration_ms": 2003.054
+    },
+    "list": {
+      "status": 503,
+      "request_id": "765e5ced-48e5-4bf4-87d5-54466e9ce666",
+      "matches_vm_log": true,
+      "vm_duration_ms": 2002.124
+    }
+  },
+  "live_samples_during_503_window": 20,
+  "independent_failure_requested_to_response_median_ms": {
+    "ready": 2090.922,
+    "list": 2092.128
+  },
+  "post_case": {
+    "id": 1,
+    "status": 200,
+    "same_id_as_before": true,
+    "list_matches_detail_after": true
+  },
+  "health": {
+    "api": "healthy",
+    "db": "healthy"
+  },
+  "open_incident": false
+}

@@ -1,0 +1,7 @@
+{
+  "create": 0,
+  "update": 0,
+  "delete": 1,
+  "only_owned_pilot": true,
+  "expunge": true
+}

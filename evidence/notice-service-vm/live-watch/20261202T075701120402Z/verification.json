@@ -1,0 +1,40 @@
+{
+  "monitor": "evidence/notice-service-vm/live-watch/20261202T075701120402Z/events.jsonl",
+  "drill": "evidence/notice-service-vm/db-drill/20261202T075704649000Z/measurement.json",
+  "monitor_kinds": [
+    "session_started",
+    "tunnel_connected",
+    "healthy",
+    "db_dependency_suspected",
+    "db_stopped",
+    "recovery_in_progress",
+    "recovered",
+    "session_finished"
+  ],
+  "detection": {
+    "from": "VM journal db_stopped",
+    "to": "PC first emitted db_stopped diagnosis",
+    "seconds_lower_bound": 3.13,
+    "seconds_upper_bound": 3.79,
+    "seconds_midpoint": 3.46,
+    "method": "VM clock timestamp at end of SSH collection bounded by PC send/receive timestamps"
+  },
+  "db_stop_at_vm_utc": "2026-12-02T07:57:18.592+00:00",
+  "first_suspicion_emitted_at_pc_utc": "2026-12-02T07:57:22.141+00:00",
+  "proposal_emitted_at_pc_utc": "2026-12-02T07:57:22.805+00:00",
+  "recovered_emitted_at_pc_utc": "2026-12-02T07:57:38.862+00:00",
+  "request_ids_at_proposal": {
+    "live": "450d151e-4769-4dbd-bd2b-614ed3b7e7b6",
+    "ready": "00985a2c-e734-4038-b446-7b93e761bbc6",
+    "list": "477d6fa5-3536-4012-8a58-23dbbab4ad62"
+  },
+  "notice": {
+    "id": 1,
+    "status_after": 200,
+    "identical_after": true
+  },
+  "final_state": {
+    "api": "healthy",
+    "db": "healthy"
+  }
+}

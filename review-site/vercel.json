@@ -1,0 +1,39 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/festival/admin",
+      "destination": "/festival/admin.html"
+    },
+    {
+      "source": "/festival",
+      "destination": "/festival/index.html"
+    },
+    {
+      "source": "/notices",
+      "destination": "/api/notices"
+    },
+    {
+      "source": "/notices/:notice_id",
+      "destination": "/api/notices?notice_id=:notice_id"
+    }
+  ]
+}

@@ -1,0 +1,1256 @@
+{
+  "mode": "local_simulation",
+  "verified_at_utc": "2026-12-03T11:54:17.501006+00:00",
+  "fixture": "evidence/notice-service-vm/s1-outage/20261202T115232781285Z/watch-events.jsonl",
+  "replay_cutoff_utc": "2026-12-02T11:52:51.199+00:00",
+  "dependency_versions": {
+    "langgraph": "1.2.25",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langgraph-checkpoint": "4.3.2",
+    "langsmith": "0.16.6"
+  },
+  "pip_check_exit": 0,
+  "test_exit_codes": {
+    "diagnosis": 0,
+    "watch": 0,
+    "approvals": 0,
+    "recovery": 0,
+    "recovery_graph": 0
+  },
+  "prior_s1_cloud_comparison": {
+    "summary": "evidence/notice-service-vm/s1-outage/20261202T115232781285Z/summary.json",
+    "proposal_id": "e8c67290b6a743bc8fe2c90ab753ef30",
+    "execution_id": "bdb3fb5b4bda4746820a29adcf7e05f1",
+    "actual_db_dispatches": 1,
+    "fallback_dispatches": 0
+  },
+  "cases": {
+    "normal": {
+      "before_process_exit": {
+        "thread_id": "fbabb0108ecc40fb9bdf0cb715fac5c7",
+        "interrupt_id": "72e71d59306bb1d0e018f6ece9c06e59",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "after_open_in_new_process": {
+        "thread_id": "fbabb0108ecc40fb9bdf0cb715fac5c7",
+        "interrupt_id": "72e71d59306bb1d0e018f6ece9c06e59",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "diagnostic_evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:50.301+00:00",
+            "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+            "method": "GET",
+            "path": "/health/live",
+            "status_code": 200,
+            "duration_ms": 1.809
+          }
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+            "method": "GET",
+            "path": "/health/ready",
+            "status_code": 503,
+            "duration_ms": 2003.002
+          }
+        },
+        "list": {
+          "status": 503,
+          "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 503,
+            "duration_ms": 2002.762
+          }
+        },
+        "db_state": "exited"
+      },
+      "approval": {
+        "outcome": "approved",
+        "operator": "[OPERATOR-01]",
+        "at": "2026-12-03T11:53:58.995+00:00"
+      },
+      "resume": {
+        "thread_id": "fbabb0108ecc40fb9bdf0cb715fac5c7",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "approved",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:53:58.995+00:00"
+        },
+        "reason": "executed",
+        "execution_id": "c8bb5b180ac44df482e6dd77841cf444",
+        "command_result": "succeeded",
+        "command_status": "succeeded",
+        "verification_status": "verified",
+        "mock_start_count": 1,
+        "mock_start_calls": [
+          {
+            "execution_id": "c8bb5b180ac44df482e6dd77841cf444",
+            "called_at": "2026-12-03T11:53:59.934+00:00",
+            "result": "started"
+          }
+        ],
+        "verification": {
+          "source": "local_simulator",
+          "verified": true,
+          "http_statuses": {
+            "live": [
+              200,
+              200,
+              200
+            ],
+            "ready": [
+              200,
+              200,
+              200
+            ],
+            "list": [
+              200,
+              200,
+              200
+            ]
+          },
+          "notice": {
+            "id": 1,
+            "status": 200,
+            "same_as_before": true
+          }
+        }
+      },
+      "final": {
+        "thread_id": "fbabb0108ecc40fb9bdf0cb715fac5c7",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "approved",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:53:58.995+00:00"
+        },
+        "reason": "executed",
+        "execution_id": "c8bb5b180ac44df482e6dd77841cf444",
+        "command_result": "succeeded",
+        "command_status": "succeeded",
+        "verification_status": "verified",
+        "mock_start_count": 1,
+        "mock_start_calls": [
+          {
+            "execution_id": "c8bb5b180ac44df482e6dd77841cf444",
+            "called_at": "2026-12-03T11:53:59.934+00:00",
+            "result": "started"
+          }
+        ],
+        "verification": {
+          "source": "local_simulator",
+          "verified": true,
+          "http_statuses": {
+            "live": [
+              200,
+              200,
+              200
+            ],
+            "ready": [
+              200,
+              200,
+              200
+            ],
+            "list": [
+              200,
+              200,
+              200
+            ]
+          },
+          "notice": {
+            "id": 1,
+            "status": 200,
+            "same_as_before": true
+          }
+        }
+      },
+      "repeat_resume": {
+        "thread_id": "fbabb0108ecc40fb9bdf0cb715fac5c7",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "approved",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:53:58.995+00:00"
+        },
+        "reason": "executed",
+        "execution_id": "c8bb5b180ac44df482e6dd77841cf444",
+        "command_result": "succeeded",
+        "command_status": "succeeded",
+        "verification_status": "verified",
+        "mock_start_count": 1,
+        "mock_start_calls": [
+          {
+            "execution_id": "c8bb5b180ac44df482e6dd77841cf444",
+            "called_at": "2026-12-03T11:53:59.934+00:00",
+            "result": "started"
+          }
+        ],
+        "verification": {
+          "source": "local_simulator",
+          "verified": true,
+          "http_statuses": {
+            "live": [
+              200,
+              200,
+              200
+            ],
+            "ready": [
+              200,
+              200,
+              200
+            ],
+            "list": [
+              200,
+              200,
+              200
+            ]
+          },
+          "notice": {
+            "id": 1,
+            "status": 200,
+            "same_as_before": true
+          }
+        }
+      },
+      "existing_cli_test_store_guard": "test_store"
+    },
+    "pending": {
+      "before_process_exit": {
+        "thread_id": "bc0255253b5141439b2cbc51c2377e85",
+        "interrupt_id": "eddf755f468cafb496a46f5b200093da",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "after_open_in_new_process": {
+        "thread_id": "bc0255253b5141439b2cbc51c2377e85",
+        "interrupt_id": "eddf755f468cafb496a46f5b200093da",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "diagnostic_evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:50.301+00:00",
+            "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+            "method": "GET",
+            "path": "/health/live",
+            "status_code": 200,
+            "duration_ms": 1.809
+          }
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+            "method": "GET",
+            "path": "/health/ready",
+            "status_code": 503,
+            "duration_ms": 2003.002
+          }
+        },
+        "list": {
+          "status": 503,
+          "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 503,
+            "duration_ms": 2002.762
+          }
+        },
+        "db_state": "exited"
+      },
+      "resume": {
+        "thread_id": "bc0255253b5141439b2cbc51c2377e85",
+        "interrupt_id": "c3d599c9c3447ca0a4a8bf1c5fd26178",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": "pending",
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "final": {
+        "thread_id": "bc0255253b5141439b2cbc51c2377e85",
+        "interrupt_id": "c3d599c9c3447ca0a4a8bf1c5fd26178",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": "pending",
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      }
+    },
+    "rejected": {
+      "before_process_exit": {
+        "thread_id": "be056d977d3046de9ae6271c0ae0a95c",
+        "interrupt_id": "c7e66a7abe0da68ed642c5c3ed32924f",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "after_open_in_new_process": {
+        "thread_id": "be056d977d3046de9ae6271c0ae0a95c",
+        "interrupt_id": "c7e66a7abe0da68ed642c5c3ed32924f",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "diagnostic_evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:50.301+00:00",
+            "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+            "method": "GET",
+            "path": "/health/live",
+            "status_code": 200,
+            "duration_ms": 1.809
+          }
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+            "method": "GET",
+            "path": "/health/ready",
+            "status_code": 503,
+            "duration_ms": 2003.002
+          }
+        },
+        "list": {
+          "status": 503,
+          "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 503,
+            "duration_ms": 2002.762
+          }
+        },
+        "db_state": "exited"
+      },
+      "rejection": {
+        "outcome": "rejected",
+        "operator": "[OPERATOR-01]",
+        "at": "2026-12-03T11:54:03.395+00:00"
+      },
+      "resume": {
+        "thread_id": "be056d977d3046de9ae6271c0ae0a95c",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "not_approved",
+        "proposal_status": "rejected",
+        "decision": {
+          "outcome": "rejected",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:03.395+00:00"
+        },
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "final": {
+        "thread_id": "be056d977d3046de9ae6271c0ae0a95c",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "not_approved",
+        "proposal_status": "rejected",
+        "decision": {
+          "outcome": "rejected",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:03.395+00:00"
+        },
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      }
+    },
+    "closed": {
+      "before_process_exit": {
+        "thread_id": "bc2bb507c38740cfa3e8c52ea8f9b1fc",
+        "interrupt_id": "b69158e1d50d4bfe157968e83d6154d6",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "after_open_in_new_process": {
+        "thread_id": "bc2bb507c38740cfa3e8c52ea8f9b1fc",
+        "interrupt_id": "b69158e1d50d4bfe157968e83d6154d6",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "diagnostic_evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:50.301+00:00",
+            "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+            "method": "GET",
+            "path": "/health/live",
+            "status_code": 200,
+            "duration_ms": 1.809
+          }
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+            "method": "GET",
+            "path": "/health/ready",
+            "status_code": 503,
+            "duration_ms": 2003.002
+          }
+        },
+        "list": {
+          "status": 503,
+          "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 503,
+            "duration_ms": 2002.762
+          }
+        },
+        "db_state": "exited"
+      },
+      "approval": {
+        "outcome": "approved",
+        "operator": "[OPERATOR-01]",
+        "at": "2026-12-03T11:54:04.706+00:00"
+      },
+      "resume": {
+        "thread_id": "bc2bb507c38740cfa3e8c52ea8f9b1fc",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "proposal_closed",
+        "proposal_status": "closed",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:04.706+00:00"
+        },
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "final": {
+        "thread_id": "bc2bb507c38740cfa3e8c52ea8f9b1fc",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "proposal_closed",
+        "proposal_status": "closed",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:04.706+00:00"
+        },
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      }
+    },
+    "concurrent": {
+      "before_process_exit": {
+        "thread_id": "f23c2af5c9e74b30bac6f040cdef2dcd",
+        "interrupt_id": "4ce8d703c5824a3067e4501dc3b249f5",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "after_open_in_new_process": {
+        "thread_id": "f23c2af5c9e74b30bac6f040cdef2dcd",
+        "interrupt_id": "4ce8d703c5824a3067e4501dc3b249f5",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "diagnostic_evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:50.301+00:00",
+            "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+            "method": "GET",
+            "path": "/health/live",
+            "status_code": 200,
+            "duration_ms": 1.809
+          }
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+            "method": "GET",
+            "path": "/health/ready",
+            "status_code": 503,
+            "duration_ms": 2003.002
+          }
+        },
+        "list": {
+          "status": 503,
+          "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 503,
+            "duration_ms": 2002.762
+          }
+        },
+        "db_state": "exited"
+      },
+      "approval": {
+        "outcome": "approved",
+        "operator": "[OPERATOR-01]",
+        "at": "2026-12-03T11:54:07.923+00:00"
+      },
+      "concurrent_resume": [
+        {
+          "thread_id": "f23c2af5c9e74b30bac6f040cdef2dcd",
+          "interrupt_id": null,
+          "phase": "completed",
+          "pending_nodes": [],
+          "gate": "approved",
+          "proposal_status": "approved",
+          "decision": {
+            "outcome": "approved",
+            "operator": "[OPERATOR-01]",
+            "at": "2026-12-03T11:54:07.923+00:00"
+          },
+          "reason": "executed",
+          "execution_id": "5a618b7db8cf430bbf34ccae72be9ecc",
+          "command_result": "succeeded",
+          "command_status": "succeeded",
+          "verification_status": "verified",
+          "mock_start_count": 1,
+          "mock_start_calls": [
+            {
+              "execution_id": "5a618b7db8cf430bbf34ccae72be9ecc",
+              "called_at": "2026-12-03T11:54:08.997+00:00",
+              "result": "started"
+            }
+          ],
+          "verification": {
+            "source": "local_simulator",
+            "verified": true,
+            "http_statuses": {
+              "live": [
+                200,
+                200,
+                200
+              ],
+              "ready": [
+                200,
+                200,
+                200
+              ],
+              "list": [
+                200,
+                200,
+                200
+              ]
+            },
+            "notice": {
+              "id": 1,
+              "status": 200,
+              "same_as_before": true
+            }
+          }
+        },
+        {
+          "thread_id": "f23c2af5c9e74b30bac6f040cdef2dcd",
+          "interrupt_id": null,
+          "phase": "completed",
+          "pending_nodes": [],
+          "gate": "approved",
+          "proposal_status": "approved",
+          "decision": {
+            "outcome": "approved",
+            "operator": "[OPERATOR-01]",
+            "at": "2026-12-03T11:54:07.923+00:00"
+          },
+          "reason": "executed",
+          "execution_id": "5a618b7db8cf430bbf34ccae72be9ecc",
+          "command_result": "succeeded",
+          "command_status": "succeeded",
+          "verification_status": "verified",
+          "mock_start_count": 1,
+          "mock_start_calls": [
+            {
+              "execution_id": "5a618b7db8cf430bbf34ccae72be9ecc",
+              "called_at": "2026-12-03T11:54:08.997+00:00",
+              "result": "started"
+            }
+          ],
+          "verification": {
+            "source": "local_simulator",
+            "verified": true,
+            "http_statuses": {
+              "live": [
+                200,
+                200,
+                200
+              ],
+              "ready": [
+                200,
+                200,
+                200
+              ],
+              "list": [
+                200,
+                200,
+                200
+              ]
+            },
+            "notice": {
+              "id": 1,
+              "status": 200,
+              "same_as_before": true
+            }
+          }
+        }
+      ],
+      "final": {
+        "thread_id": "f23c2af5c9e74b30bac6f040cdef2dcd",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "approved",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:07.923+00:00"
+        },
+        "reason": "executed",
+        "execution_id": "5a618b7db8cf430bbf34ccae72be9ecc",
+        "command_result": "succeeded",
+        "command_status": "succeeded",
+        "verification_status": "verified",
+        "mock_start_count": 1,
+        "mock_start_calls": [
+          {
+            "execution_id": "5a618b7db8cf430bbf34ccae72be9ecc",
+            "called_at": "2026-12-03T11:54:08.997+00:00",
+            "result": "started"
+          }
+        ],
+        "verification": {
+          "source": "local_simulator",
+          "verified": true,
+          "http_statuses": {
+            "live": [
+              200,
+              200,
+              200
+            ],
+            "ready": [
+              200,
+              200,
+              200
+            ],
+            "list": [
+              200,
+              200,
+              200
+            ]
+          },
+          "notice": {
+            "id": 1,
+            "status": 200,
+            "same_as_before": true
+          }
+        }
+      },
+      "repeat_resume": {
+        "thread_id": "f23c2af5c9e74b30bac6f040cdef2dcd",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "approved",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:07.923+00:00"
+        },
+        "reason": "executed",
+        "execution_id": "5a618b7db8cf430bbf34ccae72be9ecc",
+        "command_result": "succeeded",
+        "command_status": "succeeded",
+        "verification_status": "verified",
+        "mock_start_count": 1,
+        "mock_start_calls": [
+          {
+            "execution_id": "5a618b7db8cf430bbf34ccae72be9ecc",
+            "called_at": "2026-12-03T11:54:08.997+00:00",
+            "result": "started"
+          }
+        ],
+        "verification": {
+          "source": "local_simulator",
+          "verified": true,
+          "http_statuses": {
+            "live": [
+              200,
+              200,
+              200
+            ],
+            "ready": [
+              200,
+              200,
+              200
+            ],
+            "list": [
+              200,
+              200,
+              200
+            ]
+          },
+          "notice": {
+            "id": 1,
+            "status": 200,
+            "same_as_before": true
+          }
+        }
+      }
+    },
+    "crashed": {
+      "before_process_exit": {
+        "thread_id": "003edaf62cc5441990143c7cb5142481",
+        "interrupt_id": "ea9426a57820f2872876035f24cb09f2",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "after_open_in_new_process": {
+        "thread_id": "003edaf62cc5441990143c7cb5142481",
+        "interrupt_id": "ea9426a57820f2872876035f24cb09f2",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "diagnostic_evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:50.301+00:00",
+            "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+            "method": "GET",
+            "path": "/health/live",
+            "status_code": 200,
+            "duration_ms": 1.809
+          }
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+            "method": "GET",
+            "path": "/health/ready",
+            "status_code": 503,
+            "duration_ms": 2003.002
+          }
+        },
+        "list": {
+          "status": 503,
+          "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 503,
+            "duration_ms": 2002.762
+          }
+        },
+        "db_state": "exited"
+      },
+      "approval": {
+        "outcome": "approved",
+        "operator": "[OPERATOR-01]",
+        "at": "2026-12-03T11:54:09.668+00:00"
+      },
+      "abrupt_exit": {
+        "exit_code": 74
+      },
+      "after_abrupt_exit": {
+        "thread_id": "003edaf62cc5441990143c7cb5142481",
+        "interrupt_id": null,
+        "phase": "checkpoint_pending",
+        "pending_nodes": [
+          "recover"
+        ],
+        "gate": "approved",
+        "proposal_status": "approved",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:09.668+00:00"
+        },
+        "reason": null,
+        "execution_id": "28a77684a96f4fc99f1a4762d307823b",
+        "command_result": "unconfirmed",
+        "command_status": "dispatching",
+        "verification_status": "pending",
+        "mock_start_count": 1,
+        "mock_start_calls": [
+          {
+            "execution_id": "28a77684a96f4fc99f1a4762d307823b",
+            "called_at": "2026-12-03T11:54:11.056+00:00",
+            "result": "started"
+          }
+        ],
+        "verification": null
+      },
+      "resume": {
+        "thread_id": "003edaf62cc5441990143c7cb5142481",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "approved",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:09.668+00:00"
+        },
+        "reason": "existing_execution",
+        "execution_id": "28a77684a96f4fc99f1a4762d307823b",
+        "command_result": "unconfirmed",
+        "command_status": "dispatching",
+        "verification_status": "pending",
+        "mock_start_count": 1,
+        "mock_start_calls": [
+          {
+            "execution_id": "28a77684a96f4fc99f1a4762d307823b",
+            "called_at": "2026-12-03T11:54:11.056+00:00",
+            "result": "started"
+          }
+        ],
+        "verification": null
+      },
+      "final": {
+        "thread_id": "003edaf62cc5441990143c7cb5142481",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "approved",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:09.668+00:00"
+        },
+        "reason": "existing_execution",
+        "execution_id": "28a77684a96f4fc99f1a4762d307823b",
+        "command_result": "unconfirmed",
+        "command_status": "dispatching",
+        "verification_status": "pending",
+        "mock_start_count": 1,
+        "mock_start_calls": [
+          {
+            "execution_id": "28a77684a96f4fc99f1a4762d307823b",
+            "called_at": "2026-12-03T11:54:11.056+00:00",
+            "result": "started"
+          }
+        ],
+        "verification": null
+      },
+      "repeat_resume": {
+        "thread_id": "003edaf62cc5441990143c7cb5142481",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "approved",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:09.668+00:00"
+        },
+        "reason": "existing_execution",
+        "execution_id": "28a77684a96f4fc99f1a4762d307823b",
+        "command_result": "unconfirmed",
+        "command_status": "dispatching",
+        "verification_status": "pending",
+        "mock_start_count": 1,
+        "mock_start_calls": [
+          {
+            "execution_id": "28a77684a96f4fc99f1a4762d307823b",
+            "called_at": "2026-12-03T11:54:11.056+00:00",
+            "result": "started"
+          }
+        ],
+        "verification": null
+      }
+    },
+    "closed_after_claim": {
+      "before_process_exit": {
+        "thread_id": "f423de1728ad4f158dbad6d7509f8bd6",
+        "interrupt_id": "a78ff33aebe973caa3314ad5c3ebf29d",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "after_open_in_new_process": {
+        "thread_id": "f423de1728ad4f158dbad6d7509f8bd6",
+        "interrupt_id": "a78ff33aebe973caa3314ad5c3ebf29d",
+        "phase": "waiting_for_approval",
+        "pending_nodes": [
+          "wait_for_approval"
+        ],
+        "gate": null,
+        "proposal_status": "pending",
+        "decision": null,
+        "reason": null,
+        "execution_id": null,
+        "command_result": null,
+        "command_status": null,
+        "verification_status": null,
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "diagnostic_evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:50.301+00:00",
+            "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+            "method": "GET",
+            "path": "/health/live",
+            "status_code": 200,
+            "duration_ms": 1.809
+          }
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+            "method": "GET",
+            "path": "/health/ready",
+            "status_code": 503,
+            "duration_ms": 2003.002
+          }
+        },
+        "list": {
+          "status": 503,
+          "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+          "matched_log": {
+            "timestamp": "2026-12-02T11:52:48.314+00:00",
+            "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+            "method": "GET",
+            "path": "/notices",
+            "status_code": 503,
+            "duration_ms": 2002.762
+          }
+        },
+        "db_state": "exited"
+      },
+      "approval": {
+        "outcome": "approved",
+        "operator": "[OPERATOR-01]",
+        "at": "2026-12-03T11:54:15.163+00:00"
+      },
+      "resume": {
+        "thread_id": "f423de1728ad4f158dbad6d7509f8bd6",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "closed",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:15.163+00:00"
+        },
+        "reason": "executed",
+        "execution_id": "85b0b70c338542aa9b7a1d904878a88d",
+        "command_result": "skipped",
+        "command_status": "skipped",
+        "verification_status": "not_run",
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      },
+      "final": {
+        "thread_id": "f423de1728ad4f158dbad6d7509f8bd6",
+        "interrupt_id": null,
+        "phase": "completed",
+        "pending_nodes": [],
+        "gate": "approved",
+        "proposal_status": "closed",
+        "decision": {
+          "outcome": "approved",
+          "operator": "[OPERATOR-01]",
+          "at": "2026-12-03T11:54:15.163+00:00"
+        },
+        "reason": "executed",
+        "execution_id": "85b0b70c338542aa9b7a1d904878a88d",
+        "command_result": "skipped",
+        "command_status": "skipped",
+        "verification_status": "not_run",
+        "mock_start_count": 0,
+        "mock_start_calls": [],
+        "verification": null
+      }
+    }
+  }
+}

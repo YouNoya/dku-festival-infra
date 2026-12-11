@@ -1,0 +1,192 @@
+{
+  "checked_at_utc": "2026-12-04T10:25:50.386337+00:00",
+  "versions": {
+    "terraform": {
+      "name": "terraform-version",
+      "command": "terraform -version",
+      "exit_code": 0,
+      "stdout": "Terraform v1.16.2\non windows_amd64\n",
+      "stderr": ""
+    },
+    "tflint": {
+      "name": "tflint-version",
+      "command": "tflint --version",
+      "exit_code": 0,
+      "stdout": "TFLint version 0.66.0\n+ ruleset.terraform (0.17.0-bundled)\n",
+      "stderr": ""
+    }
+  },
+  "tflint_binary_sha256": "5b5e32558f1be5ace20b55f129a4d32dec0754a343e107c43452caa9e529d781",
+  "tflint_config_sha256": "691a59943e1762e3395a93443a31fb5c931aa3fd66328e3195c39508c7d24a52",
+  "tflint_config": "plugin \"terraform\" {\n  enabled = true\n  preset  = \"recommended\"\n}\n",
+  "tflint_preset": "recommended",
+  "rules_in_recorded_recommended_preset": [
+    "terraform_deprecated_index",
+    "terraform_deprecated_interpolation",
+    "terraform_deprecated_lookup",
+    "terraform_empty_list_equality",
+    "terraform_json_syntax",
+    "terraform_map_duplicate_keys",
+    "terraform_module_pinned_source",
+    "terraform_module_version",
+    "terraform_required_providers",
+    "terraform_required_version",
+    "terraform_typed_variables",
+    "terraform_unused_declarations",
+    "terraform_workspace_remote"
+  ],
+  "configuration_contract": {
+    "original_main_sha256": "d872489e972e2b5887656f5862bad0520857d2b3289192f62d632f5903b95468",
+    "current_main_sha256": "71f0b7bebdcc8770c8c9b1906547c95aa02b41f66f95f46a438a1c0c704c1727",
+    "nodes_output_sha256_before": "0f572bcfbcbafaf90fcf763d82e26d1ce2c26d3bfb2a3ab09cedfa37f8214b0f",
+    "nodes_output_sha256_after": "0f572bcfbcbafaf90fcf763d82e26d1ce2c26d3bfb2a3ab09cedfa37f8214b0f",
+    "unchanged_other_failover_source": {
+      ".terraform.lock.hcl": "f0d8a761294ca1e56867c575bbc57e53d5345efef94a1dbc9fc7f146670df66d",
+      "cloud-init.yaml.tftpl": "48dc60f9149bf3901197355b746ef1a1684b9de9f69a5da10574fdde06da1c37",
+      "variables.tf": "b5d2b809676278f7fafef51686ffe0232694acb733615515dc720543791ffec5"
+    },
+    "failover_cli_sha256": "fc08aa754a657716d79fd390ee9cbdfa627486b44094ff7cb5a3f4cb24585f41",
+    "historical_evidence_sha256": {
+      "capture.png": "d62062e6e5480485a367730a91391481ed6c01022d4dc74c724f9d0f58cecbec",
+      "positive-control.json": "3b855e2b80088a8f2f34e429a28fde0139db77b58dae1de2b60c5d0fca79e6c4",
+      "terraform-validate.json": "4cd9eddc4d07c5aff74dadb6b3544f98186f6705ac60e0d94d545fc42b45b9b6",
+      "tflint.json": "eb0c9cd9ebc8cea0750088a7780d57e38d0340be03492abf96fd262edc821b6a",
+      "verification.json": "415194418f8086ad987d17b4af842e50144b84a201b8fe988d34a8b44859f162"
+    },
+    "example_inputs_match_variables": true
+  },
+  "targets": {
+    "notice-service": {
+      "source": "terraform/notice-service",
+      "inputs_sha256": {
+        ".terraform.lock.hcl": "f0d8a761294ca1e56867c575bbc57e53d5345efef94a1dbc9fc7f146670df66d",
+        "cloud-init.yaml.tftpl": "e725f65926f2e682351c727a0b2f9a40e1e0d6589222a6d4c51e5a1e03f3f23d",
+        "main.tf": "d72741c636b4bb30885542b68b42d278b920e011a045f1390c8f1566ca3e9a77",
+        "outputs.tf": "3cb0bb4d0ccb6f661866d9ecbdc557639adc53b2d9302289f6431c185ad86688",
+        "terraform.tfvars.example": "021e7944b5c7d68f7b87557d2455be426edd1fb418ac8005c06b2e15ad75a7eb",
+        "variables.tf": "1dc6cb09ba38dc3d3e6f712812f6f187c08e74254a3e6217e8dd3b3e2a6aed7e",
+        "versions.tf": "e86b6d58eda0e84579c653c2cd7aec068dc37ae019eef451b18065c20a45eeed",
+        ".tflint.hcl": "691a59943e1762e3395a93443a31fb5c931aa3fd66328e3195c39508c7d24a52"
+      },
+      "commands": [
+        {
+          "name": "init",
+          "command": "terraform init -backend=false -input=false -lockfile=readonly -no-color -plugin-dir=<cached-provider>",
+          "exit_code": 0,
+          "stdout": "Initializing provider plugins...\n- Reusing previous version of cloudstack/cloudstack from the dependency lock file\n- Installing cloudstack/cloudstack v0.5.0...\n- Installed cloudstack/cloudstack v0.5.0 (unauthenticated)\n\nTerraform has been successfully initialized!\n",
+          "stderr": ""
+        },
+        {
+          "name": "fmt",
+          "command": "terraform fmt -check -recursive -no-color",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "name": "validate",
+          "command": "terraform validate -json",
+          "exit_code": 0,
+          "stdout": "{\n  \"format_version\": \"1.0\",\n  \"valid\": true,\n  \"error_count\": 0,\n  \"warning_count\": 0,\n  \"diagnostics\": []\n}\n",
+          "stderr": ""
+        },
+        {
+          "name": "tflint",
+          "command": "tflint --config=.tflint.hcl --format=json --no-color",
+          "exit_code": 0,
+          "stdout": "{\"issues\":[],\"errors\":[]}",
+          "stderr": ""
+        }
+      ],
+      "validate": {
+        "format_version": "1.0",
+        "valid": true,
+        "error_count": 0,
+        "warning_count": 0,
+        "diagnostics": []
+      },
+      "findings": [],
+      "tflint_errors": [],
+      "finding_count": 0,
+      "remediated": 0,
+      "deferred": 0,
+      "dispositions": [],
+      "layout_changes": []
+    },
+    "notice-failover": {
+      "source": "terraform/notice-failover",
+      "inputs_sha256": {
+        ".terraform.lock.hcl": "f0d8a761294ca1e56867c575bbc57e53d5345efef94a1dbc9fc7f146670df66d",
+        "cloud-init.yaml.tftpl": "48dc60f9149bf3901197355b746ef1a1684b9de9f69a5da10574fdde06da1c37",
+        "main.tf": "71f0b7bebdcc8770c8c9b1906547c95aa02b41f66f95f46a438a1c0c704c1727",
+        "outputs.tf": "0f572bcfbcbafaf90fcf763d82e26d1ce2c26d3bfb2a3ab09cedfa37f8214b0f",
+        "terraform.tfvars.example": "6bae8d96ba94b0223c77cd841084202bea3cf0064bcccd2450b88b18bf03916a",
+        "variables.tf": "b5d2b809676278f7fafef51686ffe0232694acb733615515dc720543791ffec5",
+        ".tflint.hcl": "691a59943e1762e3395a93443a31fb5c931aa3fd66328e3195c39508c7d24a52"
+      },
+      "commands": [
+        {
+          "name": "init",
+          "command": "terraform init -backend=false -input=false -lockfile=readonly -no-color -plugin-dir=<cached-provider>",
+          "exit_code": 0,
+          "stdout": "Initializing provider plugins...\n- Reusing previous version of cloudstack/cloudstack from the dependency lock file\n- Installing cloudstack/cloudstack v0.5.0...\n- Installed cloudstack/cloudstack v0.5.0 (unauthenticated)\n\nTerraform has been successfully initialized!\n",
+          "stderr": ""
+        },
+        {
+          "name": "fmt",
+          "command": "terraform fmt -check -recursive -no-color",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "name": "validate",
+          "command": "terraform validate -json",
+          "exit_code": 0,
+          "stdout": "{\n  \"format_version\": \"1.0\",\n  \"valid\": true,\n  \"error_count\": 0,\n  \"warning_count\": 0,\n  \"diagnostics\": []\n}\n",
+          "stderr": ""
+        },
+        {
+          "name": "tflint",
+          "command": "tflint --config=.tflint.hcl --format=json --no-color",
+          "exit_code": 0,
+          "stdout": "{\"issues\":[],\"errors\":[]}",
+          "stderr": ""
+        }
+      ],
+      "validate": {
+        "format_version": "1.0",
+        "valid": true,
+        "error_count": 0,
+        "warning_count": 0,
+        "diagnostics": []
+      },
+      "findings": [],
+      "tflint_errors": [],
+      "finding_count": 0,
+      "remediated": 0,
+      "deferred": 0,
+      "dispositions": [],
+      "layout_changes": [
+        {
+          "path": "main.tf",
+          "change": "Moved the byte-identical nodes output block to outputs.tf."
+        },
+        {
+          "path": "terraform.tfvars.example",
+          "change": "Added five example-only input values."
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Bundled Terraform language rules",
+    "CloudStack provider initialization and schema validation from a local cache",
+    "No verification of live CloudStack resources, VPN, network or access-control behavior"
+  ],
+  "capture_method": "Browser capture of masked command stdout and observed process exit codes.",
+  "artifacts": {
+    "transcript": "console.txt",
+    "capture": "capture.png"
+  }
+}

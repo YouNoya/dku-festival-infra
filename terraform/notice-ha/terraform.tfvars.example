@@ -1,0 +1,5 @@
+zone_id             = "EXAMPLE_ZONE_ID"
+template_id         = "EXAMPLE_UBUNTU_TEMPLATE_ID"
+service_offering_id = "EXAMPLE_SMALL_OFFERING_ID"
+network_id          = "EXAMPLE_SHARED_NETWORK_ID"
+ssh_public_key_path = "example/notice-failover_ed25519.pub"

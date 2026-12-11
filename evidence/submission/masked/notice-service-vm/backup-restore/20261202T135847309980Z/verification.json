@@ -1,0 +1,73 @@
+{
+  "verified": true,
+  "stage": "completed",
+  "source_before": {
+    "container_health": {
+      "api": "healthy",
+      "db": "healthy"
+    },
+    "http_status": {
+      "live": 200,
+      "ready": 200,
+      "list": 200,
+      "version": 200
+    },
+    "api_version": "0.2.0"
+  },
+  "source": {
+    "count": 2,
+    "reference_at_utc": "2026-12-02T13:58:54.813238Z",
+    "server_version": "17.11 (Debian 17.11-1.pgdg13+2)",
+    "fixture_only": true
+  },
+  "archive": {
+    "format": "custom",
+    "relative_path": "[LOCAL-BACKUP-01]",
+    "bytes": 2833,
+    "pg_dump_exit_code": 0,
+    "sha256": "2c2f98fa8714df6a70db883f77630685c1bcf037137eca7a7c8a7f8159960fca",
+    "pg_restore_list_exit_code": 0
+  },
+  "isolation": {
+    "container": "[RESTORE-CONTAINER-01]",
+    "volume": "[RESTORE-VOLUME-01]",
+    "network_none": true,
+    "host_ports": 0,
+    "empty_schema_before": true,
+    "container_removed": true,
+    "volume_removed": true
+  },
+  "restore_exit_code": 0,
+  "restored": {
+    "count": 2,
+    "server_version": "17.11 (Debian 17.11-1.pgdg13+2)"
+  },
+  "notice_id": 1,
+  "matching_fields": {
+    "id": true,
+    "title": true,
+    "body": true,
+    "created_at": true
+  },
+  "source_after": {
+    "container_health": {
+      "api": "healthy",
+      "db": "healthy"
+    },
+    "http_status": {
+      "live": 200,
+      "ready": 200,
+      "list": 200,
+      "version": 200
+    },
+    "api_version": "0.2.0"
+  },
+  "source_unchanged": {
+    "api_id": true,
+    "api_started_at": true,
+    "api_volumes": true,
+    "db_id": true,
+    "db_started_at": true,
+    "db_volumes": true
+  }
+}

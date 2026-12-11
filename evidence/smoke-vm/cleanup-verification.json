@@ -1,0 +1,11 @@
+{
+  "terraform_state_resource_count": 0,
+  "vm_count_before": 0,
+  "vm_count_after": 0,
+  "volume_count_before": 0,
+  "volume_count_after": 0,
+  "pilot_destroyed_record_remaining": false,
+  "owned_root_volumes_remaining": 0,
+  "existing_shared_network_preserved": true,
+  "baseline_restored": true
+}

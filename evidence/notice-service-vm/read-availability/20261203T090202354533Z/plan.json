@@ -1,0 +1,90 @@
+{
+  "plan": {
+    "window_start_utc": "2026-12-03T09:02:07.264+00:00",
+    "window_end_utc": "2026-12-03T09:32:07.264+00:00",
+    "window_s": 1800,
+    "interval_s": 5,
+    "per_route": 360,
+    "max_concurrent": 2,
+    "request_timeout_s": 3,
+    "max_schedule_delay_s": 1,
+    "target_success_pct_per_route": 99,
+    "fixture_source": "evidence/notice-service-vm/api-vm-failover/20261203T080501019003Z/measurement.json",
+    "notice_id": 1,
+    "routes": {
+      "list": "/notices?page=1&page_size=20",
+      "detail": "/notices/1"
+    },
+    "local_port": 18094,
+    "tunnel": "reused_verified",
+    "identity_evidence": "version_request_id_matched_to_lab_api_vm_log"
+  },
+  "before": [
+    {
+      "route": "version",
+      "path": "/version",
+      "slot": null,
+      "scheduled_at_utc": null,
+      "started_at_utc": "2026-12-03T09:02:02.551+00:00",
+      "http_status": 200,
+      "request_id": "1ed565df-7081-406c-9e9b-856a108c545c",
+      "backend": "api-a",
+      "response_valid": true,
+      "attempted": true,
+      "curl_exit": 0,
+      "outcome": "success",
+      "version": "0.2.0",
+      "db_pool_size": 4,
+      "finished_at_utc": "2026-12-03T09:02:02.660+00:00",
+      "client_ms": 109.0
+    },
+    {
+      "route": "ready",
+      "path": "/health/ready",
+      "slot": null,
+      "scheduled_at_utc": null,
+      "started_at_utc": "2026-12-03T09:02:04.851+00:00",
+      "http_status": 200,
+      "request_id": "b3da4edc-7b5c-4084-81fd-0ce8eef9517f",
+      "backend": "api-b",
+      "response_valid": true,
+      "attempted": true,
+      "curl_exit": 0,
+      "outcome": "success",
+      "finished_at_utc": "2026-12-03T09:02:04.935+00:00",
+      "client_ms": 94.0
+    },
+    {
+      "route": "list",
+      "path": "/notices?page=1&page_size=20",
+      "slot": null,
+      "scheduled_at_utc": null,
+      "started_at_utc": "2026-12-03T09:02:04.935+00:00",
+      "http_status": 200,
+      "request_id": "005878ab-0f9d-46f0-95b2-0b2d2e2ec648",
+      "backend": "api-a",
+      "response_valid": true,
+      "attempted": true,
+      "curl_exit": 0,
+      "outcome": "success",
+      "finished_at_utc": "2026-12-03T09:02:05.122+00:00",
+      "client_ms": 188.0
+    },
+    {
+      "route": "detail",
+      "path": "/notices/1",
+      "slot": null,
+      "scheduled_at_utc": null,
+      "started_at_utc": "2026-12-03T09:02:05.122+00:00",
+      "http_status": 200,
+      "request_id": "773f6b51-1e97-4178-b093-405bc3a8e044",
+      "backend": "api-b",
+      "response_valid": true,
+      "attempted": true,
+      "curl_exit": 0,
+      "outcome": "success",
+      "finished_at_utc": "2026-12-03T09:02:05.264+00:00",
+      "client_ms": 140.0
+    }
+  ]
+}

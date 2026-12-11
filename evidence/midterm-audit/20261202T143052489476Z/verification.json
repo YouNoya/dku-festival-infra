@@ -1,0 +1,274 @@
+{
+  "scope": "Read-only audit of Solid Cloud with isolated local tests and replay of saved evidence.",
+  "live_vm": {
+    "status": "이번에 실측 통과",
+    "checks": [
+      "Existing SSH connection and remote Compose inspection",
+      "SHOW server_version_num",
+      "GET /health/live, /health/ready, /version, /notices?page=1&page_size=20, /notices/1",
+      "VM app logs by request ID",
+      "watch_notice.save_watch with six seconds of live observations and a temporary SQLite store"
+    ],
+    "measured": {
+      "container_health": {
+        "api": "healthy",
+        "db": "healthy"
+      },
+      "postgres_numeric_version": "170011",
+      "http": {
+        "live": 200,
+        "ready": 200,
+        "version": 200,
+        "list": 200,
+        "detail": 200
+      },
+      "version": "0.2.0",
+      "pool_size": 4,
+      "request_id": "cb154a47-1ef1-44fc-a5fb-5b503f565cfc",
+      "matched_vm_log": {
+        "timestamp": "2026-12-02T14:26:14.444+00:00",
+        "request_id": "cb154a47-1ef1-44fc-a5fb-5b503f565cfc",
+        "method": "GET",
+        "path": "/notices/1",
+        "status_code": 200,
+        "duration_ms": 2.91
+      },
+      "matches_vm_log": true,
+      "http_ok": true,
+      "watch": {
+        "exit_code": 0,
+        "events": [
+          "session_started",
+          "tunnel_connected",
+          "healthy",
+          "session_finished"
+        ],
+        "proposals": 0,
+        "healthy_http_all_200": true
+      },
+      "live_sqlite_readonly_counts_match": true
+    }
+  },
+  "terraform": {
+    "status": "이번에 실측 통과",
+    "commands": [
+      "terraform -chdir=terraform/smoke-vm fmt -check -recursive",
+      "terraform -chdir=terraform/smoke-vm validate -json",
+      "terraform -chdir=terraform/smoke-vm state list",
+      "terraform -chdir=terraform/notice-service fmt -check -recursive",
+      "terraform -chdir=terraform/notice-service validate -json",
+      "terraform -chdir=terraform/notice-service state list"
+    ],
+    "observed": [
+      "terraform/smoke-vm",
+      "fmt_exit=0",
+      "validate_exit=0 valid=True errors=0 warnings=0",
+      "state_list_exit=0 addresses=0",
+      "terraform/notice-service",
+      "fmt_exit=0",
+      "validate_exit=0 valid=True errors=0 warnings=0",
+      "state_list_exit=0 addresses=1",
+      "cloudstack_instance.service"
+    ]
+  },
+  "local_api": {
+    "status": "이번에 실측 통과",
+    "commands": [
+      "docker compose --env-file .env.notices up --build -d --wait --wait-timeout 50 (unique scratch project with copied current source)",
+      "python -B -X utf8 -m unittest discover -s scripts -p test_notice_api.py -v",
+      "docker compose --env-file .env.notices down --volumes --rmi local (same scratch project)"
+    ],
+    "passed": 7,
+    "results": [
+      "test_api_restart_keeps_notice (test_notice_api.NoticeApiTests.test_api_restart_keeps_notice) ... ok",
+      "test_bad_input_and_missing_notice (test_notice_api.NoticeApiTests.test_bad_input_and_missing_notice) ... ok",
+      "test_create_detail_and_newest_first_pages (test_notice_api.NoticeApiTests.test_create_detail_and_newest_first_pages) ... ok",
+      "test_db_stop_changes_readiness_and_restart_restores_it (test_notice_api.NoticeApiTests.test_db_stop_changes_readiness_and_restart_restores_it) ... ok",
+      "test_health_and_version (test_notice_api.NoticeApiTests.test_health_and_version) ... ok",
+      "test_only_api_port_is_published_on_loopback (test_notice_api.NoticeApiTests.test_only_api_port_is_published_on_loopback) ... ok",
+      "test_request_id_correlates_with_log_and_hides_body_and_query (test_notice_api.NoticeApiTests.test_request_id_correlates_with_log_and_hides_body_and_query) ... ok",
+      "Ran 7 tests in 18.742s",
+      "OK",
+      "Scratch project container/volume cleanup: True"
+    ]
+  },
+  "local_regression": {
+    "status": "이번에 실측 통과",
+    "commands": [
+      "python -X utf8 -m unittest discover -s scripts -p test_notice_watch.py -v",
+      "python -X utf8 -m unittest discover -s scripts -p test_notice_diagnosis.py -v",
+      "python -X utf8 -m unittest discover -s scripts -p test_notice_approvals.py -v",
+      "python -X utf8 -m unittest discover -s scripts -p test_notice_recovery.py -v"
+    ],
+    "passed": 41,
+    "results": [
+      "test_inspection_after_budget_does_not_reuse_failures (test_notice_watch.NoticeWatchTests.test_inspection_after_budget_does_not_reuse_failures) ... ok",
+      "test_new_timeout_or_liveness_failure_blocks_a_proposal (test_notice_watch.NoticeWatchTests.test_new_timeout_or_liveness_failure_blocks_a_proposal) ... ok",
+      "test_recorded_ssh_delay_preserves_qualified_failure_evidence (test_notice_watch.NoticeWatchTests.test_recorded_ssh_delay_preserves_qualified_failure_evidence) ... ok",
+      "test_recovery_in_either_route_invalidates_older_failures (test_notice_watch.NoticeWatchTests.test_recovery_in_either_route_invalidates_older_failures) ... ok",
+      "test_repeated_result_stores_one_pending_proposal (test_notice_watch.NoticeWatchTests.test_repeated_result_stores_one_pending_proposal) ... ok",
+      "test_running_unknown_or_unavailable_db_blocks_a_proposal (test_notice_watch.NoticeWatchTests.test_running_unknown_or_unavailable_db_blocks_a_proposal) ... ok",
+      "test_stale_failures_at_inspection_start_are_not_reused (test_notice_watch.NoticeWatchTests.test_stale_failures_at_inspection_start_are_not_reused) ... ok",
+      "Ran 7 tests in 0.118s",
+      "OK",
+      "test_503_without_stop_evidence_leaves_db_state_unknown (test_notice_diagnosis.NoticeDiagnosisTests.test_503_without_stop_evidence_leaves_db_state_unknown) ... ok",
+      "test_before_any_observation_is_insufficient (test_notice_diagnosis.NoticeDiagnosisTests.test_before_any_observation_is_insufficient) ... ok",
+      "test_existing_start_request_suppresses_duplicate_proposal (test_notice_diagnosis.NoticeDiagnosisTests.test_existing_start_request_suppresses_duplicate_proposal) ... ok",
+      "test_high_load_keeps_serving_and_reports_latency (test_notice_diagnosis.NoticeDiagnosisTests.test_high_load_keeps_serving_and_reports_latency) ... ok",
+      "test_normal_run_without_db_inspection (test_notice_diagnosis.NoticeDiagnosisTests.test_normal_run_without_db_inspection) ... ok",
+      "test_old_stop_event_is_not_current_state (test_notice_diagnosis.NoticeDiagnosisTests.test_old_stop_event_is_not_current_state) ... ok",
+      "test_outage_proposes_only_with_matching_vm_evidence (test_notice_diagnosis.NoticeDiagnosisTests.test_outage_proposes_only_with_matching_vm_evidence) ... ok",
+      "test_recovered_after_three_successes (test_notice_diagnosis.NoticeDiagnosisTests.test_recovered_after_three_successes) ... ok",
+      "test_success_before_outage_does_not_see_future_failure (test_notice_diagnosis.NoticeDiagnosisTests.test_success_before_outage_does_not_see_future_failure) ... ok",
+      "test_unaligned_final_probe_does_not_confirm_recovery (test_notice_diagnosis.NoticeDiagnosisTests.test_unaligned_final_probe_does_not_confirm_recovery) ... ok",
+      "Ran 10 tests in 1.973s",
+      "OK",
+      "test_approve_once_and_keep_actor_and_time (test_notice_approvals.NoticeApprovalsTests.test_approve_once_and_keep_actor_and_time) ... ok",
+      "test_identical_replay_and_new_event_in_same_incident_have_one_id (test_notice_approvals.NoticeApprovalsTests.test_identical_replay_and_new_event_in_same_incident_have_one_id) ... ok",
+      "test_late_reemission_of_old_evidence_cannot_reopen_closed_incident (test_notice_approvals.NoticeApprovalsTests.test_late_reemission_of_old_evidence_cannot_reopen_closed_incident) ... ok",
+      "test_new_outage_after_recovery_has_new_id (test_notice_approvals.NoticeApprovalsTests.test_new_outage_after_recovery_has_new_id) ...",
+      "test_normal_replay_has_no_proposal (test_notice_approvals.NoticeApprovalsTests.test_normal_replay_has_no_proposal) ... ok",
+      "test_older_outage_cannot_open_a_proposal_after_its_recovery (test_notice_approvals.NoticeApprovalsTests.test_older_outage_cannot_open_a_proposal_after_its_recovery) ... ok",
+      "test_outage_persists_evidence_and_first_detection (test_notice_approvals.NoticeApprovalsTests.test_outage_persists_evidence_and_first_detection) ... ok",
+      "test_racing_approval_and_recovery_preserve_one_consistent_history (test_notice_approvals.NoticeApprovalsTests.test_racing_approval_and_recovery_preserve_one_consistent_history) ... ok",
+      "test_recorded_events_require_explicit_test_storage (test_notice_approvals.NoticeApprovalsTests.test_recorded_events_require_explicit_test_storage) ... ok",
+      "test_recovery_closes_pending_and_blocks_late_approval (test_notice_approvals.NoticeApprovalsTests.test_recovery_closes_pending_and_blocks_late_approval) ... ok",
+      "test_recovery_keeps_existing_approval_history (test_notice_approvals.NoticeApprovalsTests.test_recovery_keeps_existing_approval_history) ... ok",
+      "test_reject_and_keep_first_decision (test_notice_approvals.NoticeApprovalsTests.test_reject_and_keep_first_decision) ... ok",
+      "test_test_store_cannot_be_opened_as_live (test_notice_approvals.NoticeApprovalsTests.test_test_store_cannot_be_opened_as_live) ... ok",
+      "test_watch_restart_finds_the_existing_proposal_and_closes_on_fresh_success (test_notice_approvals.NoticeApprovalsTests.test_watch_restart_finds_the_existing_proposal_and_closes_on_fresh_success) ... ok",
+      "Ran 14 tests in 18.678s",
+      "OK",
+      "test_closed_while_inspecting_is_rechecked_as_part_of_claim (test_notice_recovery.RecoveryTests.test_closed_while_inspecting_is_rechecked_as_part_of_claim) ... ok",
+      "test_concurrent_requests_claim_one_dispatch (test_notice_recovery.RecoveryTests.test_concurrent_requests_claim_one_dispatch) ... ok",
+      "test_inspection_failure_does_not_start (test_notice_recovery.RecoveryTests.test_inspection_failure_does_not_start) ... ok",
+      "test_newer_container_stop_requires_its_own_approval (test_notice_recovery.RecoveryTests.test_newer_container_stop_requires_its_own_approval) ... ok",
+      "test_pending_rejected_and_closed_claim_nothing (test_notice_recovery.RecoveryTests.test_pending_rejected_and_closed_claim_nothing) ... ok",
+      "test_post_command_verification_failure_does_not_change_command_result (test_notice_recovery.RecoveryTests.test_post_command_verification_failure_does_not_change_command_result) ... ok",
+      "test_running_database_is_reported_without_start (test_notice_recovery.RecoveryTests.test_running_database_is_reported_without_start) ... ok",
+      "test_stopped_container_with_old_healthy_flag_cannot_verify_recovery (test_notice_recovery.RecoveryTests.test_stopped_container_with_old_healthy_flag_cannot_verify_recovery) ... ok",
+      "test_test_mode_never_connects (test_notice_recovery.RecoveryTests.test_test_mode_never_connects) ... ok",
+      "test_timeout_is_unknown_and_duplicate_does_not_resend (test_notice_recovery.RecoveryTests.test_timeout_is_unknown_and_duplicate_does_not_resend) ... ok",
+      "Ran 10 tests in 2.107s",
+      "OK"
+    ]
+  },
+  "historical": {
+    "status": "기존 증빙 확인",
+    "evidence_paths": [
+      "evidence/smoke-vm/VERIFICATION.md",
+      "scenarios/S1-outage.md",
+      "scenarios/S2-growth.md"
+    ],
+    "recomputed": [
+      {
+        "S1": {
+          "first_run_fallback_start": 1,
+          "final_run_approved_start": 1,
+          "duplicate_new_start": 0,
+          "first_503_to_diagnosis_s": 4.298,
+          "first_503_to_proposal_s": 4.891,
+          "first_503_to_watch_recovery_s": 16.279,
+          "previous_fallback_delay_s": 59.516
+        }
+      },
+      {
+        "S2": {
+          "peak_rows_rps_http200_pc_p95_vm_p95_db_sessions": [
+            [
+              19.997,
+              300,
+              154.599,
+              51.843,
+              316
+            ],
+            [
+              19.796,
+              297,
+              294.557,
+              61.504,
+              313
+            ],
+            [
+              19.988,
+              300,
+              221.087,
+              8.616,
+              11
+            ],
+            [
+              19.98,
+              300,
+              135.477,
+              7.395,
+              9
+            ]
+          ],
+          "overall_http_200": 2337
+        }
+      },
+      {
+        "Terraform smoke history": true
+      }
+    ]
+  },
+  "backup": {
+    "status": "이번에 실측 통과",
+    "command": "Existing archive streamed to docker run --rm -i --pull never --network none postgres:17.11 pg_restore --list",
+    "measured": {
+      "archive_exists": true,
+      "bytes": 2833,
+      "sha256_match": true,
+      "pg_restore_list_exit": 0,
+      "notice_table_in_toc": true,
+      "historical_counts": [
+        2,
+        2
+      ],
+      "historical_notice_id": 1,
+      "historical_field_matches": {
+        "id": true,
+        "title": true,
+        "body": true,
+        "created_at": true
+      }
+    },
+    "historical_restore_status": "기존 증빙 확인",
+    "evidence": "evidence/notice-service-vm/backup-restore/20261202T135847309980Z/verification.json"
+  },
+  "documentation_and_evidence": {
+    "link_and_command_status": "이번에 실측 통과",
+    "result": {
+      "local_links": 64,
+      "script_entry_points": 12,
+      "broken": [],
+      "scanned_evidence_text_files": 37,
+      "potential_exposures": {},
+      "report_files": {
+        "docs/REPORT.md": false,
+        "docs/REPORT.pdf": false,
+        "THIRD_PARTY.md": false
+      }
+    },
+    "visual_evidence": "S2 comparison graph inspected; no account, IP or notice body shown.",
+    "scope_of_scan": "Existing documents and evidence were checked; a final submission archive was not available."
+  },
+  "findings": [
+    {
+      "status": "실패",
+      "priority": "낮음",
+      "file": "docs/STATUS.md:151",
+      "detail": "The approval section still calls pre-execution DB state rechecking future work; approved execution implements and verifies it."
+    },
+    {
+      "status": "미검증",
+      "priority": "높음",
+      "detail": "Terraform static analysis required by the assignment could not be evidenced. No tflint, Trivy, or Checkov command was available in PATH."
+    },
+    {
+      "status": "미검증",
+      "priority": "높음",
+      "detail": "Final Markdown/PDF report and THIRD_PARTY.md were not present; final archive was not checked. RPO/RTO, formal SLI/SLO and failover evidence remain pending."
+    }
+  ]
+}

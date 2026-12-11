@@ -1,0 +1,1190 @@
+{
+  "method": "Only HTTP 503 requests during the VM outage. VM completion is app log start plus duration. Unmatched IDs are candidate watcher requests; definitive ownership was not recorded.",
+  "group_summary": {
+    "not_matched_to_independent_probe /notices": {
+      "count": 28,
+      "min_span_3_s": 4.185,
+      "max_span_3_s": 4.293
+    },
+    "independent_probe_id /notices": {
+      "count": 28,
+      "min_span_3_s": 4.19,
+      "max_span_3_s": 4.374
+    },
+    "independent_probe_id /health/ready": {
+      "count": 28,
+      "min_span_3_s": 4.19,
+      "max_span_3_s": 4.298
+    },
+    "not_matched_to_independent_probe /health/ready": {
+      "count": 28,
+      "min_span_3_s": 4.109,
+      "max_span_3_s": 4.275
+    }
+  },
+  "overlap_from_vm_completion_times": {
+    "independent_probe_id": {
+      "intervals_with_both_route_streaks": 26,
+      "first_interval_start_vm_utc": "2026-12-03T12:33:06.084+00:00"
+    },
+    "not_matched_to_independent_probe": {
+      "intervals_with_both_route_streaks": 0,
+      "first_interval_start_vm_utc": null
+    }
+  },
+  "fallback_timeline_vm_utc": {
+    "NOTICE_FALLBACK_START": "2026-12-03T12:33:59.735+00:00",
+    "NOTICE_FALLBACK_RETURNED": "2026-12-03T12:34:00.157+00:00"
+  },
+  "postcheck": {
+    "checked_at_utc": "2026-12-03T12:38:10.417+00:00",
+    "container_health": {
+      "api": "healthy",
+      "db": "healthy"
+    },
+    "http": {
+      "version": 200,
+      "list": 200,
+      "live": 200,
+      "ready": 200
+    },
+    "version": "0.2.0",
+    "db_pool_size": 4,
+    "verification_notice_id": 1,
+    "fallback_timer": "inactive",
+    "cleanup_guard": "already_inactive"
+  },
+  "matched_503_vm_logs": [
+    {
+      "timestamp": "2026-12-03T12:32:59.326+00:00",
+      "request_id": "ef4d8496-717f-4ca3-8022-8ff0c9d2158c",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2005.047,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:01.331+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:59.594+00:00",
+      "request_id": "8704ae2d-c8a8-47a6-921e-3a61fd409c28",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2004.168,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:01.598+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:32:59.855+00:00",
+      "request_id": "d9bc8288-cd65-40e3-9bfb-19e40e31a992",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2005.279,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:01.860+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:00.286+00:00",
+      "request_id": "288f1e14-569f-41e2-8bca-666faad81079",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2001.911,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:02.287+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:01.432+00:00",
+      "request_id": "a37dabe8-a493-4c34-8e40-178e8aa7f846",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.295,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:03.434+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:01.750+00:00",
+      "request_id": "5eb18d5f-2d72-4f1d-b328-3fc8d8bc6389",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.158,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:03.753+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:01.973+00:00",
+      "request_id": "0a3a297c-eef6-47eb-bdbe-85ad700cf28b",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2001.868,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:03.974+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:02.387+00:00",
+      "request_id": "54b70041-edb5-48bd-bfd4-57e30604ac4a",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.544,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:04.389+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:03.539+00:00",
+      "request_id": "ded68392-098a-4129-b149-d64c8054dbf7",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.685,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:05.541+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:03.860+00:00",
+      "request_id": "718ca8f2-9a54-4104-afaa-c8ca82ca6f6b",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.962,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:05.862+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:04.082+00:00",
+      "request_id": "54719b81-8b54-4157-8d33-0e6b367446a1",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.267,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:06.084+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:04.475+00:00",
+      "request_id": "393adf32-7b63-4bb0-bf74-4d1a07b6fab0",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.679,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:06.477+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:05.652+00:00",
+      "request_id": "fd0be820-1540-4e2e-af47-573affb43de6",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.502,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:07.654+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:05.973+00:00",
+      "request_id": "d625185c-229f-453a-85ff-fa2fc9b61ab7",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.734,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:07.975+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:06.201+00:00",
+      "request_id": "a1ff90f0-a2ca-4774-9af6-70989d8f86c5",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.155,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:08.203+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:06.581+00:00",
+      "request_id": "777d40c6-f5c2-4649-9ac0-54ca14afe910",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2003.107,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:08.584+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:07.769+00:00",
+      "request_id": "fd7705aa-4abd-4a89-9c33-346eae922e57",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.785,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:09.771+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:08.063+00:00",
+      "request_id": "1d6475da-1c6e-49e2-9a65-ec23906325e4",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.391,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:10.066+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:08.327+00:00",
+      "request_id": "e3e774cc-a2c0-4a42-9812-e2eb0e7658df",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.207,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:10.329+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:08.691+00:00",
+      "request_id": "c9d8259d-6d6f-4043-99ea-d75b6e6cf4b5",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2003.096,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:10.694+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:09.877+00:00",
+      "request_id": "a993e8b3-da10-405b-8a8a-6d73bd497bbb",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.167,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:11.880+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:10.163+00:00",
+      "request_id": "d476cffd-54e3-4b57-8b99-f56e54d15f14",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.398,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:12.165+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:10.484+00:00",
+      "request_id": "f0e90560-f2c1-47d9-b300-f1aa97d4a54c",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2005.233,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:12.489+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:10.805+00:00",
+      "request_id": "bbed7119-4db8-43ba-a0d9-fc79d1cd1345",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2004.023,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:12.809+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:11.988+00:00",
+      "request_id": "7a6b4cf4-5dc1-41e6-9c00-63845ecd04c4",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.908,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:13.990+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:12.276+00:00",
+      "request_id": "a1025391-6c5d-4cb9-9086-38d04d165667",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.796,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:14.278+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:12.625+00:00",
+      "request_id": "ed875e9a-70ac-4d19-8bec-0a12d58a6dd1",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.592,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:14.627+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:12.912+00:00",
+      "request_id": "369aaf74-6235-4ee1-9d9b-03cd1c55be80",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.82,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:14.914+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:14.124+00:00",
+      "request_id": "fb974945-5e47-448b-994b-9c17869caf77",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2004.72,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:16.128+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:14.380+00:00",
+      "request_id": "e2d2391f-540e-4e12-bcd7-416986e8f1f8",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.706,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:16.382+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:14.731+00:00",
+      "request_id": "7ca6e966-1179-4fde-a6e2-4007b10412fb",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.695,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:16.733+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:15.050+00:00",
+      "request_id": "089745a8-d5a3-4e3c-9bc4-8d38af4a6afa",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.488,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:17.052+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:16.235+00:00",
+      "request_id": "d212dd0d-2642-4925-b5e8-00db61e2a71f",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.225,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:18.237+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:16.492+00:00",
+      "request_id": "6423660e-15d9-4ad9-a875-cec73b4c7c68",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.844,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:18.494+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:16.844+00:00",
+      "request_id": "16e92c98-d267-4fc9-b994-e5c218d60f7c",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.631,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:18.846+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:17.164+00:00",
+      "request_id": "7b3284f1-fc2f-459a-ad3b-7a8b24175b27",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.009,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:19.166+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:18.344+00:00",
+      "request_id": "b6bd5e03-fdae-443f-9891-10cc18afe558",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.793,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:20.346+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:18.602+00:00",
+      "request_id": "59a76194-95a0-4828-8ee4-ff70ea3be52e",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.805,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:20.604+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:18.955+00:00",
+      "request_id": "9f65d72c-6260-4919-8e56-ffe97727e9d9",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.793,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:20.957+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:19.273+00:00",
+      "request_id": "b69f02f7-fa63-441a-83af-c3eb1aee87a6",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.927,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:21.275+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:20.455+00:00",
+      "request_id": "01f3b659-557b-46b1-b266-c644d6c6752b",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2001.892,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:22.456+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:20.710+00:00",
+      "request_id": "0adcd649-087b-425e-a53f-4608b397d9e6",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.055,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:22.712+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:21.077+00:00",
+      "request_id": "afbab267-f025-4921-abf5-72eeb0d8629f",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2001.83,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:23.078+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:21.383+00:00",
+      "request_id": "f48acdfc-e83d-4e3d-b1a5-234910c848a4",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2005.577,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:23.388+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:22.558+00:00",
+      "request_id": "1601a34b-e9f6-46e1-a2d6-69e4f0299076",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.66,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:24.560+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:22.847+00:00",
+      "request_id": "83b19889-1697-42a8-8057-0e9d2bde756b",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.071,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:24.850+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:23.196+00:00",
+      "request_id": "c4264e61-c8ec-4944-9ca1-f7e4e5a26565",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2003.091,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:25.199+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:23.548+00:00",
+      "request_id": "d1ebf9df-1772-40a7-b5d4-1726b8e06740",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.48,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:25.550+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:24.641+00:00",
+      "request_id": "d5081ecd-fca9-4212-851a-94b08097818f",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2001.218,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:26.642+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:24.950+00:00",
+      "request_id": "a5399c2c-51b2-402f-9826-0c85a1464b9d",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.267,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:26.953+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:25.302+00:00",
+      "request_id": "249d37c0-4249-4689-94a9-8897284c089d",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.625,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:27.304+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:25.573+00:00",
+      "request_id": "05355819-06cc-414e-a44e-7bc6c9f57d12",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.7,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:27.575+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:26.829+00:00",
+      "request_id": "4ad3dfab-16c0-4d62-ae4f-98807397ffb7",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.702,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:28.831+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:27.114+00:00",
+      "request_id": "34616c50-df20-48b2-af7f-d2c4ac7eb865",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.492,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:29.117+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:27.431+00:00",
+      "request_id": "a5d232bb-0ac1-4bcb-8da9-8d11ac1db525",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2004.277,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:29.435+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:27.657+00:00",
+      "request_id": "d51a72b4-716b-4bf7-8076-9528603614fb",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.473,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:29.659+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:28.932+00:00",
+      "request_id": "bbaab098-fb6b-4b05-84ba-0de2d1b38bf4",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.726,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:30.934+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:29.219+00:00",
+      "request_id": "25c3eec8-947c-4da2-ae3e-b18568be426c",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.555,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:31.222+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:29.538+00:00",
+      "request_id": "195773d0-a575-4619-9ec1-4350e52fcad4",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.499,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:31.540+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:29.763+00:00",
+      "request_id": "b06c0ba1-3076-4d7e-9937-04e962c6a985",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.165,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:31.765+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:31.042+00:00",
+      "request_id": "b72ce4a3-7159-47b4-a531-8156b67d2bc4",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.412,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:33.044+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:31.475+00:00",
+      "request_id": "0ef4b9bd-68d0-476a-a674-3ef3fca0b60f",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.216,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:33.477+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:31.642+00:00",
+      "request_id": "1b087b2a-fcda-4221-979d-e81f18ecdb9b",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2001.907,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:33.643+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:31.883+00:00",
+      "request_id": "ec27ca8d-45a5-4dd3-a01c-fdead55282d5",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2003.14,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:33.886+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:33.162+00:00",
+      "request_id": "69f5c97b-8249-4f78-a6b1-60c566f13176",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.438,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:35.165+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:33.594+00:00",
+      "request_id": "8ca0f882-510f-4058-8e2b-7312cf492ce1",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.368,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:35.596+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:33.751+00:00",
+      "request_id": "7490e557-d392-434c-8641-55d80ba5ebc8",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.86,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:35.753+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:33.990+00:00",
+      "request_id": "c9e1b5c3-b260-41a7-b359-2b9fee9f3532",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2003.124,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:35.993+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:35.294+00:00",
+      "request_id": "623793e9-aad0-4063-bb5b-8df70ec2cf59",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.625,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:37.296+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:35.714+00:00",
+      "request_id": "51d73787-50d3-4ef5-8eff-4c8412deebf9",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.745,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:37.716+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:35.869+00:00",
+      "request_id": "29f786a0-6bc4-49dd-b4f6-addff4c1b28a",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.584,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:37.871+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:36.107+00:00",
+      "request_id": "f65860b2-3258-4759-8db7-b27504a20e1e",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.433,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:38.109+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:37.434+00:00",
+      "request_id": "ddd29dd7-22a2-4f65-be1d-9f060be241c2",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.843,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:39.436+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:37.830+00:00",
+      "request_id": "14569e7f-9b79-4e0a-8989-3500e4b0c2a6",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.359,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:39.833+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:37.987+00:00",
+      "request_id": "2860de88-7334-4016-b6ce-3ea2fca242b6",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.11,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:39.989+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:38.229+00:00",
+      "request_id": "b56dfb57-29bc-49ea-8eae-e3d9935ed2b6",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.326,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:40.231+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:39.559+00:00",
+      "request_id": "d56870d0-49ca-4724-a990-96051a0bac2a",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.899,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:41.561+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:39.959+00:00",
+      "request_id": "6b875094-a6da-48cb-a7c2-7213c2a35fc2",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.148,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:41.962+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:40.088+00:00",
+      "request_id": "3aaa49a4-00b9-43fe-b4cf-b26eebb0b51c",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.696,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:42.090+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:40.373+00:00",
+      "request_id": "661a5633-1925-4d61-a6e5-2a5698e6479b",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.432,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:42.375+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:41.662+00:00",
+      "request_id": "d91c336d-56c9-4714-ad5f-251304468af5",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2005.712,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:43.667+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:42.062+00:00",
+      "request_id": "a0648902-702e-46ac-ba7c-6c170086336e",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.597,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:44.064+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:42.191+00:00",
+      "request_id": "28584e01-f1ff-4b46-9a32-262913a5713b",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.634,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:44.193+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:42.494+00:00",
+      "request_id": "c6f5647c-4169-4787-ab4e-832e0913cdd2",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.962,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:44.496+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:43.774+00:00",
+      "request_id": "967143c3-e6f0-4ee1-bf22-60d544ff6f0c",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.48,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:45.777+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:44.159+00:00",
+      "request_id": "11237948-17fb-4dc4-a7b8-39c2f225b1d3",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.967,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:46.161+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:44.323+00:00",
+      "request_id": "2b55a23c-5778-4708-b9cf-27d0c3d390fe",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2001.385,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:46.324+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:44.612+00:00",
+      "request_id": "192e8eb9-a9ce-4625-a6ca-8e40438fde14",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2004.121,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:46.616+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:45.883+00:00",
+      "request_id": "f2ed4394-48c5-4434-ba37-809e8181860d",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.546,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:47.885+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:46.266+00:00",
+      "request_id": "77da684a-c886-4c5e-a9b5-86f499cc21a9",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.483,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:48.268+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:46.428+00:00",
+      "request_id": "86f20549-4992-4139-b096-2cf51f7567c7",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.768,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:48.430+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:46.716+00:00",
+      "request_id": "fc63443c-dc33-45e7-bef1-d570aab06aaa",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.486,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:48.718+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:47.990+00:00",
+      "request_id": "e0950d78-b6a5-49a9-a059-b3fd6618aa82",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.634,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:49.993+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:48.405+00:00",
+      "request_id": "c126d520-db78-4ac3-a7ee-f99db46fc7a6",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.435,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:50.407+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:48.532+00:00",
+      "request_id": "4b4f5821-4723-4643-b067-2f01bbf40cb8",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.483,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:50.534+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:48.821+00:00",
+      "request_id": "8d18f977-b6de-4dc5-8808-1783c582ce1a",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2003.889,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:50.824+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:50.098+00:00",
+      "request_id": "5b9111c3-8680-482d-a8a0-ead89bdefce7",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.488,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:52.101+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:50.545+00:00",
+      "request_id": "99f361b8-c765-4739-89f8-15abf69c5430",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.067,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:52.548+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:50.639+00:00",
+      "request_id": "5be74936-3dd2-474a-88d2-0c22770f8f47",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2003.789,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:52.642+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:50.926+00:00",
+      "request_id": "a50abfd6-5a8c-4208-81ad-1efe6054b331",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2003.514,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:52.929+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:52.230+00:00",
+      "request_id": "dddb62e3-29c6-44f0-b85d-e75e5d1ceaef",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.043,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:54.233+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:52.674+00:00",
+      "request_id": "29571707-653f-4e3c-99c9-adf895152234",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2003.664,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:54.677+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:52.746+00:00",
+      "request_id": "23aadfd5-1050-4884-bd28-841c99f5a6f7",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2004.653,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:54.750+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:53.055+00:00",
+      "request_id": "06a93159-d862-40da-bf68-cbb3a417d565",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2003.006,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:55.058+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:54.354+00:00",
+      "request_id": "69d16951-0014-453d-8065-936443c12805",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2005.737,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:56.359+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:54.776+00:00",
+      "request_id": "b2f61842-48f2-406d-aa2f-87cf173ff7dc",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2007.395,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:56.783+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:54.836+00:00",
+      "request_id": "38165605-8908-4866-8e8a-3c384ea87be6",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.438,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:56.838+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:55.181+00:00",
+      "request_id": "09f8b2a4-6990-4259-aefa-2e5282a73672",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.757,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:57.183+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:56.461+00:00",
+      "request_id": "2ebbd984-abb1-4815-aefe-e74a9fa4b573",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2004.969,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:58.465+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:56.907+00:00",
+      "request_id": "44794b98-465b-41bc-ae6b-4870469fca18",
+      "method": "GET",
+      "path": "/notices",
+      "status_code": 503,
+      "duration_ms": 2002.631,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:58.909+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:56.939+00:00",
+      "request_id": "8834fc33-602d-45dd-bcd9-0fbb08d9c2d2",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2001.723,
+      "origin": "independent_probe_id",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:58.940+00:00"
+    },
+    {
+      "timestamp": "2026-12-03T12:33:57.289+00:00",
+      "request_id": "616aa05e-6a9c-49bb-8dfb-770d6f395571",
+      "method": "GET",
+      "path": "/health/ready",
+      "status_code": 503,
+      "duration_ms": 2002.065,
+      "origin": "not_matched_to_independent_probe",
+      "derived_completion_at_vm_utc": "2026-12-03T12:33:59.291+00:00"
+    }
+  ],
+  "fixed_vm_journal_audit": {
+    "executor_markers": [],
+    "executor_timeline": [],
+    "executor_window_since_vm_utc": "2026-12-03T12:32:59.161+00:00",
+    "executor_window_markers": [],
+    "fallback_markers": [
+      "NOTICE_FALLBACK_START",
+      "NOTICE_FALLBACK_RETURNED"
+    ],
+    "fallback_timer_state_before_disarm": "inactive"
+  }
+}

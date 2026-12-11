@@ -1,0 +1,3837 @@
+{
+  "verified": true,
+  "events_utc": {
+    "stop_requested": "2026-12-03T08:05:26.769+00:00",
+    "stopped_confirmed": "2026-12-03T08:05:31.536+00:00",
+    "start_requested": "2026-12-03T08:05:57.197+00:00",
+    "both_backends_returned": "2026-12-03T08:06:40.964+00:00"
+  },
+  "poll_interval_per_route_s": 0.5,
+  "hold_s_after_stopped": 25,
+  "targets": {
+    "overall_http_200_pct": 95,
+    "stop_request_to_stable_s": 10
+  },
+  "cloud_before": {
+    "lab": {
+      "api-a": "Running",
+      "api-b": "Running",
+      "gateway": "Running"
+    },
+    "existing_service": "Running"
+  },
+  "initial_ready_backends": [
+    "api-a",
+    "api-b"
+  ],
+  "lab_loopback_listeners_verified": {
+    "gateway": true,
+    "api-a": true,
+    "api-b": true
+  },
+  "notice_id": 1,
+  "probes": {
+    "list": [
+      {
+        "sent_at": "2026-12-03T08:05:06.767+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "044d1e4b-aa03-4a2c-9140-683f84d09060",
+        "at": "2026-12-03T08:05:06.863+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:07.271+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "2f57bcca-88fa-4f88-a38d-7b435fcba30c",
+        "at": "2026-12-03T08:05:07.333+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:07.777+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4aaf4489-13d1-4b2a-a18f-dcce24102273",
+        "at": "2026-12-03T08:05:07.842+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:08.291+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f0e634da-32a1-4eef-9357-bb410f505f34",
+        "at": "2026-12-03T08:05:08.321+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:08.815+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e43e7dd3-5b57-42db-a91f-7cb772ce6529",
+        "at": "2026-12-03T08:05:08.844+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:09.345+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "d294e878-81e2-40d0-af88-978e9c6664c0",
+        "at": "2026-12-03T08:05:09.505+00:00",
+        "ms": 172.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:09.847+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6b5e24c0-5863-4189-a992-f7cc50d3a2e6",
+        "at": "2026-12-03T08:05:09.864+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:10.347+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f8df82ac-23e9-4032-9385-b0e101f81f39",
+        "at": "2026-12-03T08:05:10.445+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:10.852+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "5c8aaf2b-3a56-4a98-8a0c-bee41148ef1c",
+        "at": "2026-12-03T08:05:10.873+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:11.365+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "cbd50733-25be-4977-8c93-b334ceb53220",
+        "at": "2026-12-03T08:05:11.405+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:11.878+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e177bcae-a75e-4fec-8df9-44afabea2758",
+        "at": "2026-12-03T08:05:11.899+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:12.379+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "3b5a83da-a982-40e6-993f-cec6216ed430",
+        "at": "2026-12-03T08:05:12.410+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:12.884+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "1c7afb5d-0adc-4782-b367-9e024acee6b7",
+        "at": "2026-12-03T08:05:13.043+00:00",
+        "ms": 156.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:13.418+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "a46fcdfa-68ac-4fff-a755-ebd25e7b989c",
+        "at": "2026-12-03T08:05:13.592+00:00",
+        "ms": 172.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:13.929+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "29332d29-cea8-4a6d-9644-085fa8e9d35a",
+        "at": "2026-12-03T08:05:13.999+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:14.437+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "f855b329-803c-4de4-a709-ce94ab032d03",
+        "at": "2026-12-03T08:05:14.568+00:00",
+        "ms": 140.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:14.943+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "8b677e40-81e6-4e55-887e-1edc5a7c5f39",
+        "at": "2026-12-03T08:05:15.045+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:15.460+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "8311cfc3-2943-41fd-a2bc-b6c5c59697ab",
+        "at": "2026-12-03T08:05:15.597+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:15.979+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "c2ea9c0e-2f48-4d50-8fb3-13517e621558",
+        "at": "2026-12-03T08:05:16.095+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:16.492+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "62fdcf42-9150-4907-92cf-4a5d28db1154",
+        "at": "2026-12-03T08:05:16.606+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:17.002+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "d5d41a1a-975c-4f5a-8c96-20620d682e63",
+        "at": "2026-12-03T08:05:17.278+00:00",
+        "ms": 282.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:17.500+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "4ae44085-c725-4fa7-8142-b030b32c90ec",
+        "at": "2026-12-03T08:05:17.597+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:18.010+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "0424e604-3baf-4e81-a89d-708ad5fcfd76",
+        "at": "2026-12-03T08:05:18.131+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:18.507+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "4da32e8b-6531-4c3e-b04c-dcc621f3153b",
+        "at": "2026-12-03T08:05:18.607+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:19.026+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "6c8b6ac3-d960-4d54-ba95-069d1c25fa11",
+        "at": "2026-12-03T08:05:19.198+00:00",
+        "ms": 171.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:19.543+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "694c782b-7129-4a99-8f02-3edc8803d0a9",
+        "at": "2026-12-03T08:05:19.644+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:20.062+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "f77fc958-390e-4486-b684-c0de9792aa01",
+        "at": "2026-12-03T08:05:20.169+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:20.566+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "d6414b4e-3db4-4424-a409-14d279caf2b0",
+        "at": "2026-12-03T08:05:20.661+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:21.056+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "e8bacac4-4b91-473a-8d2f-b52ce51902d3",
+        "at": "2026-12-03T08:05:21.205+00:00",
+        "ms": 140.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:21.568+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "d08c4882-3d8e-408c-b095-9b0302c1d13c",
+        "at": "2026-12-03T08:05:21.690+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:22.090+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "78b0a7a2-3de8-447d-9d34-58ed6752680b",
+        "at": "2026-12-03T08:05:22.234+00:00",
+        "ms": 141.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:22.599+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "0cd9e79d-7f54-45f0-af4e-210dbf2a932a",
+        "at": "2026-12-03T08:05:22.739+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:23.127+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "11693039-496b-4b43-b881-5cc34de4fc94",
+        "at": "2026-12-03T08:05:23.201+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:23.630+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "e37d729d-ef9e-4ab1-afad-e83945bbe0bc",
+        "at": "2026-12-03T08:05:23.706+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:24.149+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "69a72930-333e-428f-b6b1-f1eef0a1dc60",
+        "at": "2026-12-03T08:05:24.213+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:24.664+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "fba93524-2895-45eb-b4de-bdf28f44b108",
+        "at": "2026-12-03T08:05:24.744+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:25.190+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "591de0eb-87da-4d83-b367-b938e7f51450",
+        "at": "2026-12-03T08:05:25.274+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:25.695+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "8e4f5eaa-f77c-4eb6-9be0-b10e91c90952",
+        "at": "2026-12-03T08:05:25.717+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:26.217+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "fa8ff6d6-0b6d-4a79-b570-ee3df05cdcc0",
+        "at": "2026-12-03T08:05:26.289+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:26.726+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "41c92ffe-a074-4e4c-87a5-19ea8f88e1a2",
+        "at": "2026-12-03T08:05:26.800+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:27.238+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "6776bdf4-76a9-4fbc-8fa0-7b41f179c7fd",
+        "at": "2026-12-03T08:05:27.312+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:27.743+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "0c3b5717-e1a6-4fa9-a356-ea977d5054a2",
+        "at": "2026-12-03T08:05:27.810+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:28.259+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "4e3a01a0-c311-48be-9f03-bc9fb83b162d",
+        "at": "2026-12-03T08:05:28.339+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:28.768+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 503,
+        "backend": null,
+        "request_id": null,
+        "at": "2026-12-03T08:05:28.777+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:29.284+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 503,
+        "backend": null,
+        "request_id": null,
+        "at": "2026-12-03T08:05:29.343+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:29.793+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "1da671b6-d6ba-4ae8-b916-d1fa15ffd7fd",
+        "at": "2026-12-03T08:05:29.861+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:30.303+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5e8b01b1-cffc-43ff-9390-f9ca7d4895b5",
+        "at": "2026-12-03T08:05:30.329+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:30.826+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f19e84ea-ccb5-4e29-8a79-0f984d2d499f",
+        "at": "2026-12-03T08:05:30.940+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:31.337+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f3cf7597-8e24-48a2-99ba-cab91fe27d67",
+        "at": "2026-12-03T08:05:31.358+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:31.847+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ccf7168c-ed79-4ab6-9e2e-b19e4005a08b",
+        "at": "2026-12-03T08:05:31.873+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:32.347+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "41a2533e-e5a5-4af8-9b2b-748d17c3fd2e",
+        "at": "2026-12-03T08:05:32.378+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:32.863+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d6901bf2-3f9e-46d5-add1-63481404ab9b",
+        "at": "2026-12-03T08:05:32.881+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:33.363+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "90128c01-ed6c-4f78-a2ed-438a01e2374b",
+        "at": "2026-12-03T08:05:33.395+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:33.866+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ff2c0d1a-8b1e-43cf-9be6-0110a79d216c",
+        "at": "2026-12-03T08:05:33.891+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:34.380+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f0f1733a-cee2-4c15-9303-9ccf1f556f9f",
+        "at": "2026-12-03T08:05:34.410+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:34.884+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6b4467bc-5b3a-42fe-9268-71311640df46",
+        "at": "2026-12-03T08:05:34.906+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:35.394+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "aad1fd3d-5669-4af7-91e2-26ee2a67b370",
+        "at": "2026-12-03T08:05:35.422+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:35.895+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f3709693-8996-4ab7-abc1-3e74341aad0a",
+        "at": "2026-12-03T08:05:36.049+00:00",
+        "ms": 156.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:36.398+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "af572362-0f76-4358-89c9-9289b3456fb3",
+        "at": "2026-12-03T08:05:36.424+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:36.912+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "83ed9f59-a5f9-4407-ab77-a53895d80b95",
+        "at": "2026-12-03T08:05:36.934+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:37.422+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "64fb3625-828d-4649-b84f-b09c504d5f5e",
+        "at": "2026-12-03T08:05:37.455+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:37.925+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8c503b80-5da0-428a-8f28-d5801de886be",
+        "at": "2026-12-03T08:05:37.944+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:38.420+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "58220cd2-19d4-4e52-bf3d-9d38fb1228da",
+        "at": "2026-12-03T08:05:38.447+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:38.927+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "a412430d-849c-4a7f-87eb-9053a7a568bb",
+        "at": "2026-12-03T08:05:38.946+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:39.442+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "800d0315-fea1-46e0-a3df-5e899fab8e85",
+        "at": "2026-12-03T08:05:39.463+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:39.937+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c5f6882e-d102-4efb-8585-b4599386ac3f",
+        "at": "2026-12-03T08:05:39.963+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:40.437+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "658ad634-5aa8-45de-8e79-dafcfb1cbace",
+        "at": "2026-12-03T08:05:40.464+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:40.937+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4663bc47-af9e-4afc-8107-b35301b7fd64",
+        "at": "2026-12-03T08:05:40.976+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:41.437+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b1ca28b9-3844-4798-96ac-de0e34446237",
+        "at": "2026-12-03T08:05:41.514+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:41.961+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "39987b3d-3c70-403f-a96e-ca258135f2e2",
+        "at": "2026-12-03T08:05:42.032+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:42.474+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "24c51123-997e-475b-a761-e27b79699109",
+        "at": "2026-12-03T08:05:42.508+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:42.974+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e23b96f4-0b9b-42c2-bf3f-9e0fc6524d0b",
+        "at": "2026-12-03T08:05:43.042+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:43.473+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "61d5b99c-8d28-46ac-a405-73d50c731dee",
+        "at": "2026-12-03T08:05:43.557+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:43.964+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b07de7b5-4844-45ee-b45b-6dc965f88d16",
+        "at": "2026-12-03T08:05:44.104+00:00",
+        "ms": 141.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:44.488+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "71c35b6f-3cea-438f-ac45-1074d3da1a78",
+        "at": "2026-12-03T08:05:44.566+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:44.996+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f4a3a5d3-3b4b-48c0-9f7e-9ab6c2ea9d3c",
+        "at": "2026-12-03T08:05:45.103+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:45.497+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "34d1a7bc-7bfa-4979-97e0-5660dab5f76f",
+        "at": "2026-12-03T08:05:45.574+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:46.019+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f5ec06fd-d51c-409e-844a-6e6fbe028a14",
+        "at": "2026-12-03T08:05:46.171+00:00",
+        "ms": 156.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:46.530+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d551018e-53b5-4700-9c5e-c4a4f9b75f40",
+        "at": "2026-12-03T08:05:46.564+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:47.037+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0bc31a6a-ca5a-48dc-bdad-f2521ce4f1b8",
+        "at": "2026-12-03T08:05:47.062+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:47.539+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "782100e2-719a-43f7-87e5-290809ecf71a",
+        "at": "2026-12-03T08:05:47.560+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:48.050+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "01271f83-d931-42ea-bd9d-f87f2f19a49e",
+        "at": "2026-12-03T08:05:48.146+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:48.558+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "32bcf94a-381a-41f4-88a2-100aeb00c09d",
+        "at": "2026-12-03T08:05:48.577+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:49.069+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6e65d906-1428-46fd-84ce-2be89f4386a5",
+        "at": "2026-12-03T08:05:49.102+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:49.594+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "be1e3670-7431-47f0-9cc0-29bf167d2f59",
+        "at": "2026-12-03T08:05:49.699+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:50.106+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "804d7e45-c48c-480e-8a5b-a05b146fee88",
+        "at": "2026-12-03T08:05:50.133+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:50.622+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9daf742d-ebba-404e-b44a-d5de254c5a86",
+        "at": "2026-12-03T08:05:50.698+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:51.127+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4e26b5e8-42a4-47b8-abe9-d020d446f71e",
+        "at": "2026-12-03T08:05:51.160+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:51.643+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f67ae5b9-db20-4197-b411-4feb7ef58284",
+        "at": "2026-12-03T08:05:51.735+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:52.152+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7bc3a2d4-d066-4df6-acba-1ad3da527c3c",
+        "at": "2026-12-03T08:05:52.189+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:52.661+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7ba7c841-8bfe-46e0-838f-f74b346acbbc",
+        "at": "2026-12-03T08:05:52.694+00:00",
+        "ms": 46.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:53.160+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7410fef0-22f9-4ac6-ac84-7d7dda1541ab",
+        "at": "2026-12-03T08:05:53.187+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:53.668+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4ce985a9-c1af-4010-ae71-7944758d03ae",
+        "at": "2026-12-03T08:05:53.748+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:54.189+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b3351b15-06c0-40ae-b29e-3a88db11fb06",
+        "at": "2026-12-03T08:05:54.216+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:54.688+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f6699ee0-4eb4-47b8-8979-650f51f8148f",
+        "at": "2026-12-03T08:05:54.755+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:55.217+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4cb9266f-05e8-4959-99f9-7cc55acc8542",
+        "at": "2026-12-03T08:05:55.336+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:55.714+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0c1ae0f0-f83a-4f51-99fe-ab827b7d99c2",
+        "at": "2026-12-03T08:05:55.737+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:56.224+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d88e8ffa-ad97-4864-a9c9-a93c83ada80c",
+        "at": "2026-12-03T08:05:56.245+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:56.741+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d43ea6ac-c1a1-4ad3-8bab-8d25ac9de4a3",
+        "at": "2026-12-03T08:05:56.775+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:57.243+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e9ecec87-64b7-45a4-94bb-d761afd9841e",
+        "at": "2026-12-03T08:05:57.266+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:57.757+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6a50d2ef-52d0-4319-9ab8-cd3d5c361572",
+        "at": "2026-12-03T08:05:57.822+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:58.278+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e47d90c8-e9ad-4de3-8461-1d01e3082ba5",
+        "at": "2026-12-03T08:05:58.312+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:58.792+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0ad9312f-1f54-4ef3-9d34-f47f964c6532",
+        "at": "2026-12-03T08:05:58.876+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:59.301+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5f96b536-69a6-4ffc-ba38-70ee6bebe269",
+        "at": "2026-12-03T08:05:59.323+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:59.793+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f889102e-4dab-4d3a-9de9-de6f50e2a9a3",
+        "at": "2026-12-03T08:05:59.812+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:00.308+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0e5b5234-6ae1-4ebc-b4fc-f572cbed3542",
+        "at": "2026-12-03T08:06:00.394+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:00.825+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "352d25c7-8289-4692-bb80-db383eaa4a1f",
+        "at": "2026-12-03T08:06:00.964+00:00",
+        "ms": 141.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:01.324+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6a8966e0-ebde-4a9b-906d-c4737374c462",
+        "at": "2026-12-03T08:06:01.366+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:01.825+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "77c8fdd1-0d2c-4a98-a295-27b3b728ef17",
+        "at": "2026-12-03T08:06:01.861+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:02.335+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e417a688-60e8-4fae-bc49-11a1f8d09e87",
+        "at": "2026-12-03T08:06:02.363+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:02.859+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e864d964-8ffe-4abf-8154-e030dfba4a70",
+        "at": "2026-12-03T08:06:02.890+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:03.368+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5fcab85a-b5f3-44d9-91e2-b4e8da447b26",
+        "at": "2026-12-03T08:06:03.411+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:03.891+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "89b0a50e-46b0-436e-93dc-6b7244eb1518",
+        "at": "2026-12-03T08:06:03.931+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:04.392+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e4801383-8b19-4e31-9f1f-85ac5187445a",
+        "at": "2026-12-03T08:06:04.417+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:04.892+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ffa26a88-6ddd-4321-a92e-e93788aa0bc5",
+        "at": "2026-12-03T08:06:04.909+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:05.407+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "238e1a45-57b4-437b-8857-119b555cdd15",
+        "at": "2026-12-03T08:06:05.440+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:05.924+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8fd06b06-73c9-4a5b-8960-7cf950a923f2",
+        "at": "2026-12-03T08:06:05.959+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:06.418+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f40a0ee3-3768-40b0-9bc5-0aff9c60727a",
+        "at": "2026-12-03T08:06:06.442+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:06.941+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c8fa3ffe-5894-49c4-9c8a-96c318eb878b",
+        "at": "2026-12-03T08:06:06.975+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:07.436+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8865a924-b2fd-4190-8e91-5e1a8af9e22e",
+        "at": "2026-12-03T08:06:07.478+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:07.941+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "00c83fce-044c-4f7a-88dd-f750d0336082",
+        "at": "2026-12-03T08:06:07.972+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:08.458+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "26d24452-156c-412e-a798-45133f27428f",
+        "at": "2026-12-03T08:06:08.476+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:08.958+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4da750cf-991f-4c65-a24a-ff4013f15ec8",
+        "at": "2026-12-03T08:06:08.975+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:09.450+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "fac6be15-e2c8-45ef-9fb5-c751b245d98e",
+        "at": "2026-12-03T08:06:09.472+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:09.958+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b44f9279-2ae6-4557-9ee6-566efba648c0",
+        "at": "2026-12-03T08:06:10.365+00:00",
+        "ms": 407.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:10.459+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "61f7afff-a3c8-41db-a5f1-919cbb25ceb0",
+        "at": "2026-12-03T08:06:10.577+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:10.959+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d6b24463-6fd7-4d73-899c-edb1dff5dc10",
+        "at": "2026-12-03T08:06:11.097+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:11.475+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8f78291d-c09c-47f5-ad18-eecfdd08eb9e",
+        "at": "2026-12-03T08:06:11.498+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:11.993+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0e3c23bf-e0bb-49a1-a441-c940a0e44f56",
+        "at": "2026-12-03T08:06:12.011+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:12.503+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "1b656294-5eb9-4cba-bc8b-f24aa9092b9a",
+        "at": "2026-12-03T08:06:12.529+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:13.005+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ebe1dad6-8afd-4978-ac08-a78c44910ab2",
+        "at": "2026-12-03T08:06:13.028+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:13.501+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e8fe4409-7836-4cb9-86e1-e017ecc21a1e",
+        "at": "2026-12-03T08:06:13.526+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:14.001+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4a2245c7-f4ba-41f2-902d-e8f80a893fee",
+        "at": "2026-12-03T08:06:14.037+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:14.509+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7e8c665e-7051-499d-a2af-2c4e17402fea",
+        "at": "2026-12-03T08:06:14.602+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:15.024+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "a176deff-b958-4234-adc6-9c97e1042d4e",
+        "at": "2026-12-03T08:06:15.092+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:15.534+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "43dfbe1f-41ee-49ef-a4b5-40f88693567d",
+        "at": "2026-12-03T08:06:15.640+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:16.034+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "50ef6b11-0967-4676-a59b-2e0d203b52c7",
+        "at": "2026-12-03T08:06:16.163+00:00",
+        "ms": 140.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:16.525+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5b1a4ad5-1ac8-4820-97e7-0a07235916e4",
+        "at": "2026-12-03T08:06:16.643+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:17.043+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8426f9ac-adce-44be-94e8-64d7d973465c",
+        "at": "2026-12-03T08:06:17.109+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:17.559+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d6e60dd6-60ee-43ee-9e6e-4822d9b8498c",
+        "at": "2026-12-03T08:06:17.609+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:18.075+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9117dc90-ccb3-4747-b69e-8b5c7ce5fdac",
+        "at": "2026-12-03T08:06:18.143+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:18.591+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d021aa94-9114-4ae8-9907-e7397882d41e",
+        "at": "2026-12-03T08:06:18.667+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:19.091+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7b67e7ca-0654-431f-83bc-e6883b3812db",
+        "at": "2026-12-03T08:06:19.230+00:00",
+        "ms": 141.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:19.597+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "35d80b70-637d-4ef9-b98c-9f1d0e36c379",
+        "at": "2026-12-03T08:06:19.673+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:20.112+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "aa35bf95-0a93-42db-81ca-0d618f4dd20b",
+        "at": "2026-12-03T08:06:20.213+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:20.613+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d0890897-bb60-4b8e-8ab6-b284945ca503",
+        "at": "2026-12-03T08:06:20.681+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:21.105+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "94ea3b97-05af-441a-bed7-5172f2303ea5",
+        "at": "2026-12-03T08:06:21.130+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:21.628+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "52c219c8-7100-471a-8e06-8ff1cc163062",
+        "at": "2026-12-03T08:06:21.773+00:00",
+        "ms": 157.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:22.123+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "19c4dc6b-4d88-48dd-8c1c-f3ef3a938fab",
+        "at": "2026-12-03T08:06:22.142+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:22.640+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "33006925-d03f-48b5-a6d4-9652f310f99b",
+        "at": "2026-12-03T08:06:22.709+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:23.134+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "33385d50-8a70-40a3-9b7f-7fdcb94e267a",
+        "at": "2026-12-03T08:06:23.266+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:23.647+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6bdd9091-6edc-4fbc-88cb-f29d6c19d515",
+        "at": "2026-12-03T08:06:23.713+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:24.165+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0ad44a2d-2bb8-4a44-8fe6-9f00662c46a9",
+        "at": "2026-12-03T08:06:24.303+00:00",
+        "ms": 141.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:24.664+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6adde614-82b3-4bc3-bae3-ed829e5c8147",
+        "at": "2026-12-03T08:06:24.784+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:25.195+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "00fdd618-61a0-4cdd-8846-a9241d22b0a1",
+        "at": "2026-12-03T08:06:25.217+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:25.707+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9242dccc-8b31-431c-b076-bd188e8329c0",
+        "at": "2026-12-03T08:06:25.763+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:26.206+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d7e17512-e1b2-4be6-8be2-f59a116a6e33",
+        "at": "2026-12-03T08:06:26.304+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:26.696+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "79a1f878-5702-4588-82b9-8bfc902bc874",
+        "at": "2026-12-03T08:06:26.765+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:27.206+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "97b08049-2df7-4835-bb05-4b004bc9c499",
+        "at": "2026-12-03T08:06:27.278+00:00",
+        "ms": 79.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:27.706+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "812662bd-bc52-4daa-b8f0-f3bce5d3e9c6",
+        "at": "2026-12-03T08:06:27.777+00:00",
+        "ms": 79.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:28.206+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f2a8b00c-fcf0-44e8-a4c2-324effb36ae3",
+        "at": "2026-12-03T08:06:28.302+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:28.730+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8630f123-14fd-40e3-98e2-a074ddb419d5",
+        "at": "2026-12-03T08:06:28.869+00:00",
+        "ms": 140.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:29.230+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "fe6911b6-1295-4e08-9737-cda684a94b0f",
+        "at": "2026-12-03T08:06:29.309+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:29.748+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "323585e6-894b-41cf-bf2d-10891ccce49c",
+        "at": "2026-12-03T08:06:29.770+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:30.259+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "92ed64f0-bd3a-430c-abe9-cc4ede32020c",
+        "at": "2026-12-03T08:06:30.396+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:30.772+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f61e75dd-4b01-4565-b68a-afe8140638de",
+        "at": "2026-12-03T08:06:30.838+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:31.292+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "20b21122-0076-4c09-9004-36fbb6463574",
+        "at": "2026-12-03T08:06:31.408+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:31.811+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4cac26bc-03ae-44ef-b0c8-89a0ea0bad37",
+        "at": "2026-12-03T08:06:31.933+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:32.320+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0124e72a-8f65-4110-8a94-a5ec5f57e28a",
+        "at": "2026-12-03T08:06:32.440+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:32.835+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f6358573-404e-4e0e-9f5e-fd1f6086bc10",
+        "at": "2026-12-03T08:06:32.900+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:33.338+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d88a904e-48e8-41ef-bbb3-447c3b39e2ff",
+        "at": "2026-12-03T08:06:33.375+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:33.852+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "36f93355-ee64-4bbb-ac2f-65064be24069",
+        "at": "2026-12-03T08:06:33.877+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:34.369+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8e3a2e34-d9b6-447f-a33b-bf1324bd0a22",
+        "at": "2026-12-03T08:06:34.445+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:34.870+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2c9d0420-078a-43bd-88be-a805e0e15d1e",
+        "at": "2026-12-03T08:06:34.942+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:35.383+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "068176a9-3c55-47ff-8b6f-9a093378dad1",
+        "at": "2026-12-03T08:06:35.539+00:00",
+        "ms": 156.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:35.886+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4a568115-7843-4cba-842b-64b325864624",
+        "at": "2026-12-03T08:06:35.913+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:36.391+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "22304b52-0981-4aba-aeda-ee00ab4bd2ed",
+        "at": "2026-12-03T08:06:36.485+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:36.894+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9e7b528d-8d1f-484a-9f13-b8ff2b84ed25",
+        "at": "2026-12-03T08:06:37.217+00:00",
+        "ms": 328.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:37.391+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "40231721-a3dd-48d0-bd74-aeb13373f4ac",
+        "at": "2026-12-03T08:06:37.531+00:00",
+        "ms": 141.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:37.900+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "bbf0d992-b485-4662-baaf-69d2fba73808",
+        "at": "2026-12-03T08:06:38.032+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:38.424+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8276dfec-46d4-4aad-adc8-a29efbba5df7",
+        "at": "2026-12-03T08:06:38.481+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:38.924+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9ec50f84-3f76-4205-8103-12f815494beb",
+        "at": "2026-12-03T08:06:38.985+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:39.432+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "537fa59b-8052-40b6-8976-eeb8d18f8bae",
+        "at": "2026-12-03T08:06:39.549+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:39.948+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6d438cee-4b0f-492b-bf2b-0a0993b5cfc0",
+        "at": "2026-12-03T08:06:39.980+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:40.456+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "c298a236-3e7d-40a4-b466-c941d73c5584",
+        "at": "2026-12-03T08:06:40.595+00:00",
+        "ms": 141.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:40.956+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "18378c29-1423-4084-b39c-e79b292e2fcc",
+        "at": "2026-12-03T08:06:41.310+00:00",
+        "ms": 360.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:41.464+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e115382e-d8d7-44b2-9df0-4c863c497a7c",
+        "at": "2026-12-03T08:06:41.498+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:41.969+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6ac573db-a21e-425e-a22d-6617e0521949",
+        "at": "2026-12-03T08:06:41.976+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:42.475+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8388b0a6-62f9-45eb-8dd1-91b388c276a4",
+        "at": "2026-12-03T08:06:42.509+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:42.980+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2820622a-e184-481f-aacc-f225ca7ff025",
+        "at": "2026-12-03T08:06:43.017+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:43.496+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9d5b5444-6c9f-486f-b00e-9865888c554a",
+        "at": "2026-12-03T08:06:43.594+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:44.010+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9a94f1a0-8ea6-4918-81e5-aee7fab9142c",
+        "at": "2026-12-03T08:06:44.040+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:44.519+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "bafda891-d039-4e4f-ac0a-1ae63cea1b0e",
+        "at": "2026-12-03T08:06:44.562+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:45.016+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "3b390e91-e19d-48cf-81da-d266b430547d",
+        "at": "2026-12-03T08:06:45.049+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:45.528+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ee691893-9fda-4507-a201-3faea49ab413",
+        "at": "2026-12-03T08:06:45.567+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:46.039+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "eec20b08-fb17-4851-9aac-147988733b4b",
+        "at": "2026-12-03T08:06:46.062+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:46.555+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4ccc6591-b7d6-4eac-bde4-b2a736795cf2",
+        "at": "2026-12-03T08:06:46.661+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:47.073+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2916a164-4a09-4d44-9146-8d3be26c24b7",
+        "at": "2026-12-03T08:06:47.108+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:47.578+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "338209b0-1e77-4c16-9728-c83cbf21cffc",
+        "at": "2026-12-03T08:06:47.635+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:48.075+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e944b7b0-f4ea-4b39-b77c-78c3e93b9ec7",
+        "at": "2026-12-03T08:06:48.122+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:48.577+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "bf3f7b4e-1074-446e-b55d-e9f7c8cd379d",
+        "at": "2026-12-03T08:06:48.615+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:49.087+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f3b2317c-e93d-4d7c-9019-1f455bc466bc",
+        "at": "2026-12-03T08:06:49.204+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:49.600+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0395c6af-c1f1-4be1-b6c9-38cc44ea68b7",
+        "at": "2026-12-03T08:06:49.633+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:50.108+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "61ff01e5-ce03-45f5-a9b1-76c43cda9278",
+        "at": "2026-12-03T08:06:50.144+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:50.614+00:00",
+        "path": "/notices?page=1&page_size=20",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "90373fef-c7dc-47ab-96ee-ebf7ea4e5a02",
+        "at": "2026-12-03T08:06:50.647+00:00",
+        "ms": 47.0
+      }
+    ],
+    "detail": [
+      {
+        "sent_at": "2026-12-03T08:05:06.767+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "39730ae5-687c-4860-9b85-59bb0a11362a",
+        "at": "2026-12-03T08:05:06.863+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:07.271+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "dd366d02-87fa-48a7-b5f5-3e47d2fb40f1",
+        "at": "2026-12-03T08:05:07.296+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:07.792+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "8aca5ef1-a365-48e0-a2a6-cc66a75a5d66",
+        "at": "2026-12-03T08:05:07.863+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:08.301+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "e1adadd4-716a-4415-bc1f-658f374acfe3",
+        "at": "2026-12-03T08:05:08.364+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:08.815+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "610ade36-0183-409e-b01b-0519ffdda2c2",
+        "at": "2026-12-03T08:05:08.844+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:09.318+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4fc5332a-5a4f-4e7b-95d6-8aa80919042e",
+        "at": "2026-12-03T08:05:09.360+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:09.847+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "20559a18-2653-4192-ba79-7c3c94dcbb25",
+        "at": "2026-12-03T08:05:09.864+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:10.347+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "88bd3eb7-08d8-4027-92a7-22d834032628",
+        "at": "2026-12-03T08:05:10.373+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:10.852+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "41668355-44dd-4117-b688-16edbe876193",
+        "at": "2026-12-03T08:05:10.873+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:11.368+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "f06572c6-f50f-4b95-89de-f679d586cadc",
+        "at": "2026-12-03T08:05:11.434+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:11.878+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "3ada1877-5ad1-4688-a42b-f677a37598f4",
+        "at": "2026-12-03T08:05:11.988+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:12.380+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "0d517b6c-4fc1-49b2-9e39-49e62ca0f301",
+        "at": "2026-12-03T08:05:12.404+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:12.876+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8138d427-5653-4dad-ab01-d5115b311f96",
+        "at": "2026-12-03T08:05:12.897+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:13.369+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b3b5a541-266b-4b48-88cb-ad5e4e9a2e54",
+        "at": "2026-12-03T08:05:13.406+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:13.885+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c5f7d035-915e-4450-869a-9982091b25d5",
+        "at": "2026-12-03T08:05:13.999+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:14.396+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "28ca2e7c-6af3-461a-a49a-f1dc4c0fba9b",
+        "at": "2026-12-03T08:05:14.412+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:14.904+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "3242f0d0-2206-44f4-b478-18d819d0a5d6",
+        "at": "2026-12-03T08:05:14.942+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:15.427+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d6c23676-f6fa-406f-9bd3-ea758df3aad1",
+        "at": "2026-12-03T08:05:15.460+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:15.922+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f467dc3d-de07-45d2-89cb-da8e2a3fee50",
+        "at": "2026-12-03T08:05:15.950+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:16.428+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0c3f140e-07d6-4545-8710-45c0a2c4a640",
+        "at": "2026-12-03T08:05:16.463+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:16.936+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "a25b0b70-c539-4d6d-8f02-d6a41dddc688",
+        "at": "2026-12-03T08:05:16.945+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:17.457+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0f5ce7ae-ae5a-4749-9655-c9ad0f7e0b5e",
+        "at": "2026-12-03T08:05:17.490+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:17.944+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "37741e9c-6d20-4aad-b6c6-b6ad4ec5f1a1",
+        "at": "2026-12-03T08:05:17.969+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:18.458+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7bef66c0-0c41-430d-b4e1-f3fc53437155",
+        "at": "2026-12-03T08:05:18.489+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:18.975+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "60dd20a4-d621-4024-84b6-98b3e27fb605",
+        "at": "2026-12-03T08:05:19.009+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:19.493+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b87b4ecb-eba6-43fd-92a0-4de7409f610b",
+        "at": "2026-12-03T08:05:19.518+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:20.012+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b9129919-84b4-42ea-a9cb-127ae736525e",
+        "at": "2026-12-03T08:05:20.035+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:20.523+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4c59b395-8442-48fb-acb6-66a6e73c256c",
+        "at": "2026-12-03T08:05:20.556+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:21.028+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2173e5df-2479-495a-8d1e-055720e7d898",
+        "at": "2026-12-03T08:05:21.047+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:21.536+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "41bd53e1-1688-4a4d-9d3d-bc081c87661e",
+        "at": "2026-12-03T08:05:21.560+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:22.033+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "92745fb4-92ea-416c-9980-26632ec0fe96",
+        "at": "2026-12-03T08:05:22.130+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:22.524+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c86e0285-0a44-4409-929d-043b83ce75b2",
+        "at": "2026-12-03T08:05:22.574+00:00",
+        "ms": 46.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:23.036+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "a18b510b-ead2-4f7a-9128-7fb03a52b350",
+        "at": "2026-12-03T08:05:23.060+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:23.535+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "40ea5b3b-1fa2-4845-a6b8-10b4d3d38ca2",
+        "at": "2026-12-03T08:05:23.560+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:24.033+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "cd5fe69d-cbbb-4f76-a3e0-6af9bd77a9ef",
+        "at": "2026-12-03T08:05:24.064+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:24.552+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0fa4240b-651c-4e9e-b409-1eab607b1d15",
+        "at": "2026-12-03T08:05:24.594+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:25.062+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2aaa5041-93b5-469e-bf6e-3679362319ab",
+        "at": "2026-12-03T08:05:25.087+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:25.562+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "70d7561c-b984-43d4-94a4-6f83fda6a393",
+        "at": "2026-12-03T08:05:25.580+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:26.074+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "56f25b84-f240-4a42-a5df-3178085dbe9f",
+        "at": "2026-12-03T08:05:26.101+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:26.586+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "aebbe65e-f457-4459-9d5b-6c9da0e2df2a",
+        "at": "2026-12-03T08:05:26.610+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:27.103+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "a40b6548-3a4c-4e7c-a199-7b4769403881",
+        "at": "2026-12-03T08:05:27.144+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:27.617+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "265275b6-7760-4720-812d-944a81ba607c",
+        "at": "2026-12-03T08:05:27.638+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:28.135+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "30b18389-9645-4621-a2fa-fe3e2b248525",
+        "at": "2026-12-03T08:05:28.163+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:28.635+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "cec075fa-0e7c-4d8c-89c4-d6a88c2b8274",
+        "at": "2026-12-03T08:05:28.662+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:29.151+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "af7c0ca5-104b-4c45-970f-bbaee6055a5f",
+        "at": "2026-12-03T08:05:29.173+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:29.659+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "3be3c63c-b38e-46a7-b210-27f40f075129",
+        "at": "2026-12-03T08:05:29.693+00:00",
+        "ms": 46.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:30.159+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8922ded1-a508-4cae-a46c-9d82f8363c80",
+        "at": "2026-12-03T08:05:30.191+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:30.668+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "72852250-75a7-46eb-adfc-6c7394de815c",
+        "at": "2026-12-03T08:05:30.765+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:31.179+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "21762386-c267-4701-b82a-d04375da88e5",
+        "at": "2026-12-03T08:05:31.208+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:31.695+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "93863b59-1b9a-457d-a31c-2f5c746f9c22",
+        "at": "2026-12-03T08:05:31.713+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:32.205+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ef69d307-7478-47e6-85e6-8e38c0155242",
+        "at": "2026-12-03T08:05:32.227+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:32.695+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2e0c0c18-f243-4f91-90fe-6d631c52340c",
+        "at": "2026-12-03T08:05:32.728+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:33.197+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "48c8871e-369c-48b9-9d39-9a258fd1c662",
+        "at": "2026-12-03T08:05:33.225+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:33.696+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8a4065e4-9dff-41b4-b7a6-2d7195af3e61",
+        "at": "2026-12-03T08:05:33.737+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:34.207+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "fde191c4-3601-4a84-bb92-978e35ff20aa",
+        "at": "2026-12-03T08:05:34.247+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:34.705+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "70ae7bed-d1c7-4c2b-a462-63d9dc31c35d",
+        "at": "2026-12-03T08:05:34.730+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:35.219+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "bb5660e0-97a4-4044-9315-7ca2412c3aa1",
+        "at": "2026-12-03T08:05:35.241+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:35.714+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "a25b7b44-7a91-4270-8a27-5aedb0748911",
+        "at": "2026-12-03T08:05:35.803+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:36.213+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9b135665-77dc-4b58-907e-f01fc32da570",
+        "at": "2026-12-03T08:05:36.245+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:36.715+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2ea99658-f319-4b83-9984-b8ff5c2eec86",
+        "at": "2026-12-03T08:05:36.796+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:37.231+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5fa5b80d-7f57-48e6-9cf2-628c89c17e49",
+        "at": "2026-12-03T08:05:37.254+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:37.743+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f7a06769-668b-4681-b860-0c84a2652503",
+        "at": "2026-12-03T08:05:37.769+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:38.255+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "57290e95-8ce6-4eb2-b24c-bb98ccd81461",
+        "at": "2026-12-03T08:05:38.277+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:38.761+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "31433091-9b46-4059-9c8a-b4cb0bbe04a8",
+        "at": "2026-12-03T08:05:38.778+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:39.279+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5dc16ede-7fbe-4ca1-a143-197bbe900834",
+        "at": "2026-12-03T08:05:39.305+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:39.779+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c6f9bff2-6aed-4eeb-97fa-7b4cd2134ceb",
+        "at": "2026-12-03T08:05:39.800+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:40.293+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "98f73050-d696-4e1e-8458-9537bd438101",
+        "at": "2026-12-03T08:05:40.317+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:40.803+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "36646ffe-29cf-4b19-a11f-bbd1d18ec3d1",
+        "at": "2026-12-03T08:05:40.825+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:41.321+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d60b9369-6a13-436c-ba25-9ef54107dbc3",
+        "at": "2026-12-03T08:05:41.345+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:41.838+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c5fb0042-a2dc-4fa2-a829-efa6abb0e848",
+        "at": "2026-12-03T08:05:41.878+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:42.357+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7b64ee65-1aa8-4631-ab6b-e32fca39fc6d",
+        "at": "2026-12-03T08:05:42.374+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:42.873+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8f3e3ca1-3dfd-4582-b736-c71a4954599d",
+        "at": "2026-12-03T08:05:42.895+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:43.380+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "eb496615-8e53-43bd-b893-02712e22579c",
+        "at": "2026-12-03T08:05:43.407+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:43.879+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "77334d48-dcc7-4432-a1f3-e386a9e37ea6",
+        "at": "2026-12-03T08:05:43.903+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:44.372+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5ee65396-495e-4978-a8f1-71d3333546eb",
+        "at": "2026-12-03T08:05:44.399+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:44.872+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "07325955-5d43-4729-8032-2be087325916",
+        "at": "2026-12-03T08:05:44.963+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:45.372+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e830a29e-6d15-4d5b-b012-f46073484873",
+        "at": "2026-12-03T08:05:45.413+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:45.879+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "20937e6d-2195-4385-841f-4ee7dea2cce0",
+        "at": "2026-12-03T08:05:45.902+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:46.372+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b78c6d25-434e-44fe-a049-a6c67f060fb6",
+        "at": "2026-12-03T08:05:46.400+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:46.888+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "58ecf09c-5367-4888-a87f-9e99b37b3ff9",
+        "at": "2026-12-03T08:05:46.911+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:47.406+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6c069330-63df-428e-93ec-ea9186bce085",
+        "at": "2026-12-03T08:05:47.423+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:47.925+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "458f100c-998e-448f-822b-aae9dbd54ce8",
+        "at": "2026-12-03T08:05:47.959+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:48.419+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5876292c-5e8e-4b64-83d0-e7e3dd8dfee5",
+        "at": "2026-12-03T08:05:48.444+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:48.918+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "cfe102ce-855b-4aad-b663-1be6c568bb9e",
+        "at": "2026-12-03T08:05:48.958+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:49.437+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "57066af0-83e7-4910-a56c-58e4d46106b0",
+        "at": "2026-12-03T08:05:49.444+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:49.956+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "cb569d1e-a21b-4ed2-9303-deba2492e7c9",
+        "at": "2026-12-03T08:05:49.984+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:50.455+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "a19cbc56-9d31-4846-946f-ae3741ccb146",
+        "at": "2026-12-03T08:05:50.528+00:00",
+        "ms": 79.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:50.955+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4bd8cfae-fa1c-44cd-87c9-84a6bd964281",
+        "at": "2026-12-03T08:05:50.981+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:51.460+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2c47b75f-f7c6-403b-9a95-474c1f3be46b",
+        "at": "2026-12-03T08:05:51.638+00:00",
+        "ms": 172.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:51.970+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8f5a95f2-cb76-4a82-9a23-f31b22e1701d",
+        "at": "2026-12-03T08:05:52.007+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:52.461+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4369ed76-77a0-4b0a-bdf3-5d31591f6473",
+        "at": "2026-12-03T08:05:52.496+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:52.970+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7fb6f759-3d14-4e0b-a518-7bc3ac87ac8c",
+        "at": "2026-12-03T08:05:53.001+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:53.475+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "939fc96a-8805-48d9-92f8-a4c7d83c1a00",
+        "at": "2026-12-03T08:05:53.563+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:53.988+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "da9249a9-1727-4afb-94c5-fd61c25620d0",
+        "at": "2026-12-03T08:05:54.014+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:54.496+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "75ff2f59-ccd6-483e-b73d-96773797cf82",
+        "at": "2026-12-03T08:05:54.565+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:55.006+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "91449377-77c2-41b3-969e-dbe73b883475",
+        "at": "2026-12-03T08:05:55.115+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:55.523+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "56ca6f27-8c89-4dd7-934f-3e5b81a48924",
+        "at": "2026-12-03T08:05:55.555+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:56.027+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9802105d-d33f-44c5-808d-a99744644778",
+        "at": "2026-12-03T08:05:56.051+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:56.543+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ec97e4bf-6126-4233-afdf-c0183f98cdfa",
+        "at": "2026-12-03T08:05:56.575+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:57.058+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "e1a81c27-6fc9-4d1e-b05f-0b7f40e6afc9",
+        "at": "2026-12-03T08:05:57.089+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:57.560+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c3186329-c753-42ff-a78c-5e1cd6a9b72d",
+        "at": "2026-12-03T08:05:57.594+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:58.075+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "1a808d1c-6081-4a4f-90d4-3e797405720d",
+        "at": "2026-12-03T08:05:58.099+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:58.592+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "796dbaf1-0f29-4eed-b67b-0c9fa994f99f",
+        "at": "2026-12-03T08:05:58.695+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:59.093+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ec9b0ada-619f-4c24-9f9e-e2a3cef4582d",
+        "at": "2026-12-03T08:05:59.128+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:05:59.601+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8e7629f3-1418-4e00-85d9-299be0b7f455",
+        "at": "2026-12-03T08:05:59.640+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:00.111+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "cc45f48a-5df8-4090-a9c3-678f151d1a40",
+        "at": "2026-12-03T08:06:00.143+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:00.624+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "978b4094-7c45-4298-a257-af85041522b1",
+        "at": "2026-12-03T08:06:00.733+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:01.125+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f277f118-8783-4409-b66a-af7896b0a64d",
+        "at": "2026-12-03T08:06:01.143+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:01.635+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5374fe96-12fc-404f-88d6-fd4242574d81",
+        "at": "2026-12-03T08:06:01.661+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:02.158+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "95482726-e24f-4740-9eca-00b1b0e850f8",
+        "at": "2026-12-03T08:06:02.195+00:00",
+        "ms": 46.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:02.658+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c7e943ad-610e-4fd1-bdc3-a82689170a34",
+        "at": "2026-12-03T08:06:02.676+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:03.168+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "93ca7375-f7f0-4d77-890e-004965b0c899",
+        "at": "2026-12-03T08:06:03.208+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:03.691+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4fd55619-0150-4ad6-86d0-e7018a646230",
+        "at": "2026-12-03T08:06:03.725+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:04.190+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8d45e1b2-1fb5-444c-b438-33268f323a36",
+        "at": "2026-12-03T08:06:04.225+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:04.693+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "a7f22cab-af72-4fae-a2a5-aef9503c71d7",
+        "at": "2026-12-03T08:06:04.726+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:05.191+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ea729aae-b585-4d73-bc9a-1151c5b93f01",
+        "at": "2026-12-03T08:06:05.209+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:05.690+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "001ca7ac-8b13-4269-a709-8a5f8de66bc7",
+        "at": "2026-12-03T08:06:05.709+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:06.207+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "68bb43ff-7fb8-4efb-88ae-642b06cca561",
+        "at": "2026-12-03T08:06:06.240+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:06.707+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "83f39850-9600-4aba-a566-16d2b64c7bb8",
+        "at": "2026-12-03T08:06:06.733+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:07.201+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6d1f8a1c-6565-46f0-a2f0-1a5a18f0beca",
+        "at": "2026-12-03T08:06:07.240+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:07.707+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "68c812ea-c2a4-4779-a218-51937aeead24",
+        "at": "2026-12-03T08:06:07.729+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:08.201+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "29d03962-0a30-4e8b-8801-76473ca576bb",
+        "at": "2026-12-03T08:06:08.238+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:08.709+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "a55e31f7-4d23-477d-b8e5-6cb588044307",
+        "at": "2026-12-03T08:06:08.741+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:09.226+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c91090c3-cfe5-4365-811c-1a07d4f1499b",
+        "at": "2026-12-03T08:06:09.242+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:09.744+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f16fe5e5-88d7-43c7-8fc2-c261bcf1af9d",
+        "at": "2026-12-03T08:06:09.772+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:10.241+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "d0b58b48-0d0c-47f5-afc6-0d7d17b66f84",
+        "at": "2026-12-03T08:06:10.389+00:00",
+        "ms": 141.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:10.751+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "15382e3d-fc8f-4a4f-ad6b-32dfded5871a",
+        "at": "2026-12-03T08:06:10.934+00:00",
+        "ms": 188.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:11.251+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f31c2f5f-76f9-4132-8f4f-a48ee528575e",
+        "at": "2026-12-03T08:06:11.277+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:11.759+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "97640ef9-683a-47b4-ac81-d9669214312a",
+        "at": "2026-12-03T08:06:11.779+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:12.276+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6e622293-6abd-4002-858c-4f92f86896ca",
+        "at": "2026-12-03T08:06:12.299+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:12.793+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "8ee7f737-bb20-4638-b3a6-fcf28f996fd2",
+        "at": "2026-12-03T08:06:12.821+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:13.292+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "48e664d7-d17e-4eae-9984-5ef43bd2a67b",
+        "at": "2026-12-03T08:06:13.333+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:13.809+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4ce81c0b-163f-4695-a296-6deabf205570",
+        "at": "2026-12-03T08:06:13.830+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:14.321+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2f22f6c0-0ed9-4c30-9919-2730f2c2531e",
+        "at": "2026-12-03T08:06:14.342+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:14.834+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "03af74a0-5df0-4a14-acf9-214539dad3d6",
+        "at": "2026-12-03T08:06:14.909+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:15.358+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "74b8553d-f753-4f97-bcae-68cc42c34fb9",
+        "at": "2026-12-03T08:06:15.382+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:15.859+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7791e623-2593-46dc-855b-7d1b93f0fa05",
+        "at": "2026-12-03T08:06:15.877+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:16.369+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "14a761e3-94bb-4f74-addb-55f9f69c82d7",
+        "at": "2026-12-03T08:06:16.497+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:16.892+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c1103323-b4a9-4365-a268-1107c75a09d8",
+        "at": "2026-12-03T08:06:16.964+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:17.391+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "f61a7c52-9fa9-46f8-9e8f-6f8dd8a8b527",
+        "at": "2026-12-03T08:06:17.409+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:17.901+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b596973c-9046-4ce1-a5a7-595b8ad5b433",
+        "at": "2026-12-03T08:06:17.966+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:18.409+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "12a923c0-edf6-41c2-bec5-baf311f42edf",
+        "at": "2026-12-03T08:06:18.476+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:18.909+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "46db1f17-2017-41dd-8579-4713e205ce9d",
+        "at": "2026-12-03T08:06:18.939+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:19.409+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "4ab68cf0-c1f3-41df-b5db-15327f5d03a2",
+        "at": "2026-12-03T08:06:19.526+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:19.905+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "34214d8c-cec8-4eff-9e75-6ad1d0278fe5",
+        "at": "2026-12-03T08:06:19.913+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:20.413+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9ef3c20a-3c55-48b4-abfc-ff92f1014440",
+        "at": "2026-12-03T08:06:20.535+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:20.930+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "05ffc685-11f1-4fa3-90d6-1818864dd62b",
+        "at": "2026-12-03T08:06:21.001+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:21.454+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ad137386-eec2-4a11-be59-196dd68b626e",
+        "at": "2026-12-03T08:06:21.479+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:21.957+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6a18b192-514b-4ad2-a8c0-e47787778905",
+        "at": "2026-12-03T08:06:22.068+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:22.467+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "3b082791-197b-4e34-a20a-06809d1c206f",
+        "at": "2026-12-03T08:06:22.497+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:22.975+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2886e584-0b01-4aed-bd5f-e9f23eb7d062",
+        "at": "2026-12-03T08:06:22.997+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:23.495+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "69a2d63a-8a7a-4cef-beff-b010cb63f015",
+        "at": "2026-12-03T08:06:23.574+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:23.997+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "61bda907-8583-4f3e-973b-c42244596d96",
+        "at": "2026-12-03T08:06:24.019+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:24.513+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ed4bae6b-fead-4b06-816b-bbbf19ab15ea",
+        "at": "2026-12-03T08:06:24.642+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:25.021+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2fc549ae-29b7-474d-9c68-3d9feacd3ec2",
+        "at": "2026-12-03T08:06:25.046+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:25.532+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "14227158-ce5b-4adc-a4ed-a595e1f8ea92",
+        "at": "2026-12-03T08:06:25.549+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:26.039+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "9c15ecaf-e8c0-45bd-98f4-91e17aef690a",
+        "at": "2026-12-03T08:06:26.153+00:00",
+        "ms": 110.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:26.548+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "558e49b8-4c70-453e-8940-85639683a03d",
+        "at": "2026-12-03T08:06:26.631+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:27.040+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c519ef93-86fa-453c-806c-e177a4cea547",
+        "at": "2026-12-03T08:06:27.081+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:27.554+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "94882aff-dbaf-426f-aee4-74d0efdde887",
+        "at": "2026-12-03T08:06:27.637+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:28.063+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "b10f2824-790c-44a2-b78c-e0fb900393a2",
+        "at": "2026-12-03T08:06:28.116+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:28.563+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "bea7960e-60c9-481e-84ab-255784f3daca",
+        "at": "2026-12-03T08:06:28.585+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:29.062+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "eefd845c-853e-46df-b400-2898a4a571de",
+        "at": "2026-12-03T08:06:29.162+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:29.556+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "2f4f370e-1990-479a-ab29-b5709b1c086f",
+        "at": "2026-12-03T08:06:29.627+00:00",
+        "ms": 62.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:30.069+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "0c87bd60-5c1f-4395-80bd-0e359bf327ec",
+        "at": "2026-12-03T08:06:30.093+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:30.578+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "ec01a59a-0a50-4879-b645-c8ae62f39d33",
+        "at": "2026-12-03T08:06:30.669+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:31.087+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "65fe7b3b-077e-44c1-be32-6cb32a2bf85a",
+        "at": "2026-12-03T08:06:31.223+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:31.606+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "aa73fda7-674a-47fd-89f9-57c41a84c819",
+        "at": "2026-12-03T08:06:31.638+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:32.111+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "32c650bd-b9dc-41d4-a9b1-c1710bb42597",
+        "at": "2026-12-03T08:06:32.237+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:32.624+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "01563e7b-abeb-4e86-b3d7-5ab51cff9442",
+        "at": "2026-12-03T08:06:32.697+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:33.124+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "88317f05-b8a3-4afc-8bc1-073679bbc23a",
+        "at": "2026-12-03T08:06:33.199+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:33.627+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c8117f8d-92bf-4844-9004-c0b3da1adcbc",
+        "at": "2026-12-03T08:06:33.707+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:34.136+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "574eae0d-e981-4ea3-89a2-cef06af35022",
+        "at": "2026-12-03T08:06:34.178+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:34.638+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "744623fa-16b7-4378-8421-cd223d95b71c",
+        "at": "2026-12-03T08:06:34.772+00:00",
+        "ms": 141.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:35.134+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "5ff205ba-f93b-403d-bf39-c119b0d29482",
+        "at": "2026-12-03T08:06:35.211+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:35.635+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "330aa12b-1095-4e22-9733-c296e66b35d2",
+        "at": "2026-12-03T08:06:35.714+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:36.148+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "56659633-42e2-4bd8-b406-7146872833c1",
+        "at": "2026-12-03T08:06:36.225+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:36.651+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "422a8164-9418-4cb4-8fa0-0a5ba821c5e2",
+        "at": "2026-12-03T08:06:36.687+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:37.158+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "7cebda78-b2dc-4b78-9e2f-863170fdb114",
+        "at": "2026-12-03T08:06:37.339+00:00",
+        "ms": 187.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:37.658+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c2ac287b-0ac5-4da6-abb2-9b0bac1aa6dd",
+        "at": "2026-12-03T08:06:37.804+00:00",
+        "ms": 156.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:38.164+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "3194f035-0c5e-4ee6-b92d-b2842b5ad861",
+        "at": "2026-12-03T08:06:38.293+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:38.682+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c73b7a66-009d-47e9-83ae-a92932c79216",
+        "at": "2026-12-03T08:06:38.816+00:00",
+        "ms": 125.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:39.206+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "6d082dd3-2e10-4d2d-89a0-28908fb174da",
+        "at": "2026-12-03T08:06:39.283+00:00",
+        "ms": 79.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:39.715+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "286b49e7-da54-4460-bb6d-c170dbbee1fe",
+        "at": "2026-12-03T08:06:39.820+00:00",
+        "ms": 109.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:40.223+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "782e1172-fb15-43bc-9064-e1a0b520da5d",
+        "at": "2026-12-03T08:06:40.374+00:00",
+        "ms": 156.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:40.739+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-b",
+        "request_id": "c7637386-2fb7-47e2-a82a-a9ef4c176b69",
+        "at": "2026-12-03T08:06:40.833+00:00",
+        "ms": 93.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:41.244+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "0269ded2-74ca-4fd3-a65e-c2248b3470d8",
+        "at": "2026-12-03T08:06:41.344+00:00",
+        "ms": 94.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:41.759+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "0359a4ca-11a3-4c7e-97bf-f54af2f36c47",
+        "at": "2026-12-03T08:06:41.799+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:42.278+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "4ce2c4d7-f51d-424d-9170-6bda6115a95c",
+        "at": "2026-12-03T08:06:42.305+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:42.778+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "57cfe1b4-d582-48f6-a602-c14e8fa60f50",
+        "at": "2026-12-03T08:06:42.811+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:43.281+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "66b0d7c7-0a1c-4937-acaf-457d6bdb0575",
+        "at": "2026-12-03T08:06:43.316+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:43.792+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "56e47568-38f5-40a7-99a5-fed567420cdb",
+        "at": "2026-12-03T08:06:43.811+00:00",
+        "ms": 16.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:44.313+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "7aaaa79d-8336-4292-845a-a2b3281e8086",
+        "at": "2026-12-03T08:06:44.359+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:44.828+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "426d85bc-93bb-4f30-86a2-05bcd2a6f816",
+        "at": "2026-12-03T08:06:44.865+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:45.335+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "6325f366-58e0-415a-8edb-9b28a088930e",
+        "at": "2026-12-03T08:06:45.346+00:00",
+        "ms": 0.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:45.859+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "cd4a941b-61c5-43a2-aa60-0bd81ef02b21",
+        "at": "2026-12-03T08:06:45.888+00:00",
+        "ms": 31.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:46.358+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "a1b987b2-67bb-4895-9ba9-9201c1383660",
+        "at": "2026-12-03T08:06:46.439+00:00",
+        "ms": 78.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:46.865+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "c363a4a5-5f09-4021-8e4f-8cb1ed952345",
+        "at": "2026-12-03T08:06:46.950+00:00",
+        "ms": 93.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:47.365+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "7b2d2021-07e5-462a-a0f7-fcf4eb2ecdd8",
+        "at": "2026-12-03T08:06:47.400+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:47.870+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "31d825b6-db6e-4caa-a157-2955d9d0846a",
+        "at": "2026-12-03T08:06:47.904+00:00",
+        "ms": 32.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:48.379+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "30bee917-3a87-4016-9eaf-9b78aae4dcdd",
+        "at": "2026-12-03T08:06:48.416+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:48.874+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "81ce2cfa-7f5e-44d5-a38c-4ae2f492f151",
+        "at": "2026-12-03T08:06:48.940+00:00",
+        "ms": 63.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:49.385+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "f5039464-4dc0-4b2f-8346-f01deb9f8fcc",
+        "at": "2026-12-03T08:06:49.438+00:00",
+        "ms": 47.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:49.899+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "9dc78891-170f-4226-abc1-f22b25f3e518",
+        "at": "2026-12-03T08:06:49.928+00:00",
+        "ms": 15.0
+      },
+      {
+        "sent_at": "2026-12-03T08:06:50.414+00:00",
+        "path": "/notices/1",
+        "status": 200,
+        "backend": "api-a",
+        "request_id": "8d71527a-782b-4d6b-ad91-deeaedf996ef",
+        "at": "2026-12-03T08:06:50.445+00:00",
+        "ms": 31.0
+      }
+    ]
+  },
+  "cloud_during": {
+    "lab": {
+      "api-a": "Stopped",
+      "api-b": "Running",
+      "gateway": "Running"
+    },
+    "existing_service": "Running"
+  },
+  "gateway_and_db_healthy_during": true,
+  "stopped_at_end_of_hold": true,
+  "cloud_after": {
+    "lab": {
+      "api-a": "Running",
+      "api-b": "Running",
+      "gateway": "Running"
+    },
+    "existing_service": "Running"
+  },
+  "rejoined_backends": [
+    "api-a",
+    "api-b"
+  ],
+  "boot_id_changed": true,
+  "metrics": {
+    "baseline": {
+      "sent": 80,
+      "status_counts": {
+        "200": 80
+      },
+      "http_200": 80,
+      "failed": 0,
+      "backends_for_200": {
+        "api-b": 40,
+        "api-a": 40
+      }
+    },
+    "transition": {
+      "sent": 18,
+      "status_counts": {
+        "200": 16,
+        "503": 2
+      },
+      "http_200": 16,
+      "failed": 2,
+      "backends_for_200": {
+        "api-a": 3,
+        "api-b": 13
+      }
+    },
+    "off": {
+      "sent": 101,
+      "status_counts": {
+        "200": 101
+      },
+      "http_200": 101,
+      "failed": 0,
+      "backends_for_200": {
+        "api-b": 101
+      }
+    },
+    "rejoin": {
+      "sent": 173,
+      "status_counts": {
+        "200": 173
+      },
+      "http_200": 173,
+      "failed": 0,
+      "backends_for_200": {
+        "api-b": 171,
+        "api-a": 2
+      }
+    },
+    "rejoined": {
+      "sent": 38,
+      "status_counts": {
+        "200": 38
+      },
+      "http_200": 38,
+      "failed": 0,
+      "backends_for_200": {
+        "api-b": 19,
+        "api-a": 19
+      }
+    },
+    "all": {
+      "sent": 410,
+      "status_counts": {
+        "200": 408,
+        "503": 2
+      },
+      "http_200": 408,
+      "failed": 2,
+      "backends_for_200": {
+        "api-b": 344,
+        "api-a": 64
+      },
+      "success_rate_pct": 99.512
+    },
+    "last_error_before_rejoin_utc": "2026-12-03T08:05:29.343+00:00",
+    "third_consecutive_200_per_route_utc": {
+      "list": "2026-12-03T08:05:32.881+00:00",
+      "detail": "2026-12-03T08:05:32.728+00:00"
+    },
+    "stable_at_utc": "2026-12-03T08:05:32.881+00:00",
+    "stop_request_to_stable_s": 6.112,
+    "stop_confirmation_to_stable_s": 1.345,
+    "target_achieved": true
+  }
+}

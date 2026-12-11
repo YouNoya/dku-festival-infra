@@ -1,0 +1,106 @@
+{
+  "path": "evidence/notice-service-vm/s1-outage/20261202T115232781285Z",
+  "version": "0.2.0",
+  "pool_size": 4,
+  "events_pc_kst": {
+    "session_started": "2026-12-02T20:52:41.840+09:00",
+    "tunnel_connected": "2026-12-02T20:52:43.066+09:00",
+    "healthy": "2026-12-02T20:52:43.270+09:00",
+    "db_dependency_suspected": "2026-12-02T20:52:50.606+09:00",
+    "db_stopped": "2026-12-02T20:52:51.199+09:00",
+    "recovery_in_progress": "2026-12-02T20:52:55.297+09:00",
+    "db_state_observed": "2026-12-02T20:52:57.275+09:00",
+    "recovered": "2026-12-02T20:53:02.587+09:00",
+    "session_finished": "2026-12-02T20:54:08.215+09:00"
+  },
+  "vm_timeline_kst": {
+    "fallback_armed": "2026-12-02T20:52:43.912+09:00",
+    "db_stop_requested": "2026-12-02T20:52:43.913+09:00",
+    "db_stopped": "2026-12-02T20:52:44.345+09:00",
+    "dispatch": "2026-12-02T20:52:53.863+09:00",
+    "start_returned": "2026-12-02T20:52:54.260+09:00",
+    "db_start": "2026-12-02T20:52:54.031+09:00"
+  },
+  "approval_kst": "2026-12-02T20:52:51.863+09:00",
+  "approval_operator": "과제 검증",
+  "proposal_id": "e8c67290b6a743bc8fe2c90ab753ef30",
+  "execution_id": "bdb3fb5b4bda4746820a29adcf7e05f1",
+  "status": "succeeded",
+  "verification": "verified",
+  "duplicate": {
+    "reason": "existing_execution",
+    "execution_id": "bdb3fb5b4bda4746820a29adcf7e05f1"
+  },
+  "final_proposal_status": "closed",
+  "first_failure_to_diagnosis_pc_s": 4.298,
+  "first_failure_to_proposal_pc_s": 4.891,
+  "first_failure_to_recovered_pc_s": 16.279,
+  "first_failure_to_all_3ok_pc_s": 15.357,
+  "stopped_to_dispatch_vm_s": 9.518,
+  "stopped_to_returned_vm_s": 9.915,
+  "dispatch_to_returned_vm_s": 0.397,
+  "samples": {
+    "ready": {
+      "first_fail": "2026-12-02T20:52:46.843+09:00",
+      "first_ok": "2026-12-02T20:52:59.987+09:00",
+      "third_ok": "2026-12-02T20:53:01.665+09:00",
+      "first_fail_to_first_ok_s": 13.144,
+      "first_fail_to_3ok_s": 14.822
+    },
+    "list": {
+      "first_fail": "2026-12-02T20:52:46.308+09:00",
+      "first_ok": "2026-12-02T20:52:59.988+09:00",
+      "third_ok": "2026-12-02T20:53:00.527+09:00",
+      "first_fail_to_first_ok_s": 13.68,
+      "first_fail_to_3ok_s": 14.219
+    }
+  },
+  "anchor_used": true,
+  "intervals_s": {
+    "list": 0.5,
+    "live": 1.0,
+    "ready": 1.0
+  },
+  "route_samples": {
+    "list": {
+      "200": 20,
+      "503": 7
+    },
+    "live": {
+      "200": 26
+    },
+    "ready": {
+      "200": 11,
+      "503": 7
+    }
+  },
+  "representative_request_logs": {
+    "live": {
+      "status": 200,
+      "request_id": "7ed82c3c-ae11-4204-abea-ea284fa73661",
+      "matched": true
+    },
+    "ready": {
+      "status": 503,
+      "request_id": "fd72e4b4-c07a-4ae5-8796-2b370b45f767",
+      "matched": true
+    },
+    "list": {
+      "status": 503,
+      "request_id": "a2cacc18-d7d8-4188-a714-4bda6381864f",
+      "matched": true
+    }
+  },
+  "notice": {
+    "id": 1,
+    "status": 200,
+    "same_as_before": true
+  },
+  "health": {
+    "api": "healthy",
+    "db": "healthy"
+  },
+  "timer_state_before_disarm": "active",
+  "db_dispatch_count": 1,
+  "fallback_dispatch_count": 0
+}

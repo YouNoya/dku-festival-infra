@@ -1,0 +1,17 @@
+{
+  "verified": false,
+  "poll_interval_per_route_s": 0.5,
+  "hold_s_after_stopped": 25,
+  "targets": {
+    "overall_http_200_pct": 95,
+    "stop_request_to_stable_s": 10
+  },
+  "cloud_before": {
+    "lab": {
+      "api-a": "Running",
+      "api-b": "Running",
+      "gateway": "Running"
+    },
+    "existing_service": "Running"
+  }
+}

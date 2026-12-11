@@ -1,0 +1,126 @@
+{
+  "runDate": "2026.12.04",
+  "stages": [
+    {
+      "label": "이상 감지",
+      "heading": "DB 의존 경로 장애 감지",
+      "clock": "PC 감시기",
+      "time": "15:29:23.598",
+      "dateTime": "2026-12-04T15:29:23.598+09:00",
+      "description": "앱은 요청에 응답했지만, DB를 사용하는 준비 상태와 공지 목록은 연속으로 실패했습니다.",
+      "facts": [
+        [
+          "준비 상태·공지 목록",
+          "각각 연속 503 3건"
+        ],
+        [
+          "감시기 첫 503 → 장애 판단",
+          "4.779초"
+        ],
+        [
+          "감시 표본과 VM 로그",
+          "요청 ID 7건 일치"
+        ]
+      ],
+      "state": "incident"
+    },
+    {
+      "label": "복구 제안",
+      "heading": "PostgreSQL 시작 제안 기록",
+      "clock": "PC 감시기",
+      "time": "15:29:24.302",
+      "dateTime": "2026-12-04T15:29:24.302+09:00",
+      "description": "SSH 상태 조회에서 PostgreSQL 컨테이너가 종료된 것을 확인했습니다. 이 근거로 DB 시작 제안 한 건을 기록했습니다.",
+      "facts": [
+        [
+          "PostgreSQL 컨테이너",
+          "종료 (exited)"
+        ],
+        [
+          "감시기 첫 503 → 제안 저장",
+          "5.483초"
+        ]
+      ],
+      "state": "incident"
+    },
+    {
+      "label": "운영자 승인",
+      "heading": "운영자가 복구 제안 승인",
+      "clock": "PC 운영 기록",
+      "time": "15:29:27.595",
+      "dateTime": "2026-12-04T15:29:27.595+09:00",
+      "description": "별도 프로세스에서 같은 승인 대기 지점을 찾았습니다. 이후 운영자가 기존 CLI에서 제안을 승인하고 LangGraph를 재개했습니다.",
+      "facts": [
+        [
+          "승인 결과",
+          "기록된 승인 확인"
+        ],
+        [
+          "LangGraph 재개 요청",
+          "15:29:27.619 KST"
+        ]
+      ],
+      "state": "incident"
+    },
+    {
+      "label": "DB 시작",
+      "heading": "승인 경로에서 DB를 한 번 시작",
+      "clock": "VM",
+      "time": "15:29:35.020",
+      "dateTime": "2026-12-04T15:29:35.020+09:00",
+      "description": "복구 실행기는 DB 상태를 다시 확인하고 시작 명령을 한 번 보냈습니다. VM 저널에서 성공 반환을 확인했습니다.",
+      "facts": [
+        [
+          "DB 시작 → 성공 반환",
+          "0.514초"
+        ],
+        [
+          "동일 저널 구간의 추가 시작",
+          "0건"
+        ]
+      ],
+      "state": "pending"
+    },
+    {
+      "label": "조회 회복",
+      "heading": "준비 상태와 공지 조회 회복",
+      "clock": "PC 독립 관측",
+      "time": "15:29:47.083",
+      "dateTime": "2026-12-04T15:29:47.083+09:00",
+      "description": "준비 상태와 공지 목록에서 각각 연속 세 번 200을 확인했습니다. 최종 확인에서 기존 검증 공지의 상세 조회도 성공했습니다.",
+      "facts": [
+        [
+          "실측 시작점",
+          "15:29:19.020 KST · 첫 503"
+        ],
+        [
+          "최종 상세 조회",
+          "HTTP 200 · 이전과 일치"
+        ]
+      ],
+      "state": "recovered"
+    }
+  ],
+  "status": {
+    "detection": {
+      "live": 200,
+      "ready": 503,
+      "list": 503
+    },
+    "recovery": {
+      "live": 200,
+      "ready": 200,
+      "list": 200
+    }
+  },
+  "outcome": {
+    "approvedStarts": 1,
+    "duplicateStarts": 0,
+    "fallbackStarts": 0,
+    "recoveryMs": 28063,
+    "startTime": "15:29:19.020",
+    "endTime": "15:29:47.083",
+    "noticeStatus": 200,
+    "noticePreserved": true
+  }
+}

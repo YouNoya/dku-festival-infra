@@ -1,0 +1,6 @@
+vm_name             = "infra-smoke-example"
+zone_id             = "REPLACE_WITH_EXISTING_ZONE_ID"
+template_id         = "REPLACE_WITH_READY_UBUNTU_TEMPLATE_ID"
+service_offering_id = "REPLACE_WITH_SMALL_OFFERING_ID"
+network_id          = "REPLACE_WITH_EXISTING_SHARED_NETWORK_ID"
+ssh_public_key_path = "C:/path/to/local/public-key.pub"

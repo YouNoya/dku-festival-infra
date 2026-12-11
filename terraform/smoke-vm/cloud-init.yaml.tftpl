@@ -1,0 +1,18 @@
+#cloud-config
+hostname: ${vm_name}
+ssh_pwauth: false
+disable_root: true
+users:
+  - name: ubuntu
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+write_files:
+  - path: /etc/infra-smoke.ready
+    owner: root:root
+    permissions: '0644'
+    content: |
+      ${vm_name}

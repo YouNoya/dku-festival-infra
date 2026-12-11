@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S1 장애 감지와 승인 복구 | 축제 공지</title>
+  <link rel="stylesheet" href="/demo/live.css">
+  <script defer src="/demo/approval.js"></script>
+</head>
+<body>
+<main class="live-main">
+  <nav class="live-nav" aria-label="체험 메뉴"><a href="/">체험 홈</a><a href="/demo/index.html">최신 S1 타임라인</a></nav>
+  <header class="live-header">
+    <p class="eyebrow">단국대학교 축제 공지 · 기말과제</p>
+    <h1>S1 장애 감지와 승인 복구</h1>
+    <p>격리된 Solid Cloud 시험 DB를 중단합니다. 에이전트가 수집한 근거를 확인한 뒤 복구를 승인하세요.</p>
+    <div class="live-actions">
+      <button id="begin" type="button" disabled>S1 시험 시작</button>
+      <button id="approve" type="button" hidden>복구 승인</button>
+    </div>
+    <p id="availability" class="live-note" aria-live="polite">시험 준비 상태 확인 중</p>
+    <p id="feedback" class="live-error" role="status"></p>
+  </header>
+  <section id="outcome" class="result-panel" aria-labelledby="outcome-heading" hidden>
+    <header class="result-heading">
+      <div><h2 id="outcome-heading">공지 조회가 어떻게 회복됐나요?</h2>
+      <p id="outcome-note" class="live-note"></p></div>
+      <p id="outcome-time" class="live-note"></p>
+    </header>
+    <div class="s1-compare">
+      <article class="result-card result-failure">
+        <p class="result-label">장애 때</p>
+        <strong class="result-number" id="outage-code">—</strong>
+        <p id="outage-detail" class="result-detail"></p>
+      </article>
+      <span class="result-arrow" aria-hidden="true">→</span>
+      <article id="recovery-card" class="result-card">
+        <p class="result-label">복구 후</p>
+        <strong class="result-number" id="recovery-code">승인 대기</strong>
+        <p id="recovery-detail" class="result-detail"></p>
+      </article>
+    </div>
+  </section>
+  <div class="live-grid">
+    <section class="live-panel" aria-labelledby="observed-heading">
+      <h2 id="observed-heading">실제 시험 상태</h2>
+      <p id="phase" class="stage" aria-live="polite">대기 중</p>
+      <dl>
+        <div><dt>앱 생존</dt><dd id="live-status">—</dd></div>
+        <div><dt>준비 상태</dt><dd id="ready-status">—</dd></div>
+        <div><dt>공지 목록</dt><dd id="list-status">—</dd></div>
+        <div><dt>DB 상태</dt><dd id="db-status">—</dd></div>
+      </dl>
+    </section>
+    <section class="live-panel" aria-labelledby="recovery-heading">
+      <h2 id="recovery-heading">판단 근거와 결과</h2>
+      <ol id="events"></ol>
+      <p id="summary" class="live-note">시험을 시작하면 실제 요청 상태와 승인 기록이 표시됩니다.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

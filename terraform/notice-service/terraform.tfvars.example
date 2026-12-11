@@ -1,0 +1,5 @@
+zone_id             = "EXISTING_DKU_ZONE_ID"
+template_id         = "READY_UBUNTU_TEMPLATE_ID"
+service_offering_id = "SMALL_OFFERING_ID"
+network_id          = "EXISTING_SHARED_NETWORK_ID"
+ssh_public_key_path = "C:/path/to/notice-service_ed25519.pub"

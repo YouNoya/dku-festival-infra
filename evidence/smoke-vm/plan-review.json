@@ -1,0 +1,8 @@
+{
+  "resource": "cloudstack_instance.pilot",
+  "create": 1,
+  "update": 0,
+  "delete": 0,
+  "existing_network_unchanged": true,
+  "expunge_on_destroy": true
+}

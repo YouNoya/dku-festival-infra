@@ -1,0 +1,790 @@
+{
+  "quota_before": {
+    "vmlimit": "8",
+    "vmtotal": 1,
+    "vmavailable": "7",
+    "cpulimit": "8",
+    "cputotal": 1,
+    "cpuavailable": "7",
+    "memorylimit": "16384",
+    "memorytotal": 2048,
+    "memoryavailable": "14336",
+    "volumelimit": "8",
+    "volumetotal": 1,
+    "volumeavailable": "7",
+    "primarystoragelimit": "120",
+    "primarystoragetotal": 20,
+    "primarystorageavailable": "100",
+    "secondarystoragelimit": "20",
+    "secondarystoragetotal": 0,
+    "secondarystorageavailable": "20.0",
+    "networklimit": "4",
+    "networktotal": 1,
+    "networkavailable": "3",
+    "iplimit": "8",
+    "iptotal": 1,
+    "ipavailable": "7"
+  },
+  "service_before": {
+    "name": "infra-notices-vm",
+    "state": "Running"
+  },
+  "vm_before": 1,
+  "shared_network": {
+    "name": "Shared Network",
+    "type": "Shared",
+    "state": "Setup",
+    "networkofferingname": "DefaultSharedNetworkOffering",
+    "services": [
+      {
+        "name": "Dhcp",
+        "providers": [
+          "VirtualRouter"
+        ],
+        "capabilities": [
+          "DhcpAccrossMultipleSubnets"
+        ],
+        "lb_health_capabilities": []
+      },
+      {
+        "name": "Dns",
+        "providers": [
+          "VirtualRouter"
+        ],
+        "capabilities": [
+          "AllowDnsSuffixModification"
+        ],
+        "lb_health_capabilities": []
+      },
+      {
+        "name": "UserData",
+        "providers": [
+          "VirtualRouter"
+        ],
+        "capabilities": [],
+        "lb_health_capabilities": []
+      }
+    ]
+  },
+  "network_offerings": [
+    {
+      "name": "DefaultSharedNetworkOfferingWithSGService",
+      "guestiptype": "Shared",
+      "state": "Disabled",
+      "forvpc": false,
+      "services": [
+        {
+          "name": "Dhcp",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "SecurityGroup",
+          "providers": [
+            "SecurityGroupProvider"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "UserData",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultSharedNetworkOffering",
+      "guestiptype": "Shared",
+      "state": "Enabled",
+      "forvpc": false,
+      "services": [
+        {
+          "name": "Dhcp",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "UserData",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultTungstenSharedNetworkOfferingWithSGService",
+      "guestiptype": "Shared",
+      "state": "Disabled",
+      "forvpc": false,
+      "services": [
+        {
+          "name": "Dhcp",
+          "providers": [
+            "Tungsten"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "SecurityGroup",
+          "providers": [
+            "Tungsten"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Connectivity",
+          "providers": [
+            "Tungsten"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "Tungsten"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultIsolatedNetworkOfferingWithSourceNatService",
+      "guestiptype": "Isolated",
+      "state": "Enabled",
+      "forvpc": false,
+      "services": [
+        {
+          "name": "SourceNat",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [
+            "SupportedSourceNatTypes",
+            "RedundantRouter"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Firewall",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dhcp",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Lb",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [
+            "SupportedLBIsolation",
+            "ElasticLb",
+            "InlineMode",
+            "VmAutoScaling"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Vpn",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "StaticNat",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [
+            "ElasticIp",
+            "AssociatePublicIP"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "PortForwarding",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "UserData",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultIsolatedNetworkOffering",
+      "guestiptype": "Isolated",
+      "state": "Disabled",
+      "forvpc": false,
+      "services": [
+        {
+          "name": "Dhcp",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "UserData",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultSharedNetscalerEIPandELBNetworkOffering",
+      "guestiptype": "Shared",
+      "state": "Disabled",
+      "forvpc": false,
+      "services": [
+        {
+          "name": "Dhcp",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "SecurityGroup",
+          "providers": [
+            "SecurityGroupProvider"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Lb",
+          "providers": [
+            "Netscaler"
+          ],
+          "capabilities": [
+            "SupportedLBIsolation",
+            "ElasticLb",
+            "InlineMode",
+            "VmAutoScaling"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "StaticNat",
+          "providers": [
+            "Netscaler"
+          ],
+          "capabilities": [
+            "ElasticIp",
+            "AssociatePublicIP"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "UserData",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultIsolatedNetworkOfferingForVpcNetworks",
+      "guestiptype": "Isolated",
+      "state": "Enabled",
+      "forvpc": true,
+      "services": [
+        {
+          "name": "SourceNat",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [
+            "SupportedSourceNatTypes",
+            "RedundantRouter"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dhcp",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "NetworkACL",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Lb",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [
+            "SupportedLBIsolation",
+            "ElasticLb",
+            "InlineMode",
+            "VmAutoScaling"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Vpn",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "StaticNat",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [
+            "ElasticIp",
+            "AssociatePublicIP"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "PortForwarding",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "UserData",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultIsolatedNetworkOfferingForVpcNetworksNoLB",
+      "guestiptype": "Isolated",
+      "state": "Enabled",
+      "forvpc": true,
+      "services": [
+        {
+          "name": "SourceNat",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [
+            "SupportedSourceNatTypes",
+            "RedundantRouter"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dhcp",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "NetworkACL",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Vpn",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "StaticNat",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [
+            "ElasticIp",
+            "AssociatePublicIP"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "PortForwarding",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "UserData",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultIsolatedNetworkOfferingForVpcNetworksWithInternalLB",
+      "guestiptype": "Isolated",
+      "state": "Enabled",
+      "forvpc": true,
+      "services": [
+        {
+          "name": "SourceNat",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [
+            "SupportedSourceNatTypes",
+            "RedundantRouter"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dhcp",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "NetworkACL",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Lb",
+          "providers": [
+            "InternalLbVm"
+          ],
+          "capabilities": [
+            "SupportedLBIsolation",
+            "ElasticLb",
+            "InlineMode",
+            "VmAutoScaling"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "UserData",
+          "providers": [
+            "VpcVirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultL2NetworkOffering",
+      "guestiptype": "L2",
+      "state": "Enabled",
+      "forvpc": false,
+      "services": []
+    },
+    {
+      "name": "DefaultL2NetworkOfferingVlan",
+      "guestiptype": "L2",
+      "state": "Enabled",
+      "forvpc": false,
+      "services": []
+    },
+    {
+      "name": "DefaultL2NetworkOfferingConfigDrive",
+      "guestiptype": "L2",
+      "state": "Disabled",
+      "forvpc": false,
+      "services": [
+        {
+          "name": "UserData",
+          "providers": [
+            "ConfigDrive"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "DefaultL2NetworkOfferingConfigDriveVlan",
+      "guestiptype": "L2",
+      "state": "Disabled",
+      "forvpc": false,
+      "services": [
+        {
+          "name": "UserData",
+          "providers": [
+            "ConfigDrive"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    },
+    {
+      "name": "QuickCloudNoServices",
+      "guestiptype": "Shared",
+      "state": "Disabled",
+      "forvpc": false,
+      "services": []
+    },
+    {
+      "name": "DefaultNetworkOfferingforKubernetesService",
+      "guestiptype": "Isolated",
+      "state": "Enabled",
+      "forvpc": false,
+      "services": [
+        {
+          "name": "SourceNat",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [
+            "SupportedSourceNatTypes",
+            "RedundantRouter"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Firewall",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dhcp",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Lb",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [
+            "SupportedLBIsolation",
+            "ElasticLb",
+            "InlineMode",
+            "VmAutoScaling"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Vpn",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "Dns",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "StaticNat",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [
+            "ElasticIp",
+            "AssociatePublicIP"
+          ],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "PortForwarding",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        },
+        {
+          "name": "UserData",
+          "providers": [
+            "VirtualRouter"
+          ],
+          "capabilities": [],
+          "lb_health_capabilities": []
+        }
+      ]
+    }
+  ],
+  "role_command_visibility": {
+    "createLoadBalancerRule": true,
+    "createLBHealthCheckPolicy": true,
+    "stopVirtualMachine": true,
+    "startVirtualMachine": true,
+    "createNetwork": true,
+    "listNetworkOfferings": true
+  },
+  "healthcheck_policy_query": {
+    "result": "431",
+    "interpretation": "This query alone cannot establish capability; no lab LB rule exists and the selected Shared Network does not advertise Lb."
+  },
+  "vpn_ssh": {
+    "first_attempt": "timeout",
+    "after_user_connection": true,
+    "existing_containers_healthy": true
+  },
+  "decision": {
+    "role_layout": {
+      "api-a": "Notice API",
+      "api-b": "Notice API",
+      "gateway": "HAProxy and experimental PostgreSQL"
+    },
+    "vm_size": "Small",
+    "count": 3,
+    "total_vcpu": 3,
+    "total_memory_mib": 6144,
+    "planned_primary_storage_gib": 60,
+    "public_ip_allocation": 0,
+    "network_change": 0
+  },
+  "terraform": {
+    "fmt": 0,
+    "validate": 0,
+    "added": 3,
+    "changed": 0,
+    "destroyed": 0,
+    "addresses": [
+      "cloudstack_instance.lab[\"api-a\"]",
+      "cloudstack_instance.lab[\"api-b\"]",
+      "cloudstack_instance.lab[\"gateway\"]"
+    ]
+  }
+}

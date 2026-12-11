@@ -1,0 +1,33 @@
+{
+  "run_id": "a0944ce5e8d4e2f3",
+  "start_http": 202,
+  "phase": "complete",
+  "cleaned": true,
+  "sent": 1185,
+  "ok": 1185,
+  "matched": 1185,
+  "peak_actual_rps": 40,
+  "peak_sent": 600,
+  "peak_matched": 600,
+  "browser_request_id_matched": true,
+  "extended_stage": {
+    "target": 40,
+    "actual": 40,
+    "sent": 600,
+    "ok": 600,
+    "matched": 600,
+    "stop": null,
+    "window_s": 15,
+    "pc_p95": 6.977,
+    "vm_p95": 4.712,
+    "db_sessions": 8,
+    "cpu_peak": 30.288
+  },
+  "return_actual_rps": 2,
+  "legacy_download_verified": true,
+  "download_matched_run": true,
+  "public_list_unchanged": true,
+  "viewport_width": 390,
+  "vm_raw_rows_match_download": true,
+  "vm_p95_recalculated_for_all_stages": true
+}
