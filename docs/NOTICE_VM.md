@@ -145,4 +145,4 @@ terraform -chdir=terraform/notice-service state list
 
 Terraform은 Solid Cloud VM과 초기 SSH 설정을 만든다. Docker Compose는 VM에서 공지 API와 PostgreSQL, DB 데이터 볼륨을 구성한다. VPN은 학교의 사설망으로 가는 경로를 제공하고, SSH 터널은 PC의 루프백과 VM의 루프백 사이에서 API 요청을 전달한다.
 
-VM·DB 각각 한 대에 의존하는 구성이며, 서비스 로그·버전은 SSH 경로에서 확인할 수 있다. 운영 상태는 감시 CLI로 확인한다. [PostgreSQL 백업 및 격리 복원](../README.md#postgresql-백업-및-격리-복원)에서 데이터 복원 검증 절차를 확인할 수 있다.
+VM·DB 각각 한 대에 의존하는 구성이며, 서비스 로그·버전은 SSH 경로에서 확인할 수 있다. 운영 상태는 감시 CLI로 확인한다. [PostgreSQL 백업 및 격리 복원](RUNBOOK.md#postgresql-백업-및-격리-복원)에서 데이터 복원 검증 절차를 확인할 수 있다.

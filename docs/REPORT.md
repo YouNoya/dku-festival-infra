@@ -4,7 +4,7 @@
 
 ## 1. 서비스와 설계 목표
 
-학과·동아리의 소규모 공지 서비스에서는 담당자가 공지를 등록하고 구성원이 목록과 상세 내용을 조회한다. 공지 시험 서비스는 등록·목록·상세 조회만 구현하고, 인프라의 배포와 관측, 장애 대응을 검증했다. 서비스를 관리하는 운영자는 별도 CLI에서 응답 상태, 요청 로그와 DB 상태를 확인하고, 근거가 충분할 때 PostgreSQL 시작을 승인한다. 모든 실험 데이터는 실습용 공지다. [서비스 기능과 실행 방법](../README.md#로컬-공지-api-v020) · [API 구현](../notice-api/app.py)
+학과·동아리의 소규모 공지 서비스에서는 담당자가 공지를 등록하고 구성원이 목록과 상세 내용을 조회한다. 공지 시험 서비스는 등록·목록·상세 조회만 구현하고, 인프라의 배포와 관측, 장애 대응을 검증했다. 서비스를 관리하는 운영자는 별도 CLI에서 응답 상태, 요청 로그와 DB 상태를 확인하고, 근거가 충분할 때 PostgreSQL 시작을 승인한다. 모든 실험 데이터는 실습용 공지다. [서비스 기능과 실행 방법](RUNBOOK.md#로컬-공지-api-v020) · [API 구현](../notice-api/app.py)
 
 ### 사용자와 규모 가정
 
@@ -121,9 +121,9 @@ flowchart TB
 | 기본 서비스 | `notice_cloud.py prepare`로 입력을 준비하고 `init`, `fmt -check`, `validate`, `plan`을 실행한다. 저장된 계획의 생성·변경·삭제를 대조한 뒤 `apply`와 `deploy_notice_vm.py deploy`, `verify`를 수행한다. [PowerShell 재현](NOTICE_VM.md#배포-재현) · [기본 VM 원격 검증](../evidence/notice-service-vm/verification.json) |
 | 이중화 시험 | `notice_failover_cloud.py`의 `prepare`, `init`, `plan`, `apply`와 `notice_failover.py deploy`를 사용한다. 별도 state와 시험 데이터를 사용하며 계획에서 시험 VM 3대 생성, 변경·삭제 0건을 확인했다. [PowerShell 재현](NOTICE_FAILOVER.md#검증-범위와-재현) · [계획 확인](../evidence/notice-service-vm/api-vm-failover/preflight.json) |
 
-2026-12-04 19:25 KST에 기본 서비스와 API 이중화의 현재 Terraform 소스를 검사했다. Terraform **v1.16.2**, TFLint **0.66.0**, 내장 Terraform Language 0.17.0의 `recommended` 규칙을 사용했다. 두 구성의 `fmt -check -recursive`, `validate -json`, TFLint가 모두 종료 코드 0이었다. 각 구성의 발견·조치·보류는 0건이며 `validate` 오류·경고도 0건이었다. 검사는 소스 사본에서 backend를 끄고 수행했다. 규칙의 범위는 Terraform 언어이며 CloudStack 네트워크·방화벽·접근 제어의 실제 동작은 별도 범위다. 12월 2일 기본 서비스 검사와 양성 대조군은 당시 소스의 별도 기록으로 보존했다. [현재 원시 결과](../evidence/terraform-static-analysis/20261204T102550386337Z/verification.json) · [결과 캡처](../evidence/terraform-static-analysis/20261204T102550386337Z/capture.png) · [PowerShell 재현](../README.md#두-terraform-구성-정적-분석) · [이전 검사](../evidence/terraform-static-analysis/20261202T144827661182Z/verification.json)
+2026-12-04 19:25 KST에 기본 서비스와 API 이중화의 현재 Terraform 소스를 검사했다. Terraform **v1.16.2**, TFLint **0.66.0**, 내장 Terraform Language 0.17.0의 `recommended` 규칙을 사용했다. 두 구성의 `fmt -check -recursive`, `validate -json`, TFLint가 모두 종료 코드 0이었다. 각 구성의 발견·조치·보류는 0건이며 `validate` 오류·경고도 0건이었다. 검사는 소스 사본에서 backend를 끄고 수행했다. 규칙의 범위는 Terraform 언어이며 CloudStack 네트워크·방화벽·접근 제어의 실제 동작은 별도 범위다. 12월 2일 기본 서비스 검사와 양성 대조군은 당시 소스의 별도 기록으로 보존했다. [현재 원시 결과](../evidence/terraform-static-analysis/20261204T102550386337Z/verification.json) · [결과 캡처](../evidence/terraform-static-analysis/20261204T102550386337Z/capture.png) · [PowerShell 재현](RUNBOOK.md#두-terraform-구성-정적-분석) · [이전 검사](../evidence/terraform-static-analysis/20261202T144827661182Z/verification.json)
 
-서비스용 Terraform에서 기본 VM 이름을 기본값으로 유지하고, 검증에서는 다른 이름과 state를 사용했다. 같은 소스로 최초 생성 → 삭제 계획 적용 → 재생성 → 최종 정리를 검증했다. 계획은 순서대로 생성·변경·삭제 **1/0/0, 0/0/1, 1/0/0, 0/0/1건**이었다. 두 번의 삭제 직후 시험 VM·루트 볼륨·state 관리 자원은 각각 **0개**였다. 재생성 후 VM과 루트 볼륨의 식별자가 모두 달라졌으며, 공지 API v0.2.0에서 등록 201과 상태·버전·목록·상세 200을 다시 확인했다. 기본 서비스와 이중화 시험 환경의 조회는 읽기 전용으로 확인했다. [재현 명령](../README.md#서비스용-terraform-삭제-후-재생성) · [재생성 원시 증빙](../evidence/notice-service-vm/terraform-rebuild/20261204T100516244416Z/verification.json)
+서비스용 Terraform에서 기본 VM 이름을 기본값으로 유지하고, 검증에서는 다른 이름과 state를 사용했다. 같은 소스로 최초 생성 → 삭제 계획 적용 → 재생성 → 최종 정리를 검증했다. 계획은 순서대로 생성·변경·삭제 **1/0/0, 0/0/1, 1/0/0, 0/0/1건**이었다. 두 번의 삭제 직후 시험 VM·루트 볼륨·state 관리 자원은 각각 **0개**였다. 재생성 후 VM과 루트 볼륨의 식별자가 모두 달라졌으며, 공지 API v0.2.0에서 등록 201과 상태·버전·목록·상세 200을 다시 확인했다. 기본 서비스와 이중화 시험 환경의 조회는 읽기 전용으로 확인했다. [재현 명령](RUNBOOK.md#서비스용-terraform-삭제-후-재생성) · [재생성 원시 증빙](../evidence/notice-service-vm/terraform-rebuild/20261204T100516244416Z/verification.json)
 
 재생성 검증에서는 별도 시험 데이터로 기능을 확인했다. 기본 서비스 DB의 복원 범위는 7장의 별도 백업·복원 결과를 따른다. 이중화의 `nodes` 출력은 이름·구조·민감 설정을 그대로 유지해 `outputs.tf`로 옮겼다. `terraform.tfvars.example`에 다섯 변수의 예시 값을 분리했다. [이중화 출력](../terraform/notice-failover/outputs.tf) · [예시 입력](../terraform/notice-failover/terraform.tfvars.example) [기본 VM 정리 시 데이터 영향](NOTICE_VM.md#서비스-중지와-terraform-정리)
 

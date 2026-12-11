@@ -1,0 +1,38 @@
+{
+  "recorded_date_kst": "2026-12-11",
+  "visibility": "private",
+  "workflow": "Terraform CI",
+  "tested_commit": "90d6b9386331fc93755a6ed8b9fcb42fcb7e005b",
+  "tracked_files": 231,
+  "result": "success",
+  "setup": {
+    "terraform": "1.16.2",
+    "tflint": "0.66.0",
+    "provider": "cloudstack/cloudstack 0.5.0",
+    "runner": "ubuntu-latest",
+    "lock_platforms": [
+      "windows_amd64",
+      "linux_amd64"
+    ]
+  },
+  "passed_configs": [
+    "terraform/smoke-vm",
+    "terraform/notice-failover",
+    "terraform/notice-ha",
+    "terraform/notice-service"
+  ],
+  "checks": [
+    "terraform fmt -check -recursive",
+    "terraform init -backend=false -input=false -lockfile=readonly",
+    "terraform validate -no-color",
+    "tflint recommended"
+  ],
+  "gitleaks": {
+    "version": "8.30.1",
+    "staged_and_history_passed": true
+  },
+  "manually_reviewed_images": 7,
+  "first_run": "Linux CloudStack provider package checksum absent from the Windows-generated lock",
+  "correction": "Recorded Windows and Linux platform checksums at the same provider version",
+  "deployment_steps": false
+}\n
