@@ -1,0 +1,13 @@
+{
+  "observed_at_utc": "2026-12-11T13:36:41.973051+00:00",
+  "gateway_haproxy_package": "2.8.30-0ubuntu0.24.04.2",
+  "api_container_python": "3.13.18",
+  "api_container_pydantic": "2.14.4",
+  "vercel_project_node_setting": "26.x",
+  "managed_node_actual_patch_confirmed": false,
+  "checks": [
+    "HAProxy version command on gateway",
+    "Python package metadata in base API container",
+    "Vercel CLI project inspect"
+  ]
+}

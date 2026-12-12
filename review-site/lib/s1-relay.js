@@ -1,6 +1,8 @@
-const { createHmac } = require("node:crypto");
+const { createHash, createHmac } = require("node:crypto");
 
 const MAX_BODY = 1024 * 1024;
+// One hot, public page per warm function. Never serve it without a fresh VM match.
+let lastList;
 
 function validRelayHost(host) {
   return typeof host === "string" && /^(?:[a-z0-9-]{1,63}\.){1,3}lhr\.life$/.test(host);
@@ -16,11 +18,28 @@ async function readViaRelay(relay, path, secret, scope, allowedHost, fetcher = f
       || typeof secret !== "string" || secret.length < 32) {
     throw new Error("Invalid trial route");
   }
+  const live = scope === "festival-live-read:";
+  const firstPage = live && path === "/notices?page=1&page_size=20";
+  const key = relay.host + "/" + relay.id;
+  const prior = firstPage && lastList?.key === key && lastList.until > Date.now() ? lastList : null;
+  const headers = { Authorization: "Bearer " + relayCredential(secret, scope, relay.id), Accept: "application/json" };
+  if (live) {
+    headers["X-Notice-Transfer"] = "gzip-v1";
+    headers["Accept-Encoding"] = "gzip";
+    if (prior) headers["X-Notice-Digest"] = prior.digest;
+  }
   const response = await fetcher("https://" + relay.host + path, {
     signal: AbortSignal.timeout(6500), redirect: "error", cache: "no-store",
-    headers: { Authorization: "Bearer " + relayCredential(secret, scope, relay.id), Accept: "application/json" },
+    headers,
   });
-  if (response.headers.get("x-trial-response") !== relay.id || !response.body) {
+  const verified = response.headers.get("x-trial-response") === relay.id;
+  if (response.status === 204) {
+    if (!verified || !prior || response.headers.get("x-notice-match") !== prior.digest) {
+      throw new Error("Unverified list match");
+    }
+    return { status: 200, body: JSON.parse(prior.text), backend: null, transfer: "validated" };
+  }
+  if (!verified || !response.body) {
     const error = new Error("Unverified notice transport response");
     error.upstreamStatus = response.status;
     throw error;
@@ -32,10 +51,16 @@ async function readViaRelay(relay, path, secret, scope, allowedHost, fetcher = f
     if (size > MAX_BODY) throw new Error("Trial response is too large");
     chunks.push(Buffer.from(part));
   }
+  const text = Buffer.concat(chunks).toString("utf-8");
+  const body = JSON.parse(text);
+  if (firstPage && response.status === 200 && Array.isArray(body?.items)) {
+    lastList = { key, text, digest: createHash("sha256").update(text).digest("hex"), until: Date.now() + 60000 };
+  }
   const backend = response.headers.get("x-notice-backend");
   return {
     status: response.status,
-    body: JSON.parse(Buffer.concat(chunks).toString("utf-8")),
+    body,
+    transfer: response.headers.get("content-encoding") === "gzip" ? "gzip" : "full",
     backend: backend === "a" || backend === "b" ? backend : null,
   };
 }
@@ -46,6 +71,10 @@ function readTrial(relay, path, secret, fetcher) {
 
 function readLive(relay, path, secret, fetcher) {
   return readViaRelay(relay, path, secret, "festival-live-read:", validRelayHost, fetcher);
+}
+
+function readStandby(relay, path, secret, fetcher) {
+  return readViaRelay(relay, path, secret, "festival-standby-read:", validRelayHost, fetcher);
 }
 
 async function writeLive(relay, draft, secret = process.env.REVIEW_NOTICE_SYNC_TOKEN, fetcher = fetch) {
@@ -65,4 +94,4 @@ async function writeLive(relay, draft, secret = process.env.REVIEW_NOTICE_SYNC_T
   return { status: response.status, body: JSON.parse(text) };
 }
 
-module.exports = { validRelayHost, readTrial, readLive, writeLive };
+module.exports = { validRelayHost, readTrial, readLive, readStandby, writeLive };

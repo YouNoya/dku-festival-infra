@@ -1,0 +1,318 @@
+{
+  "verified": true,
+  "stage": "complete",
+  "loopback_only_peer_tunnels": true,
+  "vms_with_healthy_etcd_before": 3,
+  "initial_roles": {
+    "a": "f",
+    "b": "t"
+  },
+  "pre_failure_copy_confirmed": true,
+  "restore_guard_armed_before_stop": true,
+  "samples": [
+    {
+      "elapsed_s": 1.467,
+      "status": 502,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 2.072,
+      "status": 502,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 2.678,
+      "status": 502,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 3.282,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 3.885,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 4.525,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 5.092,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 5.693,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 6.296,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 6.898,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 7.499,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 8.103,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 8.775,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 9.376,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 9.979,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 10.581,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 11.183,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 11.784,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 12.385,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 13.047,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 13.658,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 14.259,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 14.861,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 15.462,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 16.064,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 16.667,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 17.319,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 17.923,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 18.526,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 19.127,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 19.74,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 20.343,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 20.944,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 21.574,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 22.177,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 22.783,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 23.384,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 23.985,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 24.586,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 25.189,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 25.802,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 26.404,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 27.006,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 27.61,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 28.21,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 28.827,
+      "status": 200,
+      "backend": "b",
+      "fixture_matches": true
+    },
+    {
+      "elapsed_s": 29.445,
+      "status": 200,
+      "backend": "b",
+      "fixture_matches": true
+    },
+    {
+      "elapsed_s": 30.059,
+      "status": 200,
+      "backend": "b",
+      "fixture_matches": true
+    }
+  ],
+  "stop_to_first_success_s": 28.827,
+  "stop_to_three_successes_s": 30.059,
+  "after_listing": [
+    200,
+    "b"
+  ],
+  "after_festival": [
+    200,
+    "b"
+  ],
+  "final_roles": {
+    "a": "t",
+    "b": "f"
+  },
+  "post_switch_data_replicated": true,
+  "isolated_trial_removed": true
+}

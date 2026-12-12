@@ -337,3 +337,40 @@ test("extended S2 requires the 40 RPS stage, bounds its samples and retains a lo
     stages: [{...rows[0], stop: "repeated_ready_failure"}, rows[5]] } })).statusCode, 200);
 });
 
+
+test("festival S2 enforces both pool sizes and virtual user limits", async () => {
+  const now = 1787744000000;
+  const id = "a".repeat(16);
+  const secret = "s".repeat(64);
+  const worker = { authorization: "Bearer " + secret };
+  const initial = {
+    job: { id, kind: "growth", stage: "running", lease: now + 60000 },
+    growthTrial: { id, phase: "preparing", started_at: new Date(now).toISOString(), index: -1 },
+    growthSlots: 2,
+  };
+  let state = initial;
+  const api = createControl({ secret, clock: () => now,
+    load: async () => ({ state }), save: async next => { state = next; } });
+  async function send(op, fields = {}) {
+    const res = { setHeader() {}, end(raw) { this.data = JSON.parse(raw); } };
+    await api({ method: op ? "POST" : "GET", url: "/api/s1-control?scenario=growth", headers: worker,
+      body: op ? { op, id, ...fields } : undefined }, res);
+    return res;
+  }
+  const targets = [2,5,10,20,2,2,5,10,20,40,2];
+  const rows = targets.map((target, index) => ({
+    index, target, sent: target * 15, ok: target * 15, matched: target * 15, stop: null, actual: target,
+    pc_p95: 4, vm_p95: 2, db_sessions: 1, cpu_peak: 25, mem_min: 1100,
+    visitors: target * 5, pool_size: index < 5 ? 0 : 4, notice_count: 6,
+  }));
+  for (const index of targets.keys()) {
+    const fields = index === 0 ? {index,profile:"festival-pair"} : {index};
+    assert.equal((await send("growth-stage", fields)).statusCode, 200);
+  }
+  const finish = stages => send("growth-finish", { result: { phase:"complete", stages, cleaned:true } });
+  assert.equal((await finish(rows.slice(5))).statusCode, 422);
+  assert.equal((await finish([{...rows[0], visitors:11},...rows.slice(1)])).statusCode, 422);
+  assert.equal((await finish([{...rows[0], pool_size:4},...rows.slice(1)])).statusCode, 422);
+  assert.equal((await finish(rows)).statusCode, 200);
+  assert.equal((await send()).data.trial.stages[8].visitors,100);
+});

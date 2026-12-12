@@ -1,0 +1,1203 @@
+{
+  "date_kst": "2026-12-12",
+  "page": "https://dku-festival-review-2026.vercel.app/festival",
+  "unit": "ms",
+  "method": "Chrome, same tab, /festival navigate, first detail click, return click, 5 cycles each. Resource Timing ms and TTFB for API only. shown = first visible DOM observed since navigation or click, including previews. count = list size or detail body >10 chars (1=true). Summary arrays [median,nearest-rank p95].",
+  "runs": {
+    "before": {
+      "summary": {
+        "list": {
+          "n": 5,
+          "ok": 5,
+          "ms": [
+            2593,
+            3001
+          ],
+          "shown": [
+            2682,
+            3073
+          ],
+          "primary_count": 5
+        },
+        "detail": {
+          "n": 5,
+          "ok": 5,
+          "ms": [
+            1252,
+            1547
+          ],
+          "shown": [
+            1298,
+            1554
+          ],
+          "primary_count": 5
+        },
+        "back": {
+          "n": 5,
+          "ok": 5,
+          "ms": [
+            2383,
+            2919
+          ],
+          "shown": [
+            2394,
+            2939
+          ],
+          "primary_count": 5
+        },
+        "all": {
+          "n": 15,
+          "ok": 15,
+          "ms": [
+            1903,
+            3001
+          ],
+          "shown": [
+            1926,
+            3073
+          ],
+          "primary_count": 15
+        }
+      },
+      "samples": [
+        {
+          "i": 1,
+          "action": "list",
+          "code": 200,
+          "shown": 2525,
+          "ms": 2435,
+          "ttfb": 2433,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 1,
+          "action": "detail",
+          "code": 200,
+          "shown": 1298,
+          "ms": 1252,
+          "ttfb": 1249,
+          "server": {},
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 1,
+          "action": "back",
+          "code": 200,
+          "shown": 2727,
+          "ms": 2711,
+          "ttfb": 2689,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 2,
+          "action": "list",
+          "code": 200,
+          "shown": 3073,
+          "ms": 3001,
+          "ttfb": 3000,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 2,
+          "action": "detail",
+          "code": 200,
+          "shown": 1554,
+          "ms": 1547,
+          "ttfb": 1544,
+          "server": {},
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 2,
+          "action": "back",
+          "code": 200,
+          "shown": 1926,
+          "ms": 1903,
+          "ttfb": 1902,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 3,
+          "action": "list",
+          "code": 200,
+          "shown": 2737,
+          "ms": 2670,
+          "ttfb": 2668,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 3,
+          "action": "detail",
+          "code": 200,
+          "shown": 1233,
+          "ms": 1221,
+          "ttfb": 1220,
+          "server": {},
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 3,
+          "action": "back",
+          "code": 200,
+          "shown": 1643,
+          "ms": 1633,
+          "ttfb": 1632,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 4,
+          "action": "list",
+          "code": 200,
+          "shown": 1782,
+          "ms": 1660,
+          "ttfb": 1659,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 4,
+          "action": "detail",
+          "code": 200,
+          "shown": 1167,
+          "ms": 1152,
+          "ttfb": 1151,
+          "server": {},
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 4,
+          "action": "back",
+          "code": 200,
+          "shown": 2394,
+          "ms": 2383,
+          "ttfb": 2381,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 5,
+          "action": "list",
+          "code": 200,
+          "shown": 2682,
+          "ms": 2593,
+          "ttfb": 2591,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 5,
+          "action": "detail",
+          "code": 200,
+          "shown": 1488,
+          "ms": 1480,
+          "ttfb": 1479,
+          "server": {},
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 5,
+          "action": "back",
+          "code": 200,
+          "shown": 2939,
+          "ms": 2919,
+          "ttfb": 2916,
+          "server": {},
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        }
+      ]
+    },
+    "parallel_metadata_ui": {
+      "summary": {
+        "list": {
+          "n": 5,
+          "ok": 5,
+          "ms": [
+            3474,
+            3913
+          ],
+          "shown": [
+            3546,
+            4273
+          ],
+          "control": [
+            50.6,
+            138.8
+          ],
+          "route": [
+            74.7,
+            369.8
+          ],
+          "handler": [
+            3233.7,
+            3693.8
+          ],
+          "primary_count": 5,
+          "server_live": [
+            2860.3,
+            3618.9
+          ]
+        },
+        "detail": {
+          "n": 5,
+          "ok": 5,
+          "ms": [
+            1629,
+            1800
+          ],
+          "shown": [
+            6,
+            15
+          ],
+          "control": [
+            55.7,
+            77.3
+          ],
+          "route": [
+            38.1,
+            81.2
+          ],
+          "handler": [
+            1412.3,
+            1572.2
+          ],
+          "primary_count": 5,
+          "server_live": [
+            1377.6,
+            1511.6
+          ]
+        },
+        "back": {
+          "n": 5,
+          "ok": 5,
+          "ms": [
+            3029,
+            3352
+          ],
+          "shown": [
+            6,
+            6
+          ],
+          "control": [
+            40.2,
+            42
+          ],
+          "route": [
+            37.7,
+            46
+          ],
+          "handler": [
+            2778.9,
+            3101.5
+          ],
+          "primary_count": 5,
+          "server_live": [
+            2736.9,
+            3059.2
+          ]
+        },
+        "all": {
+          "n": 15,
+          "ok": 15,
+          "ms": [
+            2651,
+            3913
+          ],
+          "shown": [
+            6,
+            4273
+          ],
+          "control": [
+            42,
+            138.8
+          ],
+          "route": [
+            38.1,
+            369.8
+          ],
+          "handler": [
+            2431.3,
+            3693.8
+          ],
+          "primary_count": 15,
+          "server_live": [
+            2393.3,
+            3618.9
+          ]
+        }
+      },
+      "samples": [
+        {
+          "i": 1,
+          "action": "list",
+          "code": 200,
+          "shown": 4273,
+          "ms": 3474,
+          "ttfb": 3473,
+          "server": {
+            "route": 369.8,
+            "control": 138.8,
+            "live": 2860.3,
+            "handler": 3233.7
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 1,
+          "action": "detail",
+          "code": 200,
+          "shown": 15,
+          "ms": 1564,
+          "ttfb": 1563,
+          "server": {
+            "route": 38.1,
+            "control": 55.7,
+            "live": 1095.2,
+            "handler": 1151.5
+          },
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 1,
+          "action": "back",
+          "code": 200,
+          "shown": 6,
+          "ms": 3029,
+          "ttfb": 3021,
+          "server": {
+            "route": 37.7,
+            "control": 41.5,
+            "live": 2736.9,
+            "handler": 2778.9
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 2,
+          "action": "list",
+          "code": 200,
+          "shown": 3546,
+          "ms": 3493,
+          "ttfb": 3491,
+          "server": {
+            "route": 287.6,
+            "control": 115.3,
+            "live": 2981.5,
+            "handler": 3271.5
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 2,
+          "action": "detail",
+          "code": 200,
+          "shown": 2,
+          "ms": 1691,
+          "ttfb": 1690,
+          "server": {
+            "control": 77.3,
+            "route": 81.2,
+            "live": 1386.4,
+            "handler": 1467.7
+          },
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 2,
+          "action": "back",
+          "code": 200,
+          "shown": 4,
+          "ms": 3352,
+          "ttfb": 3330,
+          "server": {
+            "control": 40.2,
+            "route": 46,
+            "live": 3043.1,
+            "handler": 3089.3
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 3,
+          "action": "list",
+          "code": 200,
+          "shown": 4194,
+          "ms": 3913,
+          "ttfb": 3910,
+          "server": {
+            "control": 50.6,
+            "route": 74.7,
+            "live": 3618.9,
+            "handler": 3693.8
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 3,
+          "action": "detail",
+          "code": 200,
+          "shown": 6,
+          "ms": 1800,
+          "ttfb": 1798,
+          "server": {
+            "route": 59.2,
+            "control": 60.1,
+            "live": 1511.6,
+            "handler": 1572.2
+          },
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 3,
+          "action": "back",
+          "code": 200,
+          "shown": 6,
+          "ms": 3315,
+          "ttfb": 3313,
+          "server": {
+            "route": 31.5,
+            "control": 42,
+            "live": 3059.2,
+            "handler": 3101.5
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 4,
+          "action": "list",
+          "code": 200,
+          "shown": 2480,
+          "ms": 2388,
+          "ttfb": 2383,
+          "server": {
+            "control": 44.1,
+            "route": 51.1,
+            "live": 2118.6,
+            "handler": 2169.8
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 4,
+          "action": "detail",
+          "code": 200,
+          "shown": 6,
+          "ms": 1231,
+          "ttfb": 1230,
+          "server": {
+            "control": 27.5,
+            "route": 30,
+            "live": 979.3,
+            "handler": 1009.5
+          },
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 4,
+          "action": "back",
+          "code": 200,
+          "shown": 6,
+          "ms": 2439,
+          "ttfb": 2436,
+          "server": {
+            "route": 30.5,
+            "control": 35,
+            "live": 2176.3,
+            "handler": 2211.5
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 5,
+          "action": "list",
+          "code": 200,
+          "shown": 2990,
+          "ms": 2908,
+          "ttfb": 2906,
+          "server": {
+            "route": 24.7,
+            "control": 27.2,
+            "live": 2660.1,
+            "handler": 2687.5
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 5,
+          "action": "detail",
+          "code": 200,
+          "shown": 6,
+          "ms": 1629,
+          "ttfb": 1627,
+          "server": {
+            "route": 33.7,
+            "control": 34.4,
+            "live": 1377.6,
+            "handler": 1412.3
+          },
+          "count": 1,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 5,
+          "action": "back",
+          "code": 200,
+          "shown": 6,
+          "ms": 2651,
+          "ttfb": 2650,
+          "server": {
+            "control": 27.5,
+            "route": 37.8,
+            "live": 2393.3,
+            "handler": 2431.3
+          },
+          "count": 6,
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        }
+      ]
+    },
+    "final": {
+      "summary": {
+        "list": {
+          "n": 5,
+          "ok": 5,
+          "ms": [
+            1029,
+            1348
+          ],
+          "shown": [
+            1097,
+            1424
+          ],
+          "control": [
+            36.9,
+            65
+          ],
+          "route": [
+            46.8,
+            59.3
+          ],
+          "handler": [
+            795.4,
+            1126.8
+          ],
+          "primary_count": 5,
+          "server_live": [
+            757.5,
+            1079.9
+          ]
+        },
+        "detail": {
+          "n": 5,
+          "ok": 5,
+          "ms": [
+            1135,
+            1563
+          ],
+          "shown": [
+            6,
+            7
+          ],
+          "control": [
+            35.4,
+            38.4
+          ],
+          "route": [
+            38.8,
+            62.9
+          ],
+          "handler": [
+            920.2,
+            1343.1
+          ],
+          "primary_count": 5,
+          "server_live": [
+            881.7,
+            1280.1
+          ]
+        },
+        "back": {
+          "n": 5,
+          "ok": 5,
+          "ms": [
+            1027,
+            1216
+          ],
+          "shown": [
+            6,
+            7
+          ],
+          "control": [
+            38.9,
+            72
+          ],
+          "route": [
+            30.9,
+            40.1
+          ],
+          "handler": [
+            806.1,
+            977
+          ],
+          "primary_count": 5,
+          "server_live": [
+            775,
+            930.7
+          ]
+        },
+        "all": {
+          "n": 15,
+          "ok": 15,
+          "ms": [
+            1047,
+            1563
+          ],
+          "shown": [
+            7,
+            1424
+          ],
+          "control": [
+            36.9,
+            72
+          ],
+          "route": [
+            34.4,
+            62.9
+          ],
+          "handler": [
+            840.4,
+            1343.1
+          ],
+          "primary_count": 15,
+          "server_live": [
+            799,
+            1280.1
+          ]
+        }
+      },
+      "samples": [
+        {
+          "i": 1,
+          "action": "list",
+          "code": 200,
+          "shown": 1332,
+          "ms": 1263,
+          "ttfb": 1261,
+          "server": {
+            "route": 59.3,
+            "control": 65,
+            "live": 951.6,
+            "handler": 1016.9
+          },
+          "count": 6,
+          "transfer": "gzip",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 1,
+          "action": "detail",
+          "code": 200,
+          "shown": 7,
+          "ms": 897,
+          "ttfb": 895,
+          "server": {
+            "route": 34.4,
+            "control": 35.2,
+            "live": 641.9,
+            "handler": 677.4
+          },
+          "count": 1,
+          "transfer": "gzip",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 1,
+          "action": "back",
+          "code": 200,
+          "shown": 7,
+          "ms": 800,
+          "ttfb": 796,
+          "server": {
+            "control": 36.3,
+            "route": 40.1,
+            "live": 540.7,
+            "handler": 580.9
+          },
+          "count": 6,
+          "transfer": "validated",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 2,
+          "action": "list",
+          "code": 200,
+          "shown": 1018,
+          "ms": 959,
+          "ttfb": 957,
+          "server": {
+            "control": 36.9,
+            "route": 48.7,
+            "live": 691.3,
+            "handler": 740.2
+          },
+          "count": 6,
+          "transfer": "validated",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 2,
+          "action": "detail",
+          "code": 200,
+          "shown": 7,
+          "ms": 1151,
+          "ttfb": 1149,
+          "server": {
+            "control": 37,
+            "route": 38.8,
+            "live": 889.2,
+            "handler": 928.2
+          },
+          "count": 1,
+          "transfer": "gzip",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 2,
+          "action": "back",
+          "code": 200,
+          "shown": 7,
+          "ms": 1007,
+          "ttfb": 1006,
+          "server": {
+            "route": 30,
+            "control": 38.9,
+            "live": 752.7,
+            "handler": 791.8
+          },
+          "count": 6,
+          "transfer": "validated",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 3,
+          "action": "list",
+          "code": 200,
+          "shown": 1097,
+          "ms": 1029,
+          "ttfb": 1026,
+          "server": {
+            "route": 31.1,
+            "control": 37.6,
+            "live": 757.5,
+            "handler": 795.4
+          },
+          "count": 6,
+          "transfer": "validated",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 3,
+          "action": "detail",
+          "code": 200,
+          "shown": 6,
+          "ms": 1047,
+          "ttfb": 1046,
+          "server": {
+            "control": 35.4,
+            "route": 41.3,
+            "live": 799,
+            "handler": 840.4
+          },
+          "count": 1,
+          "transfer": "gzip",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 3,
+          "action": "back",
+          "code": 200,
+          "shown": 6,
+          "ms": 1174,
+          "ttfb": 1170,
+          "server": {
+            "route": 30.1,
+            "control": 72,
+            "live": 881.8,
+            "handler": 954.1
+          },
+          "count": 6,
+          "transfer": "validated",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 4,
+          "action": "list",
+          "code": 200,
+          "shown": 1424,
+          "ms": 1348,
+          "ttfb": 1347,
+          "server": {
+            "control": 30.6,
+            "route": 46.8,
+            "live": 1079.9,
+            "handler": 1126.8
+          },
+          "count": 6,
+          "transfer": "validated",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 4,
+          "action": "detail",
+          "code": 200,
+          "shown": 6,
+          "ms": 1563,
+          "ttfb": 1561,
+          "server": {
+            "control": 34.5,
+            "route": 62.9,
+            "live": 1280.1,
+            "handler": 1343.1
+          },
+          "count": 1,
+          "transfer": "gzip",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 4,
+          "action": "back",
+          "code": 200,
+          "shown": 6,
+          "ms": 1216,
+          "ttfb": 1213,
+          "server": {
+            "route": 32.4,
+            "control": 46.1,
+            "live": 930.7,
+            "handler": 977
+          },
+          "count": 6,
+          "transfer": "validated",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 5,
+          "action": "list",
+          "code": 200,
+          "shown": 1057,
+          "ms": 986,
+          "ttfb": 984,
+          "server": {
+            "route": 28.3,
+            "control": 33.2,
+            "live": 742.7,
+            "handler": 776
+          },
+          "count": 6,
+          "transfer": "validated",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 5,
+          "action": "detail",
+          "code": 200,
+          "shown": 4,
+          "ms": 1135,
+          "ttfb": 1133,
+          "server": {
+            "route": 34.2,
+            "control": 38.4,
+            "live": 881.7,
+            "handler": 920.2
+          },
+          "count": 1,
+          "transfer": "gzip",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        },
+        {
+          "i": 5,
+          "action": "back",
+          "code": 200,
+          "shown": 4,
+          "ms": 1027,
+          "ttfb": 1025,
+          "server": {
+            "control": 28.7,
+            "route": 30.9,
+            "live": 775,
+            "handler": 806.1
+          },
+          "count": 6,
+          "transfer": "validated",
+          "source": "solid-cloud-live",
+          "region": "icn1::iad1"
+        }
+      ]
+    }
+  },
+  "incomplete_probe": {
+    "i": 1,
+    "action": "list",
+    "error": "timeout",
+    "shown": null,
+    "transfer": "validated",
+    "source": "solid-cloud-live",
+    "region": "icn1::iad1",
+    "note": "Separate attempt before final series. DOM polling deadline missed. Later browser Resource Timing read showed 200 in 769.2 ms, list visible. No usable shown duration. Not counted in 5 complete cycles."
+  },
+  "supplementary": [
+    {
+      "size": 19,
+      "status": 200,
+      "ms": 1180,
+      "source": "solid-cloud-live",
+      "transfer": "gzip",
+      "cache": "no-store",
+      "same": true,
+      "count": 6
+    },
+    {
+      "size": 20,
+      "status": 200,
+      "ms": 1229,
+      "source": "solid-cloud-live",
+      "transfer": "gzip",
+      "cache": "no-store",
+      "same": true,
+      "count": 6
+    },
+    {
+      "size": 20,
+      "status": 200,
+      "ms": 921,
+      "source": "solid-cloud-live",
+      "transfer": "validated",
+      "cache": "no-store",
+      "same": true,
+      "count": 6
+    }
+  ],
+  "vm_loopback_before": {
+    "method": "read_public + request_upstream on VM, excludes public relay and SSH session startup",
+    "status": 200,
+    "list": [
+      8.91,
+      5.97,
+      5.47
+    ],
+    "detail": [
+      5.89,
+      4.94,
+      5.27
+    ]
+  },
+  "exploratory_mixed_region_and_code": [
+    {
+      "region": "iad1",
+      "action": "list",
+      "control": 320.5,
+      "route": 82.7,
+      "live": 2463.8,
+      "handler": 2867.3,
+      "total": 3469.936,
+      "status": 200,
+      "source": "solid-cloud-live",
+      "lookup": "sequential"
+    },
+    {
+      "region": "iad1",
+      "action": "detail",
+      "control": 46.8,
+      "route": 56.2,
+      "live": 844.5,
+      "handler": 947.8,
+      "total": 1273.351,
+      "status": 200,
+      "source": "solid-cloud-live",
+      "lookup": "sequential"
+    },
+    {
+      "region": "icn1",
+      "action": "list",
+      "control": 333.3,
+      "route": 555.1,
+      "live": 1995.8,
+      "handler": 2553.7,
+      "total": 3236.489,
+      "status": 200,
+      "source": "solid-cloud-live",
+      "lookup": "parallel"
+    },
+    {
+      "region": "icn1",
+      "action": "detail",
+      "control": 265.2,
+      "route": 259.7,
+      "live": 1434.4,
+      "handler": 1699.9,
+      "total": 2054.172,
+      "status": 200,
+      "source": "solid-cloud-live",
+      "lookup": "parallel"
+    },
+    {
+      "region": "iad1",
+      "action": "list",
+      "control": 66,
+      "route": 39.4,
+      "live": 1713.2,
+      "handler": 1818.9,
+      "total": 2398.579,
+      "status": 200,
+      "source": "solid-cloud-live",
+      "lookup": "sequential"
+    },
+    {
+      "region": "iad1",
+      "action": "detail",
+      "control": 49.6,
+      "route": 31.2,
+      "live": 921.3,
+      "handler": 1002.2,
+      "total": 1347.869,
+      "status": 200,
+      "source": "solid-cloud-live",
+      "lookup": "sequential"
+    },
+    {
+      "region": "icn1",
+      "action": "list",
+      "control": 294.5,
+      "route": 463.2,
+      "live": 4335.3,
+      "handler": 4798.8,
+      "total": 5181.358,
+      "status": 200,
+      "source": "solid-cloud-live",
+      "lookup": "parallel"
+    },
+    {
+      "region": "icn1",
+      "action": "detail",
+      "control": 251.4,
+      "route": 248.8,
+      "live": 552.9,
+      "handler": 3228.8,
+      "total": 3587.681,
+      "standbyRoute": 251,
+      "standby": 2173,
+      "status": 200,
+      "source": "solid-cloud-db-standby",
+      "lookup": "parallel"
+    }
+  ],
+  "checks": {
+    "static_hashes_matched": 24,
+    "static_files": 24,
+    "node_passed": 22,
+    "python_festival_passed": 6,
+    "python_release_passed": 3,
+    "isolated_mobile_ui_passed": [
+      "updated",
+      "503",
+      "404",
+      "race",
+      "expired",
+      "observe",
+      "standby",
+      "trial",
+      "normal"
+    ],
+    "relay_switch": {
+      "observed_standby_same_list": true,
+      "primary_same_list": true,
+      "primary_same_detail": true
+    }
+  },
+  "source_sha256": {
+    "notice-api/festival/assets/festival.js": "0b82729d6ce349e8ff8f365bbd2e7e855ba2a587b83e1405440216a0397da150",
+    "notice-api/festival/assets/festival.css": "c4768689a45a2231c9de198ce2c2daa84ddcf8c30b7688eb03ab8c4872cbabf0",
+    "review-site/api/notices.js": "6b5bff08673d750c2b6f630d745644dfa781453184a99fef8901f7ee31bae60e",
+    "review-site/lib/s1-relay.js": "926d326650467c9483a595ccc50a2943ab3721d862b636b9c9ca3641ca2a7fc3",
+    "scripts/notice_festival_relay.py": "9ea82b78686db09a1606568c407e4ee46fe3b6af4b7c0fbf84716aaf83e355e9",
+    "scripts/test_review_notice_sync.cjs": "36adf2900b0fecd1563523728d77d02d68be204cb107b2f52a83a2c18c2c233b",
+    "scripts/test_festival_transfer.py": "8fbd63067a0fe8cfea30dd9fd1ddbfaa136ec6a5ee4936cc20d053df8868b160"
+  }
+}

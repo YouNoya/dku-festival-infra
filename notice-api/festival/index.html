@@ -15,32 +15,19 @@
     <div class="wrap bar-content">
       <a class="identity" href="/festival" data-nav>
         <span class="stage-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>축제 현장 안내</span>
+        <span>단국대학교 <b>축제 현장 안내</b></span>
       </a>
-      <span class="demo-label">기말과제 시연</span>
+      <span class="demo-label">기말과제 · 가상 공지</span>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero" aria-labelledby="page-title">
+      <img class="hero-photo" src="/festival/assets/campus-stage.webp" alt="" width="1536" height="1024" fetchpriority="high">
       <div class="hero-copy">
-        <h1 id="page-title">단국대학교<br>축제 공지</h1>
-        <p>공연 장소 변경, 입장 대기줄, 셔틀 안내를 확인하세요.</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="art-orbit"></span>
-        <span class="art-orbit art-orbit-inner"></span>
-        <span class="art-glow"></span>
-        <span class="art-beam art-beam-left"></span>
-        <span class="art-beam art-beam-right"></span>
-        <span class="art-stage">
-          <span class="art-screen"></span>
-          <span class="art-column"></span>
-          <span class="art-column art-column-right"></span>
-          <span class="art-deck"></span>
-        </span>
-        <span class="art-star art-star-one"></span>
-        <span class="art-star art-star-two"></span>
+        <h1 id="page-title"><span>단국대학교 죽전캠퍼스</span>축제 공지</h1>
+        <p>공연 장소부터 귀가 셔틀까지,<br>축제 현장의 변경 사항을 확인하세요.</p>
+        <a class="hero-link" href="#board">최신 공지 확인 <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -53,6 +40,8 @@
         <a id="back-link" class="quiet-button" href="/festival" data-nav hidden>목록으로</a>
       </div>
 
+      <p id="publication-status" class="publication-status" role="status" hidden></p>
+
       <div id="feedback" class="feedback" role="status" aria-live="polite">
         <span class="loading-indicator" aria-hidden="true"></span>
         <div>
@@ -63,6 +52,19 @@
       </div>
 
       <div id="list-view" hidden>
+        <div class="board-tools" aria-label="현재 페이지 공지 찾기">
+          <div class="filters" role="group" aria-label="공지 분류">
+            <button type="button" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" data-filter="urgent" aria-pressed="false">긴급</button>
+            <button type="button" data-filter="stage" aria-pressed="false">공연·입장</button>
+            <button type="button" data-filter="transit" aria-pressed="false">교통·셔틀</button>
+            <button type="button" data-filter="desk" aria-pressed="false">현장 안내</button>
+          </div>
+          <label class="search-box"><span class="search-icon" aria-hidden="true"></span>
+            <input type="search" id="notice-search" aria-label="이 페이지 공지 검색" placeholder="이 페이지 공지 검색">
+          </label>
+        </div>
+        <p id="filter-status" role="status"></p>
         <a class="featured" id="featured" href="/festival" data-nav hidden>
           <span class="flag" aria-hidden="true">!</span>
           <div class="featured-copy">
@@ -73,6 +75,10 @@
           </div>
           <span class="read-action">상세 보기</span>
         </a>
+        <div id="no-results" class="no-results" hidden>
+          <p>조건에 맞는 공지가 없습니다.</p>
+          <button type="button" class="quiet-button" id="clear-filter">전체 공지 보기</button>
+        </div>
         <ul class="notice-list" id="notice-list" aria-label="공지 목록"></ul>
         <nav id="pagination" class="pagination" aria-label="공지 페이지" hidden>
           <a id="previous-page" class="quiet-button" data-nav>이전 페이지</a>
@@ -87,14 +93,20 @@
           <h3 id="notice-title" tabindex="-1"></h3>
           <p class="detail-date">등록 <time id="notice-time"></time></p>
         </div>
-        <p class="notice-body" id="notice-body"></p>
+        <div class="notice-body" id="notice-body"></div>
+        <div class="article-actions">
+          <button class="quiet-button" type="button" id="copy-link">공지 링크 복사</button>
+          <span role="status" id="copy-status"></span>
+          <a id="return-list" data-nav href="/festival">목록으로 돌아가기 ↑</a>
+        </div>
       </article>
     </section>
   </main>
 
   <footer class="wrap footer">
     <span>인프라 설계 및 구축 기말과제 · 실습용 공지</span>
-    <span>등록 시각은 한국 표준시(KST)</span>
+    <a href="https://museum.dankook.ac.kr/web/kor/i7_5_1_1" target="_blank" rel="noopener">단국대학교 죽전캠퍼스 교통 안내 ↗</a>
+    <span>한국 표준시(KST)</span>
   </footer>
 </body>
 </html>

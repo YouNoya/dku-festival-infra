@@ -7,7 +7,7 @@ from shutil import copyfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO_FILES = ("index.html", "app.js", "styles.css", "data/s1.json", "assets/s1-recovery.png")
-FESTIVAL_FILES = ("index.html", "assets/festival.css", "assets/festival.js")
+FESTIVAL_FILES = ("index.html", "assets/festival.css", "assets/festival.js", "assets/campus-stage.webp")
 TEMPLATE_FILES = (
     "vercel.json", "package.json", "package-lock.json", "api/notices.js", "api/publish-notices.js",
     "lib/notice-storage.js", "lib/notice-snapshot.js", "public/index.html", "public/assets/review.css",

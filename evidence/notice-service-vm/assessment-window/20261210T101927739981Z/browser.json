@@ -1,0 +1,66 @@
+{
+  "checked_at_utc": "2026-12-10T10:19:27.739+00:00",
+  "ends_at_kst": "2026-12-31T23:59:59+09:00",
+  "before": {
+    "status": "ready",
+    "remaining": 5
+  },
+  "start_http": 202,
+  "final_phase": "complete",
+  "events": [
+    {
+      "phase": "preparing",
+      "at": "2026-12-10T10:19:40.272+00:00"
+    },
+    {
+      "phase": "ready",
+      "at": "2026-12-10T10:20:12.194+00:00",
+      "http": 200,
+      "backend": "a",
+      "notice_id": 1000008
+    },
+    {
+      "phase": "stopping",
+      "at": "2026-12-10T10:20:30.570+00:00"
+    },
+    {
+      "phase": "outage",
+      "at": "2026-12-10T10:20:31.411+00:00",
+      "http": 502
+    },
+    {
+      "phase": "recovering",
+      "at": "2026-12-10T10:20:59.787+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 29.217
+    },
+    {
+      "phase": "recovered",
+      "at": "2026-12-10T10:21:02.489+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 30.477
+    },
+    {
+      "phase": "rejoining",
+      "at": "2026-12-10T10:21:20.489+00:00"
+    },
+    {
+      "phase": "complete",
+      "at": "2026-12-10T10:21:32.978+00:00"
+    }
+  ],
+  "after": {
+    "status": "ready",
+    "remaining": 4
+  },
+  "base_list_http_after": 200,
+  "base_source_after": "solid-cloud-live",
+  "original_notices_unchanged": true,
+  "after_refill": {
+    "status": "ready",
+    "remaining": 5
+  },
+  "assessment_service_active_and_enabled": true
+}

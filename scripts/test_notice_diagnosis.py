@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "evidence" / "notice-service-vm"
 BASELINE = RUNS / "baseline/20261201T120039033Z/measurement.json"
 LOAD = RUNS / "load/20261202T054910254000Z/measurement.json"
-DRILL = RUNS / "db-drill/20261202T062820753000Z/measurement.json"
+# Exercise the same sanitized recording in the workspace and in the submission.
+DRILL = ROOT / "evidence/submission/masked/notice-service-vm/db-drill/20261202T062820753000Z/measurement.json"
 
 
 class NoticeDiagnosisTests(unittest.TestCase):

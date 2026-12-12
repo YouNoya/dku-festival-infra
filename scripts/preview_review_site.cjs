@@ -11,10 +11,11 @@ const types = {
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
 };
 const staticPaths = new Set([
   "/index.html", "/assets/review.css", "/festival/index.html",
-  "/festival/assets/festival.css", "/festival/assets/festival.js",
+  "/festival/assets/campus-stage.webp", "/festival/assets/festival.css", "/festival/assets/festival.js",
   "/festival/admin.html", "/festival/assets/admin.css", "/festival/assets/admin.js",
   "/festival/assets/owner-button.js",
   "/demo/index.html", "/demo/archive.html", "/demo/timeline.js", "/demo/styles.css", "/demo/app.js", "/demo/data/s1.json",

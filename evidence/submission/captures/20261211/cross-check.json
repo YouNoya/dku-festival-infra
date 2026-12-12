@@ -1,0 +1,261 @@
+{
+  "generated_at_utc": "2026-12-11T13:29:46.741899+00:00",
+  "kind": "masked summaries regenerated from stored measurements",
+  "source_paths": {
+    "s1_web": "evidence/notice-service-vm/latest-s1-timeline/20261210T113553117757Z/verification.json",
+    "s1_basic": "evidence/notice-service-vm/s1-langgraph/20261204T062902849772Z/summary.json",
+    "s1_timer": "evidence/notice-service-vm/s1-langgraph/20261203T123246147521Z/summary.json",
+    "s2_before_1": "evidence/notice-service-vm/s2-growth/before/20261202T105626828000Z/measurement.json",
+    "s2_before_2": "evidence/notice-service-vm/s2-growth/before/20261202T105802415000Z/measurement.json",
+    "s2_after_1": "evidence/notice-service-vm/s2-growth/after/20261202T110243790000Z/measurement.json",
+    "s2_after_2": "evidence/notice-service-vm/s2-growth/after/20261202T110421797000Z/measurement.json",
+    "s2_web_source": "evidence/notice-service-vm/s2-public-extended/20261211T074626078352Z/public-evidence.json",
+    "s2_web_cross_check": "evidence/notice-service-vm/s2-public-extended/20261211T074626078352Z/verification.json",
+    "db_operational": "evidence/notice-service-vm/operational-db-read-failover/20261211T125233987140Z/verification.json",
+    "db_initial": "evidence/notice-service-vm/operational-db-read-failover/20261211T125005850713Z/verification.json",
+    "db_isolated_patroni": "evidence/notice-service-vm/public-db-failover/20261211T124145873094Z/summary.json"
+  },
+  "s1": {
+    "public_first_503_to_verification_s": 15.54,
+    "public_start_count": 1,
+    "public_duplicate_start_count": 0,
+    "public_readiness_status": 200,
+    "public_list_status": 200,
+    "public_detail_status": 200,
+    "public_events_utc": [
+      {
+        "event": "목록 조회 실패",
+        "at": "2026-12-10T11:36:12.645Z"
+      },
+      {
+        "event": "복구 제안 생성",
+        "at": "2026-12-10T11:36:17.749Z"
+      },
+      {
+        "event": "운영자 승인",
+        "at": "2026-12-10T11:36:19.665Z"
+      },
+      {
+        "event": "PostgreSQL 시작",
+        "at": "2026-12-10T11:36:21.216Z"
+      },
+      {
+        "event": "회복 검증",
+        "at": "2026-12-10T11:36:28.185Z"
+      }
+    ],
+    "base_first_503_to_both_routes_three_200_s": 28.063,
+    "base_approved_starts": 1,
+    "base_fallback_starts": 0,
+    "base_duplicate_added_start": false,
+    "older_timer_first_503_to_both_routes_three_200_s": 61.701,
+    "older_timer_starts": 1,
+    "older_timer_approved_starts": 0
+  },
+  "s2": {
+    "planned_stage_seconds": 15,
+    "baseline_and_improved": [
+      {
+        "phase": "before",
+        "repeat": 1,
+        "actual_rps": 19.997,
+        "sent": 300,
+        "http_200": 300,
+        "matched": 300,
+        "skipped_capacity": 0,
+        "pc_p95_ms": 154.599,
+        "vm_app_p95_ms": 51.843,
+        "new_db_sessions": 316
+      },
+      {
+        "phase": "before",
+        "repeat": 2,
+        "actual_rps": 19.796,
+        "sent": 297,
+        "http_200": 297,
+        "matched": 297,
+        "skipped_capacity": 3,
+        "pc_p95_ms": 294.557,
+        "vm_app_p95_ms": 61.504,
+        "new_db_sessions": 313
+      },
+      {
+        "phase": "after",
+        "repeat": 1,
+        "actual_rps": 19.988,
+        "sent": 300,
+        "http_200": 300,
+        "matched": 300,
+        "skipped_capacity": 0,
+        "pc_p95_ms": 221.087,
+        "vm_app_p95_ms": 8.616,
+        "new_db_sessions": 11
+      },
+      {
+        "phase": "after",
+        "repeat": 2,
+        "actual_rps": 19.98,
+        "sent": 300,
+        "http_200": 300,
+        "matched": 300,
+        "skipped_capacity": 0,
+        "pc_p95_ms": 135.477,
+        "vm_app_p95_ms": 7.395,
+        "new_db_sessions": 9
+      }
+    ],
+    "separate_loopback_stages": [
+      {
+        "target_rps": 2,
+        "actual_rps": 2,
+        "sent": 30,
+        "http_200": 30,
+        "matched": 30,
+        "vm_app_p95_ms": 5.509,
+        "vm_loopback_p95_ms": 7.948
+      },
+      {
+        "target_rps": 5,
+        "actual_rps": 5,
+        "sent": 75,
+        "http_200": 75,
+        "matched": 75,
+        "vm_app_p95_ms": 4.817,
+        "vm_loopback_p95_ms": 6.496
+      },
+      {
+        "target_rps": 10,
+        "actual_rps": 10,
+        "sent": 150,
+        "http_200": 150,
+        "matched": 150,
+        "vm_app_p95_ms": 6.374,
+        "vm_loopback_p95_ms": 8.824
+      },
+      {
+        "target_rps": 20,
+        "actual_rps": 20,
+        "sent": 300,
+        "http_200": 300,
+        "matched": 300,
+        "vm_app_p95_ms": 4.171,
+        "vm_loopback_p95_ms": 6.274
+      },
+      {
+        "target_rps": 40,
+        "actual_rps": 40,
+        "sent": 600,
+        "http_200": 600,
+        "matched": 600,
+        "vm_app_p95_ms": 4.712,
+        "vm_loopback_p95_ms": 6.977
+      },
+      {
+        "target_rps": 2,
+        "actual_rps": 2,
+        "sent": 30,
+        "http_200": 30,
+        "matched": 30,
+        "vm_app_p95_ms": 5.979,
+        "vm_loopback_p95_ms": 7.707
+      }
+    ],
+    "40_rps_request_matches": 600,
+    "full_loopback_matches": 1185,
+    "recomputed_20_rps_windows": 4,
+    "20_rps_original_samples_matched": 1197,
+    "all_before_after_samples_matched": 2337
+  },
+  "operational_db": {
+    "primary_container_exit_verified": true,
+    "primary_live_http": 200,
+    "primary_ready_http": 503,
+    "standby_served_http_200_during": 4,
+    "published_count_matches_original": 6,
+    "standby_stayed_in_recovery": true,
+    "streaming_resumed": true,
+    "restore_timer_cleaned": true,
+    "initial_replication_reconnect_failed": true,
+    "observations": [
+      {
+        "window": "중단 전",
+        "request_started_utc": "2026-12-11T12:52:37.210+00:00",
+        "source": "solid-cloud-live",
+        "list_http": 200,
+        "detail_http": 200,
+        "list_ms": 1375.0,
+        "detail_ms": 1281.0,
+        "list_matches": true,
+        "detail_matches": true
+      },
+      {
+        "window": "중단 중 1",
+        "request_started_utc": "2026-12-11T12:52:44.081+00:00",
+        "source": "solid-cloud-db-standby",
+        "list_http": 200,
+        "detail_http": 200,
+        "list_ms": 4343.0,
+        "detail_ms": 4171.0,
+        "list_matches": true,
+        "detail_matches": true
+      },
+      {
+        "window": "중단 중 2",
+        "request_started_utc": "2026-12-11T12:52:48.418+00:00",
+        "source": "solid-cloud-db-standby",
+        "list_http": 200,
+        "detail_http": 200,
+        "list_ms": 4407.0,
+        "detail_ms": 3922.0,
+        "list_matches": true,
+        "detail_matches": true
+      },
+      {
+        "window": "원본 복구 후",
+        "request_started_utc": "2026-12-11T12:52:57.047+00:00",
+        "source": "solid-cloud-live",
+        "list_http": 200,
+        "detail_http": 200,
+        "list_ms": 922.0,
+        "detail_ms": 1110.0,
+        "list_matches": true,
+        "detail_matches": true
+      }
+    ]
+  },
+  "artifacts": {
+    "s1-approval": {
+      "file": "s1-approval.png",
+      "width": 1220,
+      "height": 826,
+      "sha256": "d6f532c39109fbbfb542bb310684512739e829377eea9d91cbe44f41ad4e7ca1"
+    },
+    "s2-growth": {
+      "file": "s2-growth.png",
+      "width": 1220,
+      "height": 826,
+      "sha256": "588b472f2f6635e479f2ff468767bace7c64b015599e31add1416d854c4db161"
+    },
+    "operational-db-read": {
+      "file": "operational-db-read.png",
+      "width": 1220,
+      "height": 826,
+      "sha256": "38d69d2b82562d33aa1321994de9ffb3350d59e3b419502cc7e57b19f1f172b1"
+    }
+  },
+  "source_sha256": {
+    "s1_web": "7c958d1c1d0d30a22e26b4a8d905dd1871f6b233684fbcc6da17383eb9b8d485",
+    "s1_basic": "b2d77bd09fd79e0e155811d83f58f05a3e83c5e044064d1285749fe8849bc8fb",
+    "s1_timer": "c63bdfdc824475a979a41abf7579969245a7d5304770e9a4cca7be0ee2efd96d",
+    "s2_before_1": "7c8551a21edbae97ee6ad56e806b801d6b100ad4097c19f700160c640c630d6b",
+    "s2_before_2": "beb2d51c8aac365abac21fb3e752fa5eb5783e167dc496d679abe5f62c575283",
+    "s2_after_1": "853c7d3d5ac9486456b85ec33436377eb9d6db2399100e1109e30b75f423c4d3",
+    "s2_after_2": "ab0eba78ae01953211201168355c40764c3fbb7372568b4b928564d904044bfa",
+    "s2_web_source": "ad07b602d396d818c6da858d5b962e8209c477964dfeadb68186b566d35d20fa",
+    "s2_web_cross_check": "f1fb0a23295b1d92af9038d3d126b26aaa343564e696dc16954d3a759dccabc7",
+    "db_operational": "518a89a222d802b04f4e0ce1d9a0c9ae577744c36c0e1130a658e1f9d2677da8",
+    "db_initial": "3e8875dd6b3bd3d8df9b449334e8b041977f58f16162d94276fbfbdc2d28b921",
+    "db_isolated_patroni": "6ee06128a6ff658f4ba0ef63a7f2d298173f0090e056359bf6fe215e30ed327b"
+  },
+  "validation_utc": "2026-12-11T13:32:15.788697+00:00"
+}

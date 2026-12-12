@@ -1,0 +1,27 @@
+{
+  "fixtures": [
+    {
+      "id": 4,
+      "created_at": "2026-12-09T11:01:17.567704Z",
+      "post_status": 201
+    },
+    {
+      "id": 5,
+      "created_at": "2026-12-09T11:01:17.576670Z",
+      "post_status": 201
+    },
+    {
+      "id": 6,
+      "created_at": "2026-12-09T11:01:17.583714Z",
+      "post_status": 201
+    }
+  ],
+  "public_ids": [
+    1000004,
+    1000005,
+    1000006
+  ],
+  "records_match_database": true,
+  "measured_after_post_response_s": 65.344,
+  "manual_sync_triggered": false
+}

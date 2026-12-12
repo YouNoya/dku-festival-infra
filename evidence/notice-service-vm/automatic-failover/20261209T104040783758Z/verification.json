@@ -1,0 +1,304 @@
+{
+  "scope": "three Solid Cloud VMs, test-only containers, no VM power actions",
+  "started_at_utc": "2026-12-09T10:40:40.783758+00:00",
+  "verified": true,
+  "stage": "complete",
+  "loopback_only_peer_tunnels": true,
+  "vms_with_healthy_etcd_before": 3,
+  "initial_roles": {
+    "a": "f",
+    "b": "t"
+  },
+  "original_notice_id": 1,
+  "pre_failure_copy_confirmed": true,
+  "restore_guard_armed_before_stop": true,
+  "samples": [
+    {
+      "elapsed_s": 1.359,
+      "status": 502,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 2.343,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 3.5,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 4.5,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 5.625,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 6.656,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 7.64,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 8.64,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 9.64,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 10.578,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 11.609,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 12.609,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 13.625,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 14.75,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 15.765,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 16.75,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 17.828,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 18.796,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 19.828,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 20.828,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 21.859,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 23.421,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 24.437,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 25.468,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 26.468,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 27.453,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 28.453,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 29.531,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 30.531,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 31.562,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 32.562,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 33.546,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 34.515,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 35.515,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 36.515,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 37.546,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 38.531,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 39.578,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 40.546,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 41.531,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 42.531,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 43.546,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 44.562,
+      "status": 200,
+      "backend": "b",
+      "fixture_matches": true
+    },
+    {
+      "elapsed_s": 45.656,
+      "status": 200,
+      "backend": "b",
+      "fixture_matches": true
+    },
+    {
+      "elapsed_s": 46.75,
+      "status": 200,
+      "backend": "b",
+      "fixture_matches": true
+    }
+  ],
+  "stop_to_first_success_s": 44.562,
+  "stop_to_three_successes_s": 46.75,
+  "after_listing": [
+    200,
+    "b"
+  ],
+  "after_festival": [
+    200,
+    "b"
+  ],
+  "new_notice_id": 34,
+  "final_roles": {
+    "a": "t",
+    "b": "f"
+  },
+  "post_switch_data_replicated": true,
+  "isolated_trial_removed": true
+}

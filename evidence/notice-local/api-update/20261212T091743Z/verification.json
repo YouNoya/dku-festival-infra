@@ -1,0 +1,49 @@
+{
+  "kind": "local validation summary",
+  "date_kst": "2026-12-12",
+  "sha256": {
+    "deploy/update-notice-api.sh": "3de8f1df29a22ad3ca460a083d7dbe69b27a2ef3d61016b0567826a309409802",
+    "scripts/test_notice_release.py": "90b8989692ee72dca582d54c40956cf9440f4f233359424de47f936789c1ca1a",
+    "scripts/deploy_notice_vm.py": "abed902f86f4b4452730c4264359b69b56f2fd631a2f92b5962d5f6a5e188fc9",
+    "notice-api/festival/assets/campus-stage.webp": "b75a2d5b7312c0202d859f54979ffbdb8b13531117e3d2cefd062f4af588e9fc",
+    "notice-api/app.py": "9b40928fe4bddf1a6e1daae41b8912251b664ce973d4e1a0d05459016da7ed2c",
+    "compose.yaml": "f44f8be939eba728038fbd48705d2492970eb11983bb31eb1cc710fd640144b7"
+  },
+  "checks": {
+    "syntax": "bash -n deploy/update-notice-api.sh",
+    "offline": "python -B -X utf8 -m unittest discover -s scripts -p test_notice_release.py -v",
+    "tests_before": {
+      "passed": 2,
+      "failed": 1
+    },
+    "tests_after": {
+      "passed": 3,
+      "failed": 0
+    },
+    "unlisted_js_detected": true
+  },
+  "integration": {
+    "scope": "Local Docker Desktop, Git Bash with local HOME, python3 and sudo adapters. No SSH or remote deployment. Separate Compose project and volume.",
+    "before_fix": "A mismatch triggered rollback but the former image ID was unavailable. A temporary tag now keeps the old image.",
+    "after_fix": {
+      "incomplete_package_rejected_before_change": true,
+      "success": {
+        "hero_http_before": 404,
+        "hero_http_after": 200,
+        "page_http_after": 200,
+        "served_bytes_equal_release": true
+      },
+      "injected_failure": "Temporary API served a different response at the hero URL after the build.",
+      "rollback": {
+        "without_prior_asset": "new file removed",
+        "with_prior_asset": "original bytes restored on disk and over HTTP",
+        "prior_api_image_restored": true,
+        "prior_pool_size_restored": 4,
+        "live": 200,
+        "ready": 200
+      },
+      "same_db_container": true,
+      "cleanup_verified": true
+    }
+  }
+}

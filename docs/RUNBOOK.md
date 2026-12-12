@@ -46,17 +46,17 @@ vercel.cmd deploy --cwd $reviewBundle --scope infra-assignment --prod --yes
 
 격리 게이트웨이 VM의 회차별 Compose 프로젝트, 새 DB 볼륨, 별도 SQLite를 사용한다. DB 중단 전에 VM의 보조 타이머가 대기 중인지 확인한다. 기본 공지 서비스는 기존 API와 DB를 계속 읽는다. 회차는 실제 중단 요청 전 준비가 끝났을 때 차감하며 한 번에 시험을 한 건만 실행한다. 운영자는 VPN 연결 후 프로젝트 루트 PowerShell에서 `python -B -X utf8 scripts/host_notice_s1.py refill approval`로 승인 시연 회차를 보충할 수 있다.
 
-공개 브라우저의 실제 시작·승인·회복 증빙
+[공개 브라우저의 실제 시작·승인·회복 증빙](../evidence/notice-service-vm/hosted-approval/20261210T105058057488Z/browser.json)
 
 ## Vercel S2 요청량 증가
 
-[공개 S2 시연](https://dku-festival-review-2026.vercel.app/demo/growth.html)에서 **S2 부하 시험 시작**을 누르면 채점 실행기가 격리 Compose 환경을 준비하고 초당 2 → 5 → 10 → 20 → 40 → 2회의 조회를 구간당 15초씩 보낸다. 목록 요청은 동시에 최대 8건으로 제한한다. 한 구간에서 5xx·타임아웃 합계가 3건에 이르거나 준비 상태 확인이 연속 두 번 실패하면 증량을 멈추고 평시 요청률에서 상태를 확인한다. 개선 후 연결 풀 설정에서 측정하며, 기존 20회/초의 전후 실측은 따로 표시한다. 브라우저는 진행 구간과 실제 요청률·성공 건수·p95·DB 신규 세션을 보여준다.
+[공개 S2 시연](https://dku-festival-review-2026.vercel.app/demo/growth.html)에서 **S2 부하 시험 시작**을 한 번 누른다. 축제 공지 6건을 대상으로 풀 크기 0에서 2 → 5 → 10 → 20 → 2 RPS, 크기 4에서 2 → 5 → 10 → 20 → 40 → 2 RPS를 실행한다. 15초씩 부하 발송 165초, 준비·전환·정리 포함 약 4분이다. 5초마다 한 번씩 순서를 나눠 요청하는 가상 사용자 10명과 100명을 비교한다. 동시 목록 요청 상한 8개, 타임아웃 3초, 구간별 5xx·타임아웃 누적 3건 또는 연속 준비 실패 2건에서 증량을 중지한다. 100명 구간의 앱 p95와 신규 세션, 요청 성공률을 확인한다. [12월 12일 검산](../scenarios/S2-growth.md#재현-및-검산)
 
-측정 요청은 시험 VM 루프백에서 보낸다. API 앱 p95는 요청 ID로 대조한 서버 로그 기준이다. 기존 공식 S2의 PC 측 VPN·SSH 구간 응답시간과는 조건이 다르다. 운영자는 VPN에서 `python -B -X utf8 scripts/host_notice_s1.py refill growth`로 공개 회차를 보충한다. 공개 브라우저 검증 · 서버 원시 측정
+측정 요청은 시험 VM 루프백에서 보낸다. API 앱 p95는 요청 ID로 대조한 서버 로그 기준이다. 기존 공식 S2의 PC 측 VPN·SSH 구간 응답시간과는 조건이 다르다. 운영자는 VPN에서 `python -B -X utf8 scripts/host_notice_s1.py refill growth`로 공개 회차를 보충한다. [공개 브라우저 검증](../evidence/notice-service-vm/hosted-growth/20261210T110425932827Z/browser.json) · [서버 원시 측정](../evidence/notice-service-vm/hosted-growth/20261210T110425932827Z/measurement.json)
 
-S2가 끝나면 **이번 회차 증빙 보기**를 열어 회차와 최고 요청률 구간의 원시 집계를 확인한다. **대표 요청 ID 대조**에는 시험 VM 내 측정기가 받은 HTTP 응답과 같은 VM의 앱 로그가 나란히 표시된다. **마스킹된 전체 표본 JSON 내려받기**는 해당 회차에서 수집한 구간별 요청 상태·시각·처리시간과 대응 로그를 보존한다. 공개 증빙은 VPN 없이 열 수 있고, 요청은 격리 VM 루프백에서 관측했다. 기존 회차는 공개 증빙이 없는 것으로 표시된다. 모바일 검증 결과
+S2가 끝나면 **이번 회차 증빙 보기**를 열어 회차와 최고 요청률 구간의 원시 집계를 확인한다. **대표 요청 ID 대조**에는 시험 VM 내 측정기가 받은 HTTP 응답과 같은 VM의 앱 로그가 나란히 표시된다. **마스킹된 전체 표본 JSON 내려받기**는 해당 회차에서 수집한 구간별 요청 상태·시각·처리시간과 대응 로그를 보존한다. 공개 증빙은 VPN 없이 열 수 있고, 요청은 격리 VM 루프백에서 관측했다. 기존 회차는 공개 증빙이 없는 것으로 표시된다. [모바일 검증 결과](../evidence/notice-service-vm/s2-public-evidence/20261211T065024364076Z/verification.json)
 
-완료 결과는 S1에서 장애 때와 복구 후의 HTTP 응답을 나란히, S2에서 실제 요청률과 기존 연결 풀 개선 전후를 막대로 표시한다. S1 화면 · S2 화면
+완료 결과는 S1에서 장애 때와 복구 후의 HTTP 응답을 나란히, S2에서 실제 요청률과 같은 회차의 연결 풀 적용 전후를 막대로 표시한다. [S1 화면](../evidence/notice-service-vm/review-results-ui/20261210T112515948182Z/approval.png) · [S2 화면](../evidence/notice-service-vm/review-results-ui/20261210T112515948182Z/growth.png)
 
 ## Vercel에서 버튼으로 실시간 장애 전환 시연
 
@@ -83,6 +83,16 @@ python -B -X utf8 scripts/host_notice_s1.py assessment --until '2026-12-31T23:59
 시험용 HTTPS 연결에는 공식 SSH 호스트키로 검증한 localhost.run을 사용한다. Vercel이 시험 API의 실제 HTTP 200을 확인한 뒤에만 장애를 시작한다. 내장 시험 프록시는 조회 요청과 시험별 인증만 받는다. 준비 단계에서 끝난 시도는 실행 횟수를 차감하지 않는다. [외부 연결과 호스트키](https://localhost.run/docs/security)
 
 특정 시연자에게 별도로 실행 권한을 줄 때는 `python -B -X utf8 scripts/host_notice_s1.py link --minutes 60`으로 일회용 링크를 발급할 수 있다. 실행기를 다시 설치해야 할 때는 `$reviewBundle = python -B -X utf8 scripts/build_review_site.py`를 실행한 뒤 `python -B -X utf8 scripts/host_notice_s1.py install $reviewBundle`을 실행한다. 실행기 인증값과 시험 SSH 개인키는 제출물에서 제외한다.
+
+## 기본 서비스의 읽기 전용 PostgreSQL 복제 확인
+
+기본 DB는 별도 Solid Cloud VM의 `notice-public-replica`에 비동기 WAL을 전송한다. 두 DB의 내부 연결은 루프백 SSH 포워딩을 사용한다. 대기 조회 API의 DB 계정은 공개 공지 뷰의 SELECT 권한만 가진다. 기본 DB 연결이 회복되면 다음 요청부터 원본을 다시 조회한다.
+
+```powershell
+python -B -X utf8 scripts/install_public_db_standby.py confirm
+```
+
+위 명령은 VPN과 기존 SSH 설정으로 복구 모드, WAL 스트리밍과 대기 API 상태를 확인한다. 초기 배치는 `prepare`로 복제 컨테이너를 추가한 뒤, 별도 릴레이 토큰을 Vercel의 민감 환경변수 `REVIEW_STANDBY_TOKEN`으로 입력해 배포하고 `expose`로 등록한다. 원본과 오래 단절돼 필요한 WAL이 사라지면 복제 상태를 점검하고 필요시 새 볼륨으로 다시 동기화한다. [운영 검증](../evidence/notice-service-vm/operational-db-read-failover/20261211T125233987140Z/verification.json)
 
 ## PC 운영자 화면에서 시험 공지 직접 조회
 
@@ -111,7 +121,9 @@ python -B -X utf8 scripts/deploy_notice_vm.py tunnel
 
 기본 VM의 `notice-festival-live.service`는 Vercel의 목록·상세 요청을 현재 공지 API로 전달한다. 새로 조회하면 현재 공개 공지가 표시된다. 읽기 전용 HTTPS 연결은 SSH 호스트키를 고정한 localhost.run을 사용한다. [연결 및 호스트키 공식 문서](https://localhost.run/docs/security)
 
-`notice-review-sync.timer`는 기존 게시 사본을 비공개 저장소에 보관한다. 직접 연결이 등록된 뒤의 일반 공개 조회는 기본 API 응답을 사용하며, 임시 접속 장애는 HTTP 오류로 표시한다. 서비스 재설치는 Vercel 배포 후 `python -B -X utf8 scripts/install_festival_live.py`로 수행한다.
+`notice-review-sync.timer`는 공개 표시가 붙은 실제 공지의 변경분을 Vercel Blob에 보관한다. 평시 목록·상세는 기본 API를 직접 조회한다. 직접 연결 오류 또는 기본 API의 5xx가 발생하면 같은 주소에서 대기 DB의 공개 조회 API를 사용한다. 대기 경로도 사용할 수 없으면 저장된 공개 공지와 저장 시각을 표시한다. 원본의 404는 그대로 반환하며, 저장본에도 없는 공지 상세는 503으로 응답한다. 다음 요청에서 직접 연결이 정상 응답하면 원본 조회로 복귀한다. 평가용 격리 시험이 활성 상태인 동안에는 해당 시험 API의 응답을 사용한다.
+
+조회 출처는 응답의 `X-Notice-Source`로 확인한다. `solid-cloud-live`는 직접 조회, `solid-cloud-db-standby`는 대기 DB 조회, `solid-cloud-publication-fallback`은 저장본 조회다. `X-Notice-Published-At`은 공지 사본을 마지막으로 저장한 시각이다. 저장 이후의 신규 공지와 관리자 등록은 원본 연결에 의존한다. 외부 연결 서비스 재설치는 Vercel 배포 후 `python -B -X utf8 scripts/install_festival_live.py`로 수행한다. [실측 기록](../evidence/notice-service-vm/public-read-fallback/20261211T123610922981Z/verification.json)
 
 초기 구축 절차는 `scripts/build_review_site.py`로 만든 묶음을 기존 Vercel 프로젝트에 연결하고, 프로젝트의 production 환경에 비공개 Blob 저장소를 연결한 뒤 `scripts/install_notice_review_sync.py`에 묶음 경로를 넘기는 것이다. 운영 중인 타이머나 인증값이 확인되면 초기 설치 명령은 중단된다. 검증은 `scripts/verify_notice_review_sync.py`로 수행했으며, 이 명령은 공개되는 가상 공지 한 건을 등록한다.
 
@@ -150,7 +162,7 @@ if ($LASTEXITCODE -ne 0 -or $festivalBinding -notmatch '^127\.0\.0\.1:[0-9]+$') 
 $festivalBase = "http://$festivalBinding"
 ```
 
-기본 접속 주소는 [로컬 축제 공지](http://127.0.0.1:18098/festival)다. 먼저 열면 빈 목록을 확인할 수 있다. 같은 PowerShell 창에서 아래 명령을 한 번 실행해 시험 공지 3건을 **격리 시험 API**에 등록하고 페이지를 새로고침한다.
+기본 접속 주소는 [로컬 축제 공지](http://127.0.0.1:18098/festival)다. 먼저 열면 빈 목록을 확인할 수 있다. 같은 PowerShell 창에서 아래 명령을 한 번 실행해 시험 공지 6건을 **격리 시험 API**에 등록하고 페이지를 새로고침한다.
 
 ```powershell
 $festivalNotices = Get-Content -LiteralPath 'scripts/festival-notices.json' -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -187,7 +199,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Set-FestivalOwner.ps
 
 Vercel 프로덕션 환경에는 비밀번호의 해시와 세션 검증용 비밀값이 설정된다. 관리자 PC의 암호화 파일은 .local/에서 관리한다. [Vercel 비밀 환경 변수](https://vercel.com/docs/environment-variables/sensitive-environment-variables) · [브라우저 쿠키 보안 속성](https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Cookies)
 
-관리자 전용 접근 실측
+[관리자 전용 접근 실측](../evidence/notice-service-vm/festival-admin/20261210T074915436814Z/owner-access.json)
 
 ## 공지 서비스 장애 대응 시연
 
@@ -277,12 +289,14 @@ python -B -X utf8 scripts/measure_notice_availability.py
 
 ## 저장된 실험 증빙 진단
 
+DB 중단 실험은 [제출용 마스킹 사본](../evidence/submission/masked/notice-service-vm/db-drill/20261202T062820753000Z/measurement.json)을 사용한다. 원본 DB 중단 기록, VPN, Docker 없이 실행할 수 있다.
+
 프로젝트 폴더에서 Python CLI를 실행한다. `--at`은 시간대가 포함된 판단 시각이며, 생략하면 해당 기록의 마지막 관측 시점을 사용한다.
 
 ```powershell
 # 프로젝트 루트의 PowerShell에서 실행
 $runs = 'evidence/notice-service-vm'
-$drill = "$runs/db-drill/20261202T062820753000Z/measurement.json"
+$drill = 'evidence/submission/masked/notice-service-vm/db-drill/20261202T062820753000Z/measurement.json'
 
 python -X utf8 scripts/diagnose_notice.py "$runs/baseline/20261201T120039033Z/measurement.json"
 python -X utf8 scripts/diagnose_notice.py "$runs/load/20261202T054910254000Z/measurement.json" --at '2026-12-02T14:50:46.300+09:00'
@@ -595,10 +609,3 @@ docker compose --env-file .env.notices down
 통합 시험은 실행 중인 로컬 Compose 프로젝트에 시험 공지를 등록하고 API를 재시작한다. DB도 잠시 중단한 뒤 다시 시작한다. `down` 후에도 PostgreSQL의 `notices_data` 볼륨은 유지된다. 같은 볼륨을 재사용할 때는 초기 비밀번호 파일을 유지한다. SQL 스키마는 새 볼륨을 초기화할 때 적용된다.
 
 검증 결과와 다음 작업은 [상태 문서](STATUS.md)에 기록했다.
-
-## GitHub에서 Terraform 검사
-
-GitHub Actions는 push와 PR에서 기본 서비스, API 이중화, DB 전환 시험, 초기 VM 시험의 네 Terraform 구성을 검사한다. 별도 작업 환경에서 해시로 고정한 도구로 `fmt -check -recursive`, `init -backend=false -lockfile=readonly`, `validate`, TFLint를 실행한다.
-
-이 저장소에는 점검한 코드와 제출 후보 증빙 사본을 담았다. 각 파일의 제외 기준은 [제출용 증빙 점검 목록](SUBMISSION_EVIDENCE.md)을 참고한다. Solid Cloud 배포는 VPN에 연결한 PC에서 계획을 확인한 뒤 수행한다.
-

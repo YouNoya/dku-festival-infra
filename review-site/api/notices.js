@@ -1,7 +1,7 @@
 const { publicNotices } = require("../lib/notice-snapshot.js");
 const { readNotices } = require("../lib/notice-storage.js");
-const { readTrial, readLive } = require("../lib/s1-relay.js");
-const { liveRoute } = require("./festival-route.js");
+const { readTrial, readLive, readStandby } = require("../lib/s1-relay.js");
+const { liveRoute, standbyRoute } = require("./festival-route.js");
 const { readActiveRelay } = require("./s1-control.js");
 
 function send(response, status, data) {
@@ -21,53 +21,102 @@ function positiveInteger(value, fallback, max) {
 function createNoticesApi({
   read = readNotices, source = "solid-cloud-publication", findRelay = async () => null,
   findLiveRoute = async () => null,
+  findStandbyRoute = async () => null,
   fetchTrial = (relay, path) => readTrial(relay, path, process.env.REVIEW_S1_CONTROL_TOKEN),
   fetchLive = (relay, path) => readLive(relay, path, process.env.REVIEW_NOTICE_SYNC_TOKEN),
+  fetchStandby = (relay, path) => readStandby(relay, path, process.env.REVIEW_STANDBY_TOKEN),
 } = {}) {
   return async function noticesApi(request, response) {
+    const start = performance.now();
+    const timing = [];
+    async function timed(name, operation) {
+      const before = performance.now();
+      try {
+        return await operation();
+      } finally {
+        timing.push(name + ";dur=" + (performance.now() - before).toFixed(1));
+      }
+    }
+    function reply(code, data) {
+      timing.push("handler;dur=" + (performance.now() - start).toFixed(1));
+      response.setHeader("Server-Timing", timing.join(", "));
+      return send(response, code, data);
+    }
     if (request.method !== "GET") {
       response.setHeader("Allow", "GET");
-      return send(response, 405, { detail: "공개 공지는 조회 전용입니다." });
+      return reply(405, { detail: "공개 공지는 조회 전용입니다." });
     }
 
     const params = new URL(request.url, "http://127.0.0.1").searchParams;
     const rawId = request.query?.notice_id ?? params.get("notice_id");
     if (rawId !== null && (typeof rawId !== "string" || !/^[1-9]\d{0,18}$/.test(rawId))) {
-      return send(response, 422, { detail: "공지 번호가 올바르지 않습니다." });
+      return reply(422, { detail: "공지 번호가 올바르지 않습니다." });
     }
     const page = positiveInteger(request.query?.page ?? params.get("page"), 1, 1000000);
     const pageSize = positiveInteger(request.query?.page_size ?? params.get("page_size"), 20, 100);
     if (rawId === null && (page === null || pageSize === null)) {
-      return send(response, 422, { detail: "페이지 번호 또는 크기가 올바르지 않습니다." });
+      return reply(422, { detail: "페이지 번호 또는 크기가 올바르지 않습니다." });
     }
 
+    const path = rawId === null ? "/notices?page=" + page + "&page_size=" + pageSize : "/notices/" + rawId;
     let notices;
+    let publishedAt;
+    let fallback = false;
     try {
-      const trial = await findRelay();
-      const relay = trial || await findLiveRoute();
-      if (relay) {
-        const path = rawId === null ? "/notices?page=" + page + "&page_size=" + pageSize : "/notices/" + rawId;
+      // Start both metadata reads, but only contact a backend after the trial decision.
+      const liveRoutePending = timed("route", findLiveRoute).catch(() => null);
+      const trial = await timed("control", findRelay);
+      if (trial) {
         try {
-          const actual = await (trial ? fetchTrial : fetchLive)(relay, path);
-          response.setHeader("X-Notice-Source", trial ? "solid-cloud-trial" : "solid-cloud-live");
+          const actual = await timed("trial", () => fetchTrial(trial, path));
+          response.setHeader("X-Notice-Source", "solid-cloud-trial");
           if (actual.backend) response.setHeader("X-Notice-Backend", actual.backend);
-          return send(response, actual.status, actual.body);
+          return reply(actual.status, actual.body);
         } catch {
-          response.setHeader("X-Notice-Source", trial ? "trial-transport-error" : "live-transport-error");
-          return send(response, 502, { detail: "Solid Cloud 공지 API 연결 경로에서 응답을 받지 못했습니다." });
+          response.setHeader("X-Notice-Source", "trial-transport-error");
+          return reply(502, { detail: "Solid Cloud 시험 API 연결 경로에서 응답을 받지 못했습니다." });
         }
       }
-      notices = publicNotices(await read());
+
+      const relay = await liveRoutePending;
+      if (relay) {
+        const actual = await timed("live", () => fetchLive(relay, path)).catch(() => null);
+        if (actual && actual.status < 500) {
+          response.setHeader("X-Notice-Source", "solid-cloud-live");
+          if (actual.transfer) response.setHeader("X-Notice-Transfer", actual.transfer);
+          if (actual.backend) response.setHeader("X-Notice-Backend", actual.backend);
+          return reply(actual.status, actual.body);
+        }
+        fallback = true;
+      }
+      const standby = await timed("standbyRoute", () => findStandbyRoute()).catch(() => null);
+      if (standby) {
+        const copy = await timed("standby", () => fetchStandby(standby, path)).catch(() => null);
+        if (copy?.status === 200 || copy?.status === 404) {
+          response.setHeader("X-Notice-Source", "solid-cloud-db-standby");
+          return copy.status === 200
+            ? reply(200, copy.body)
+            : reply(503, { detail: "복제본에서 이 공지를 확인할 수 없습니다." });
+        }
+        fallback = true;
+      }
+      const snapshot = await timed("snapshot", () => read());
+      notices = publicNotices(snapshot);
+      publishedAt = snapshot.publishedAt;
     } catch {
-      return send(response, 503, { detail: "공개 공지를 읽지 못했습니다." });
+      return reply(503, { detail: "공개 공지를 읽지 못했습니다." });
     }
-    response.setHeader("X-Notice-Source", source);
+
+    response.setHeader("X-Notice-Source", fallback ? "solid-cloud-publication-fallback" : source);
+    if (fallback && publishedAt) response.setHeader("X-Notice-Published-At", publishedAt);
     if (rawId !== null) {
       const match = notices.find(notice => String(notice.id) === rawId);
-      return match ? send(response, 200, match) : send(response, 404, { detail: "공지를 찾을 수 없습니다." });
+      if (match) return reply(200, match);
+      if (fallback) return reply(503, { detail: "저장된 공개 공지에서 이 공지를 확인할 수 없습니다." });
+      return reply(404, { detail: "공지를 찾을 수 없습니다." });
     }
     const offset = (page - 1) * pageSize;
-    return send(response, 200, {
+    return reply(200, {
       items: notices.slice(offset, offset + pageSize),
       page,
       page_size: pageSize,
@@ -76,5 +125,5 @@ function createNoticesApi({
   };
 }
 
-module.exports = createNoticesApi({ findRelay: readActiveRelay, findLiveRoute: liveRoute });
+module.exports = createNoticesApi({ findRelay: readActiveRelay, findLiveRoute: liveRoute, findStandbyRoute: standbyRoute });
 module.exports.createNoticesApi = createNoticesApi;

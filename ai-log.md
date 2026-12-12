@@ -130,3 +130,36 @@ v0.2.0·풀 4가 실행 중인 VM에서 PostgreSQL을 한 번 중단했다. 새 
 - LangGraph의 실제 실행 진입점을 기존 승인 및 복구 실행기와 연결했다. 리뷰에서 최초 실행 ID만 비교하면 다른 ID의 중복 호출을 놓칠 수 있음을 발견해 VM 저널의 같은 구간에 포함된 전체 시작 관련 표식을 비교하도록 바꿨다.
 - 실제 S1에서 PostgreSQL은 한 번 중단됐고 감시가 제안하지 못해 보조 타이머가 복구했다. 이미 만료돼 언로드된 타이머를 정리하는 명령이 최초 예외를 가렸다. 만료 상태를 정상 정리로 처리하고 실패 단계를 남기도록 보완했다.
 - 별도 임시 SQLite와 모의 연결을 사용한 CLI 시험은 승인 대기와 재개, 모의 시작 한 건을 확인했다. 실제 S1과 로컬 증거를 구분했다. [실측 요약](evidence/notice-service-vm/s1-langgraph/20261203T123246147521Z/summary.json) · [로컬 CLI](evidence/submission/masked/notice-service-vm/s1-langgraph/20261203T123246147521Z/local-live-cli.json)
+
+## 2026-12-11 운영 대기 PostgreSQL 복제 재연결
+
+첫 구현은 DB 정지 중 프록시가 즉시 종료를 반복해 systemd 소켓의 재활성화 제한에 걸렸다. 공개 읽기 전환은 성공했지만 WAL 연결이 다시 올라오지 않았다. 원본 컨테이너 주소가 생길 때까지 기다리도록 수정했고 재시험에서 직접 조회 복귀와 WAL 스트리밍을 모두 확인했다. [실패](evidence/notice-service-vm/operational-db-read-failover/20261211T125005850713Z/verification.json) · [재시험](evidence/notice-service-vm/operational-db-read-failover/20261211T125233987140Z/verification.json)
+
+## 2026-12-04 감시 규칙 보완 후 S1 재시험
+
+12월 3일에는 독립 관측에서 장애가 보였지만 감시기가 제안을 만들지 못했다. 당시 감시기 자체의 요청 기록이 없어 정확한 원인은 확정하지 못했다. AI에 두 경로의 응답 시각이 어긋나는 경우를 재현하도록 했다. 감시기가 경로별 연속 실패와 최근 응답을 확인하고 SSH 조회 중 회복한 경우 제안을 보류하도록 바꿨다. 이후에는 감시 요청도 기록했다.
+
+12월 4일 실제 VM에서는 프로세스를 다시 열어 같은 제안과 승인 대기 지점을 확인했다. 승인 경로의 DB 시작은 1건, 타이머 시작과 중복 재개에 따른 추가 호출은 각각 0건이었다. PC 독립 관측에서 첫 503부터 준비 상태와 목록이 각각 연속 세 번 200을 반환할 때까지 28.063초가 걸렸다. [전후 판단 근거](scenarios/S1-outage.md) · [재시험 요약](evidence/notice-service-vm/s1-langgraph/20261204T062902849772Z/summary.json)
+
+## 2026-12-12 축제 화면과 S2 검증
+
+- **축제 화면** · AI로 가상의 무대 이미지를 만들고 목록 검색·분류와 상세 화면을 정리했다. [화면 검증](evidence/festival-ui/20261212/verification.json)에서 너비 1366·390·320px의 목록과 상세 응답이 모두 200이었다. [이미지 대조](evidence/festival-ui/20261212/asset-provenance.json)에서 생성 원본을 같은 규격으로 변환한 결과가 서비스 소스에 포함된 WebP와 일치했다.
+- **연결 풀** · AI에 같은 공지 6건으로 풀 크기 0과 4를 비교하도록 했다. 첫 시도에서 주소 상수 참조가 빠져 발송 전에 멈췄다. 해당 시도는 제외하고 준비·전환 검사를 추가했다. 그래프의 신규 세션 수 표시도 수정해 [같은 회차](evidence/notice-service-vm/s2-festival/61e2e48181259bc1/verification.json)와 대조했다. 전체 요청 1,770건이 로그와 일치했다. 그중 20 RPS 구간의 앱 p95는 32.383 → 5.625 ms, DB 신규 세션은 313 → 8건이었다.
+- **목록 캐시** · 로컬 예비 시험에서 기존 이미지에 축제 정적 파일이 빠졌고, 재시작 뒤 임시 포트가 달라져 검증이 끊겼다. 정적 파일을 읽기 전용으로 연결하고 시험 동안 포트를 고정한 뒤 API 통합 7개와 캐시 단위 5개가 통과했다. [격리 VM 실측](evidence/notice-service-vm/s2-cache/20261212T080545773588Z/verification.json)에서 조건별 3,600건 모두 성공했고 목록 SQL은 3,600 → 90회로 줄었다. 응답 바이트 수는 같았다. 이 결과로 월 요금 절감액을 추산하지 않았다.
+
+## 2026-12-12 제출 사본과 업데이트 절차 검토
+
+| AI에 맡긴 일 | 발견한 문제 | 조치와 확인 |
+|---|---|---|
+| 제출 사본에서 진단 CLI 재현 | 테스트가 제출에서 제외할 원본 DB 중단 기록을 참조해 10개 중 8개가 실패했다. | [진단 테스트](scripts/test_notice_diagnosis.py)가 [마스킹 사본](evidence/submission/masked/notice-service-vm/db-drill/20261202T062820753000Z/measurement.json)을 읽도록 수정했다. 최소 사본과 프로젝트에서 각각 10개 모두 통과했다. |
+| API 업데이트 파일 점검 | 전송한 대표 이미지가 VM 복사·백업 목록에서 빠졌다. 실패를 주입하자 이전 이미지 ID만으로는 롤백도 되지 않았다. | [스크립트](deploy/update-notice-api.sh)에 파일 대조와 이전 이미지 임시 태그를 추가했다. 로컬 Docker에서 대표 이미지 404 → 200, 기존 파일 유무별 롤백, 동일 DB 유지와 상태 경로 200을 확인했다. [시험 기록](evidence/notice-local/api-update/20261212T091743Z/verification.json) |
+| CI 증빙과 문서 대조 | 세 문서가 끝에 불필요한 문자가 붙은 원본 JSON을 가리켰다. | 원본을 보존하고 JSON 내용이 같은 [제출 사본](evidence/submission/captures/20261211/ci-verification.json)으로 연결했다. 네 구성의 성공은 12월 11일 기록이다. |
+
+이번 문서 점검에서는 아래 명령으로 로컬 테스트 13개가 통과했고 S2 두 회차의 원시 기록을 다시 계산한 결과가 각각 저장된 검산 JSON과 일치했다. 새 부하나 장애를 일으키지 않았다.
+
+```powershell
+python -B -X utf8 -m unittest discover -s scripts -p test_notice_diagnosis.py
+python -B -X utf8 -m unittest discover -s scripts -p test_notice_release.py
+python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/s2-festival/61e2e48181259bc1
+python -B -X utf8 scripts/verify_s2_cache.py evidence/notice-service-vm/s2-cache/20261212T080545773588Z
+```

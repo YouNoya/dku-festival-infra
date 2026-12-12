@@ -1,26 +1,30 @@
 const { createHmac, timingSafeEqual } = require("node:crypto");
-const { readLive, validRelayHost } = require("../lib/s1-relay.js");
+const { readLive, readStandby, validRelayHost } = require("../lib/s1-relay.js");
 
 const PATH = "review/festival-live-route.json";
+const STANDBY = "review/festival-standby-route.json";
 
-async function liveRoute() {
+async function readRoute(path) {
   const { get } = require("@vercel/blob");
-  const blob = await get(PATH, { access: "private", useCache: false });
+  const blob = await get(path, { access: "private", useCache: false });
   if (blob === null) return null;
   if (blob.statusCode !== 200 || !blob.stream) throw new Error("Live route is unreadable");
   return new Response(blob.stream).json();
 }
 
-async function saveRoute(route) {
+const liveRoute = () => readRoute(PATH);
+const standbyRoute = () => readRoute(STANDBY);
+
+async function saveRoute(route, path = PATH) {
   const { put } = require("@vercel/blob");
-  await put(PATH, JSON.stringify(route), {
+  await put(path, JSON.stringify(route), {
     access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true,
   });
 }
 
-function canRegister(header, secret) {
+function canRegister(header, secret, scope) {
   if (typeof header !== "string" || typeof secret !== "string" || secret.length < 32) return false;
-  const expected = Buffer.from("Bearer " + createHmac("sha256", secret).update("festival-live-register").digest("hex"));
+  const expected = Buffer.from("Bearer " + createHmac("sha256", secret).update(scope).digest("hex"));
   const actual = Buffer.from(header);
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
@@ -32,13 +36,13 @@ function respond(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-function createRegistrar({ secret, probe = readLive, save = saveRoute }) {
+function createRegistrar({ secret, probe = readLive, save = saveRoute, scope = "festival-live-register" }) {
   return async (req, res) => {
     if (req.method !== "PUT") {
       res.setHeader("Allow", "PUT");
       return respond(res, 405, { error: "method" });
     }
-    if (!canRegister(req.headers.authorization, secret)) return respond(res, 401, { error: "auth" });
+    if (!canRegister(req.headers.authorization, secret, scope)) return respond(res, 401, { error: "auth" });
     let body;
     try {
       body = typeof req.body === "string" || Buffer.isBuffer(req.body) ? JSON.parse(req.body) : req.body;
@@ -65,6 +69,18 @@ function createRegistrar({ secret, probe = readLive, save = saveRoute }) {
   };
 }
 
-module.exports = createRegistrar({ secret: process.env.REVIEW_NOTICE_SYNC_TOKEN });
+const registerLive = createRegistrar({ secret: process.env.REVIEW_NOTICE_SYNC_TOKEN });
+const registerStandby = createRegistrar({
+  secret: process.env.REVIEW_STANDBY_TOKEN,
+  scope: "festival-standby-register",
+  probe: readStandby,
+  save: route => saveRoute(route, STANDBY),
+});
+
+module.exports = (req, res) => {
+  const target = new URL(req.url ?? "/", "http://127.0.0.1").searchParams.get("target");
+  return (target === "standby" ? registerStandby : registerLive)(req, res);
+};
 module.exports.liveRoute = liveRoute;
+module.exports.standbyRoute = standbyRoute;
 module.exports.createRegistrar = createRegistrar;

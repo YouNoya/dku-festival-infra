@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "approval",
+    "width": 1160,
+    "status": 200,
+    "remaining": 3,
+    "outage": 503,
+    "recovery": 200,
+    "starts": 1
+  },
+  {
+    "scenario": "growth",
+    "width": 1160,
+    "status": 200,
+    "remaining": 4,
+    "success": 585,
+    "sent": 585,
+    "actual_peak_rps": 20
+  },
+  {
+    "scenario": "approval",
+    "width": 390,
+    "status": 200,
+    "remaining": 3,
+    "outage": 503,
+    "recovery": 200,
+    "starts": 1
+  },
+  {
+    "scenario": "growth",
+    "width": 390,
+    "status": 200,
+    "remaining": 4,
+    "success": 585,
+    "sent": 585,
+    "actual_peak_rps": 20
+  }
+]

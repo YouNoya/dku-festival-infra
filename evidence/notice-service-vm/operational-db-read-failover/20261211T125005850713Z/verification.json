@@ -1,0 +1,79 @@
+{
+  "scope": "Default public Vercel route and basic service PostgreSQL; fault affects the base DB container only",
+  "independent_primary_restore_delay_s": 45,
+  "rounds": [
+    {
+      "phase": "before",
+      "started_at_utc": "2026-12-11T12:50:10.130+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "completed_at_utc": "2026-12-11T12:50:13.603+00:00",
+        "client_ms": 3485.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "completed_at_utc": "2026-12-11T12:50:16.116+00:00",
+        "client_ms": 2500.0
+      },
+      "list_matches": true,
+      "detail_matches": true
+    },
+    {
+      "phase": "during",
+      "started_at_utc": "2026-12-11T12:50:20.388+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-db-standby",
+        "completed_at_utc": "2026-12-11T12:50:26.425+00:00",
+        "client_ms": 6031.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-db-standby",
+        "completed_at_utc": "2026-12-11T12:50:26.313+00:00",
+        "client_ms": 5922.0
+      },
+      "list_matches": true,
+      "detail_matches": true
+    },
+    {
+      "phase": "during",
+      "started_at_utc": "2026-12-11T12:50:26.427+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-db-standby",
+        "completed_at_utc": "2026-12-11T12:50:31.820+00:00",
+        "client_ms": 5407.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-db-standby",
+        "completed_at_utc": "2026-12-11T12:50:30.986+00:00",
+        "client_ms": 4563.0
+      },
+      "list_matches": true,
+      "detail_matches": true
+    }
+  ],
+  "passed": false,
+  "public_trial_slots_before": [
+    4,
+    5,
+    5
+  ],
+  "public_notice_count": 6,
+  "standby_streaming_before": true,
+  "independent_restore_timer_active": true,
+  "stop_requested_at_utc": "2026-12-11T12:50:16.540+00:00",
+  "stop_confirmed_at_utc": "2026-12-11T12:50:17.360+00:00",
+  "primary_during": [
+    "exited",
+    "200",
+    "503"
+  ],
+  "standby_in_recovery_during": true,
+  "primary_restart_sent_at_utc": "2026-12-11T12:50:35.100+00:00",
+  "failure": "Primary direct route and streaming did not both recover"
+}

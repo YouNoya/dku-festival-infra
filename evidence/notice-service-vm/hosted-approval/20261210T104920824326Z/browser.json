@@ -1,0 +1,23 @@
+{
+  "started_at_utc": "2026-12-10T10:49:20.824+00:00",
+  "before": 5,
+  "public_list_before": "solid-cloud-live",
+  "start_http": 202,
+  "run_id": "8e7af36d2635d522",
+  "before_approval": {
+    "status": "ready",
+    "remaining": 4,
+    "trial": {
+      "id": "8e7af36d2635d522",
+      "phase": "failed",
+      "started_at": "2026-12-10T10:49:25.036Z",
+      "evidence": null,
+      "result": {
+        "cleaned": true
+      },
+      "approved_at": null,
+      "owned": true,
+      "can_approve": false
+    }
+  }
+}

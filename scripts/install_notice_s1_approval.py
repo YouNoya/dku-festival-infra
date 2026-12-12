@@ -14,10 +14,10 @@ from host_notice_s1 import ORIGIN, SECRET
 SCRIPTS = (
     "notice_s1_worker.py", "notice_s1_approval_trial.py", "notice_approvals.py", "notice_recovery_graph.py",
     "execute_notice_recovery.py", "diagnose_notice.py", "watch_notice.py",
-    "notice_s2_growth_trial.py", "measure_notice_load.py", "measure_notice_growth.py",
+    "festival-notices.json", "notice_s2_growth_trial.py", "measure_notice_load.py", "measure_notice_growth.py",
 )
 APP_FILES = ("Dockerfile", "app.py", "requirements.txt", "schema.sql", "festival/index.html",
-             "festival/assets/festival.css", "festival/assets/festival.js")
+             "festival/assets/festival.css", "festival/assets/festival.js", "festival/assets/campus-stage.webp")
 
 
 def stage(ssh):

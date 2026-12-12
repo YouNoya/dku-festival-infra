@@ -54,17 +54,21 @@ class Trial:
         self.cleanup = self.project + "-clean"
         self.lock = f"/run/lock/{self.project}.lock"
 
-    def prepare(self):
+    def prepare(self, *, festival=None):
         # Both timers and every Docker operation name only this per-run project.
         self.schedule(self.cleanup, 350, ["/usr/bin/docker", *self.base[3:], "down", "--volumes"])
         for service in ("db", "api"):
             run(self.base + ["up", "-d", "--no-build", "--wait", "--wait-timeout", "35", service], timeout=50)
         self.container = self.service_id("db")
         self.api = self.service_id("api")
-        code, _, self.notice = request(ORIGIN, "/notices", {
-            "title": "S2 검증 공지" if self.growth else "S1 검증 공지",
-            "body": "격리 시험의 조회 결과를 확인하기 위한 시연 공지입니다.",
-        })
+        if festival is not None and (not self.growth or len(festival) != 6):
+            raise ValueError("Wrong dataset for trial.")
+        for notice in festival or [{
+            "title": "S1 검증 공지", "body": "격리 시험의 조회 결과를 확인하기 위한 시연 공지입니다.",
+        }]:
+            code, _, self.notice = request(ORIGIN, "/notices", notice)
+            if code != 201 or any(self.notice.get(k) != notice[k] for k in ("title", "body")):
+                raise RuntimeError("Trial fixture mismatch.")
         if code != 201 or any(get(PORT, route)["status"] != 200 for route, _ in TARGETS.values()):
             raise RuntimeError("Trial is not ready.")
         status, _, prior = request(ORIGIN, f"/notices/{self.notice['id']}")

@@ -1,0 +1,18 @@
+{
+  "run_id": "06449e54375a0422",
+  "start_http": 202,
+  "phase": "complete",
+  "cleaned": true,
+  "sent": 585,
+  "ok": 585,
+  "matched": 585,
+  "peak_actual_rps": 20,
+  "peak_sent": 300,
+  "peak_matched": 300,
+  "browser_request_id_matched": true,
+  "download_matched_run": true,
+  "public_list_same_across_verification": true,
+  "viewport_width": 390,
+  "vm_raw_rows_match_download": true,
+  "vm_p95_recalculated_for_all_stages": true
+}

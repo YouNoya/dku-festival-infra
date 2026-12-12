@@ -90,10 +90,12 @@ def wait_for_public_dns(host):
     print("Public DNS probe is still pending; the registrar will continue checking.", flush=True)
 
 
-def register(token, host, relay_id):
-    credential = hmac.new(token.encode(), b"festival-live-register", sha256).hexdigest()
+def register(token, host, relay_id, *, standby=False):
+    scope = b"festival-standby-register" if standby else b"festival-live-register"
+    credential = hmac.new(token.encode(), scope, sha256).hexdigest()
+    endpoint = "/api/festival-route?target=standby" if standby else "/api/festival-route"
     data = json.dumps({"host": host, "id": relay_id}).encode()
-    request = Request(ORIGIN + "/api/festival-route", method="PUT", data=data,
+    request = Request(ORIGIN + endpoint, method="PUT", data=data,
                       headers={"Authorization": "Bearer " + credential, "Content-Type": "application/json"})
     for _ in range(18):
         try:
@@ -125,12 +127,16 @@ def main():
     relay_id = secrets.token_hex(8)
     known_hosts = Path(__file__).with_name("localhost-run.known_hosts")
 
-    def read(path):
-        return read_public(path, lambda incoming: request_upstream(BASE_PORT, incoming))
+    standby = os.environ.get("FESTIVAL_STANDBY") == "1"
+    port = 18112 if standby else BASE_PORT
+    purpose = "festival-standby-read:" if standby else "festival-live-read:"
 
-    writer = create_writer(Path(os.environ["STATE_DIRECTORY"]) / "festival-writes.sqlite3",
-                           BASE_PORT, PUBLIC_ID_OFFSET, PREFIX)
-    with read_server(token, relay_id, BASE_PORT, reader=read, purpose="festival-live-read:", writer=writer) as server:
+    def read(path):
+        return read_public(path, lambda incoming: request_upstream(port, incoming))
+
+    writer = None if standby else create_writer(Path(os.environ["STATE_DIRECTORY"]) / "festival-writes.sqlite3",
+                                                  BASE_PORT, PUBLIC_ID_OFFSET, PREFIX)
+    with read_server(token, relay_id, port, reader=read, purpose=purpose, writer=writer) as server:
         http_thread = Thread(target=server.serve_forever, daemon=True)
         http_thread.start()
         try:
@@ -141,7 +147,7 @@ def main():
                     raise RuntimeError("No read-only HTTPS address was issued.") from None
                 while host:
                     wait_for_public_dns(host)
-                    register(token, host, relay_id)
+                    register(token, host, relay_id, standby=standby)
                     print("Base festival live read route registered.", flush=True)
                     next_host = events.get()
                     while next_host == host:

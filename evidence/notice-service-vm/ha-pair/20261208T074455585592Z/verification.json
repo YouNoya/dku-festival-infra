@@ -1,0 +1,63 @@
+{
+  "started_at": "2026-12-08T07:44:55.585+00:00",
+  "verified": true,
+  "stage": "complete",
+  "fixture_id": 1,
+  "before": {
+    "status": 200,
+    "route": "a",
+    "latency_ms": 250.0
+  },
+  "pre_stop_fixture_replicated": true,
+  "stop_requested_at": "2026-12-08T07:45:00.121+00:00",
+  "stopped_confirmed_at": "2026-12-08T07:45:06.325+00:00",
+  "before_promotion": {
+    "status": 503,
+    "route": null,
+    "latency_ms": 1829.0
+  },
+  "promotion_requested_at": "2026-12-08T07:45:08.309+00:00",
+  "promotion_confirmed_at": "2026-12-08T07:45:09.847+00:00",
+  "retrieved_while_primary_off": [
+    {
+      "status": 200,
+      "route": "b",
+      "latency_ms": 1125.0
+    },
+    {
+      "status": 200,
+      "route": "b",
+      "latency_ms": 1094.0
+    },
+    {
+      "status": 200,
+      "route": "b",
+      "latency_ms": 1094.0
+    }
+  ],
+  "stop_request_to_three_detail_200_s": 13.032,
+  "list_while_primary_off": {
+    "status": 200,
+    "route": "b",
+    "latency_ms": 1093.0
+  },
+  "festival_while_primary_off": {
+    "status": 200,
+    "route": "b",
+    "latency_ms": 1110.0
+  },
+  "write_after_promotion_id": 34,
+  "write_after_promotion_retrieved": true,
+  "states_during_recovered_reads": {
+    "primary": "Stopped",
+    "standby": "Running"
+  },
+  "rejoin_roles": {
+    "primary": "t",
+    "standby": "f"
+  },
+  "protected_and_trial_vms_checked": {
+    "primary": "Running",
+    "standby": "Running"
+  }
+}

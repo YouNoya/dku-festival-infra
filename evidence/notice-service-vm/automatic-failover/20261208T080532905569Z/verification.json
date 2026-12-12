@@ -1,0 +1,14 @@
+{
+  "scope": "three Solid Cloud VMs, test-only containers, no VM power actions",
+  "started_at_utc": "2026-12-08T08:05:32.905569+00:00",
+  "verified": false,
+  "stage": "database_bootstrap",
+  "loopback_only_peer_tunnels": true,
+  "vms_with_healthy_etcd_before": 3,
+  "initial_roles": {
+    "a": "f",
+    "b": "t"
+  },
+  "isolated_trial_removed": true,
+  "error_type": "RuntimeError"
+}

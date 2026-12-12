@@ -1,0 +1,119 @@
+{
+  "started_at_utc": "2026-12-11T12:36:10.922981+00:00",
+  "test": "freeze only the primary public connection unit",
+  "expected_source": [
+    "solid-cloud-live",
+    "solid-cloud-publication-fallback",
+    "solid-cloud-live"
+  ],
+  "independent_thaw_seconds": 35,
+  "rounds": [
+    {
+      "phase": "before",
+      "request_started_at_utc": "2026-12-11T12:36:13.253356+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "published_at_utc": null,
+        "client_ms": 2313.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "published_at_utc": null,
+        "client_ms": 1547.0
+      },
+      "list_matches_baseline": true,
+      "detail_matches_baseline": true,
+      "items": 6
+    },
+    {
+      "phase": "during",
+      "request_started_at_utc": "2026-12-11T12:36:18.063131+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-publication-fallback",
+        "published_at_utc": "2026-12-09T12:50:01.000Z",
+        "client_ms": 3187.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-publication-fallback",
+        "published_at_utc": "2026-12-09T12:50:01.000Z",
+        "client_ms": 2453.0
+      },
+      "list_matches_baseline": true,
+      "detail_matches_baseline": true,
+      "items": 6
+    },
+    {
+      "phase": "after",
+      "request_started_at_utc": "2026-12-11T12:36:22.046608+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "published_at_utc": null,
+        "client_ms": 1641.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "published_at_utc": null,
+        "client_ms": 1125.0
+      },
+      "list_matches_baseline": true,
+      "detail_matches_baseline": true,
+      "items": 6
+    }
+  ],
+  "passed": true,
+  "evaluation_before": [
+    [
+      "ready",
+      4
+    ],
+    [
+      "ready",
+      5
+    ],
+    [
+      "ready",
+      5
+    ]
+  ],
+  "origin_before": [
+    "running",
+    "200",
+    "200"
+  ],
+  "independent_thaw_timer_active": true,
+  "freeze_confirmed_utc": "2026-12-11T12:36:18.063131+00:00",
+  "origin_during": [
+    "frozen",
+    "200",
+    "200"
+  ],
+  "explicit_thaw_utc": "2026-12-11T12:36:22.046608+00:00",
+  "origin_after": [
+    "running",
+    "200",
+    "200"
+  ],
+  "timer_cleanup_confirmed": true,
+  "evaluation_after": [
+    [
+      "ready",
+      4
+    ],
+    [
+      "ready",
+      5
+    ],
+    [
+      "ready",
+      5
+    ]
+  ],
+  "evaluation_counts_unchanged": true,
+  "ended_at_utc": "2026-12-11T12:36:25.880014+00:00"
+}

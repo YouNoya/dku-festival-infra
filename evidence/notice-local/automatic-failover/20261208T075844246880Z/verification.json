@@ -1,0 +1,14 @@
+{
+  "scope": "local-compose-only",
+  "started_at_utc": "2026-12-08T07:58:44.246880+00:00",
+  "versions": {
+    "patroni": "4.1.5",
+    "postgres": "17.11",
+    "etcd": "3.5.24",
+    "haproxy": "3.2.12"
+  },
+  "verified": false,
+  "stage": "database_bootstrap",
+  "etcd_healthy_before_failure": 3,
+  "failure_category": "RuntimeError"
+}

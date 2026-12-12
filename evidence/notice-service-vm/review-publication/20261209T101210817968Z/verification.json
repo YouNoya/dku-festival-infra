@@ -1,0 +1,19 @@
+{
+  "started_at_utc": "2026-12-09T10:12:10.817968+00:00",
+  "verified": true,
+  "timer_active_before": true,
+  "before_public_count": 3,
+  "before_title_visible": false,
+  "anonymous_sync_status": 401,
+  "public_notice_post_status": 405,
+  "source_post_status": 201,
+  "source_notice_id": 3,
+  "seconds_from_post_response_to_observed_public_detail": 15.61,
+  "public_detail_status": 200,
+  "public_list_status": 200,
+  "after_public_count": 4,
+  "public_notice_id": 1000003,
+  "publication_marker_removed": true,
+  "public_detail_matches_source_fixture": true,
+  "manual_sync_trigger_after_post": false
+}

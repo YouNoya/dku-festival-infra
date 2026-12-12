@@ -1,0 +1,41 @@
+{
+  "run_id": "77d44fd9d1d3243e",
+  "notice_id": 1000006,
+  "visitor_responses": [
+    {
+      "source": "solid-cloud-publication",
+      "http": 200,
+      "backend": null
+    },
+    {
+      "source": "solid-cloud-trial",
+      "http": 200,
+      "backend": "a"
+    },
+    {
+      "source": "solid-cloud-trial",
+      "http": 503,
+      "backend": null
+    },
+    {
+      "source": "solid-cloud-trial",
+      "http": 200,
+      "backend": "b"
+    },
+    {
+      "source": "solid-cloud-publication",
+      "http": 200,
+      "backend": null
+    }
+  ],
+  "visitor_list_during_outage": {
+    "http": 503,
+    "source": "solid-cloud-trial",
+    "error_visible": true
+  },
+  "same_detail_error_visible": true,
+  "same_detail_recovered_visible": true,
+  "released_back_to_publication": true,
+  "reviewer_slot_after_run": 1,
+  "reviewer_slots_ready": 2
+}

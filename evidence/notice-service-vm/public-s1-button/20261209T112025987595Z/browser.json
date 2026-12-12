@@ -1,0 +1,66 @@
+{
+  "run_id": "4b685caa662273e0",
+  "public_plain_url": true,
+  "invitation_required": false,
+  "start_http": 202,
+  "duplicate_after_http": 409,
+  "cross_origin_http": 403,
+  "observed_screen_http": {
+    "preparing": "\u2014",
+    "ready": "HTTP 200",
+    "outage": "HTTP 502",
+    "recovering": "HTTP 200",
+    "recovered": "HTTP 200",
+    "rejoining": "HTTP 200",
+    "complete": "HTTP 200"
+  },
+  "public_notices_http": [
+    200,
+    200
+  ],
+  "live_events": [
+    {
+      "phase": "preparing",
+      "at": "2026-12-09T11:18:37.164+00:00"
+    },
+    {
+      "phase": "ready",
+      "at": "2026-12-09T11:18:59.050+00:00",
+      "http": 200,
+      "backend": "a",
+      "notice_id": 1
+    },
+    {
+      "phase": "stopping",
+      "at": "2026-12-09T11:19:11.051+00:00"
+    },
+    {
+      "phase": "outage",
+      "at": "2026-12-09T11:19:11.908+00:00",
+      "http": 502
+    },
+    {
+      "phase": "recovering",
+      "at": "2026-12-09T11:19:54.836+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 43.785
+    },
+    {
+      "phase": "recovered",
+      "at": "2026-12-09T11:19:57.512+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 45.049
+    },
+    {
+      "phase": "rejoining",
+      "at": "2026-12-09T11:20:09.512+00:00"
+    },
+    {
+      "phase": "complete",
+      "at": "2026-12-09T11:20:21.088+00:00"
+    }
+  ],
+  "next_public_start_ready": true
+}

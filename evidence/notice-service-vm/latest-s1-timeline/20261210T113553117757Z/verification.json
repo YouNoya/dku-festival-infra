@@ -1,0 +1,34 @@
+{
+  "archive_preserved": true,
+  "previous_run": {
+    "id": "b8abaf80dd659056",
+    "verified_at": "2026-12-10T11:18:15.736Z"
+  },
+  "while_waiting": {
+    "id": "aa0195ee65875693",
+    "at": "2026-12-10T11:36:12.645Z",
+    "proposal_at": "2026-12-10T11:36:17.749Z",
+    "list_status": 503
+  },
+  "displayed_duration_s": 15.54,
+  "verified": {
+    "id": "aa0195ee65875693",
+    "started_at": "2026-12-10T11:35:57.570Z",
+    "approved_at": "2026-12-10T11:36:19.665Z",
+    "db_started_at": "2026-12-10T11:36:21.216Z",
+    "result": {
+      "cleaned": true,
+      "execution_id": "006a6d2601834cee80bad22feb4d158f",
+      "starts": 1,
+      "live": 200,
+      "ready": 200,
+      "list": 200,
+      "detail": 200,
+      "verified_at": "2026-12-10T11:36:28.185Z",
+      "duplicate_starts": 0
+    }
+  },
+  "observer_reloads": 0,
+  "replay_uses_new_run": true,
+  "remaining_after_test": 2
+}

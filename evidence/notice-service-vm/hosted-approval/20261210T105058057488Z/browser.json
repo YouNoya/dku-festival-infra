@@ -1,0 +1,100 @@
+{
+  "started_at_utc": "2026-12-10T10:50:58.057+00:00",
+  "before": 4,
+  "public_list_before": "solid-cloud-live",
+  "start_http": 202,
+  "run_id": "b25808291052924c",
+  "before_approval": {
+    "status": "busy",
+    "remaining": 3,
+    "trial": {
+      "id": "b25808291052924c",
+      "phase": "awaiting",
+      "started_at": "2026-12-10T10:51:01.442Z",
+      "evidence": {
+        "proposal_id": "377024081be74a3dabc35a8fed8a968c",
+        "at": "2026-12-10T10:51:20.993+00:00",
+        "db": "exited",
+        "routes": {
+          "live": [
+            200
+          ],
+          "ready": [
+            503,
+            503,
+            503
+          ],
+          "list": [
+            503,
+            503,
+            503
+          ]
+        },
+        "matched": [
+          "live",
+          "ready",
+          "list"
+        ]
+      },
+      "result": null,
+      "approved_at": null,
+      "owned": true,
+      "can_approve": true
+    }
+  },
+  "still_waiting_before_click": true,
+  "public_during": "solid-cloud-live",
+  "other_browser_approve_http": 403,
+  "approval_http": 200,
+  "finished": {
+    "status": "ready",
+    "remaining": 3,
+    "trial": {
+      "id": "b25808291052924c",
+      "phase": "complete",
+      "started_at": "2026-12-10T10:51:01.442Z",
+      "evidence": {
+        "proposal_id": "377024081be74a3dabc35a8fed8a968c",
+        "at": "2026-12-10T10:51:20.993+00:00",
+        "db": "exited",
+        "routes": {
+          "live": [
+            200
+          ],
+          "ready": [
+            503,
+            503,
+            503
+          ],
+          "list": [
+            503,
+            503,
+            503
+          ]
+        },
+        "matched": [
+          "live",
+          "ready",
+          "list"
+        ]
+      },
+      "result": {
+        "cleaned": true,
+        "execution_id": "8bd2d3a5c9f94d538f4d7c0076baf8e4",
+        "starts": 1,
+        "live": 200,
+        "ready": 200,
+        "list": 200,
+        "detail": 200
+      },
+      "approved_at": "2026-12-10T10:51:24.814Z",
+      "owned": true,
+      "can_approve": false
+    }
+  },
+  "mobile_fits": true,
+  "production_notices_preserved": true,
+  "public_list_after": "solid-cloud-live",
+  "after": 3,
+  "failover_remaining": 4
+}

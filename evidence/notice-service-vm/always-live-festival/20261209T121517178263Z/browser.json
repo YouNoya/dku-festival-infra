@@ -1,0 +1,11 @@
+{
+  "first_browser_list_http": 200,
+  "first_browser_list_source": "solid-cloud-live",
+  "first_browser_detail_http": 200,
+  "first_browser_detail_source": "solid-cloud-live",
+  "matched_live_public_records": 4,
+  "private_details_rejected": 2,
+  "public_write_http": 405,
+  "trial_runner_reads_same_public_records": true,
+  "reviewer_slots_ready": 2
+}

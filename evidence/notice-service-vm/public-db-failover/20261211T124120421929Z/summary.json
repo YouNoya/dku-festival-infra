@@ -1,0 +1,8 @@
+{
+  "scope": "same public Vercel URL, isolated Patroni trial; base PostgreSQL is independent",
+  "public_slots_before": 4,
+  "baseline_count": 6,
+  "passed": false,
+  "failure": "AssertionError: Test start returned 401",
+  "events": []
+}

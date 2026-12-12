@@ -107,7 +107,14 @@ def severe(row):
     return row["error"] == "timeout" or (row["status"] is not None and row["status"] >= 500)
 
 
-def run_stage(connection, port, name, rate, duration, pool, *, workers=WORKERS, snapshotter=snapshot):
+def scheduled_lookup(port, rate, slot, visitor_period):
+    sample = get(port, PATH)
+    if visitor_period:
+        sample.update(slot=slot, visitor=1 + slot % (rate * visitor_period))
+    return sample
+
+
+def run_stage(connection, port, name, rate, duration, pool, *, workers=WORKERS, snapshotter=snapshot, visitor_period=None):
     stage = {"name": name, "target_rps": rate, "target_seconds": duration, "health_before": health(port),
              "samples": [], "skipped_capacity": 0, "missed_schedule": 0, "stop_reason": None}
     if not all(map(succeeded, stage["health_before"].values())):
@@ -142,7 +149,7 @@ def run_stage(connection, port, name, rate, duration, pool, *, workers=WORKERS, 
             elif len(pending) >= workers:
                 stage["skipped_capacity"] += 1
             else:
-                pending.append(pool.submit(get, port, PATH))
+                pending.append(pool.submit(scheduled_lookup, port, rate, slot, visitor_period))
 
         stage["window_s"] = round(time.perf_counter() - window_start, 3)
         for future in pending:
@@ -184,7 +191,7 @@ def resource_summary(stage):
 
 
 def collect(connection, port, match, duration, *, profile=PROFILE, workers=WORKERS, db_snapshot=None,
-            progress=None, snapshotter=snapshot, log_reader=fetch_logs):
+            progress=None, snapshotter=snapshot, log_reader=fetch_logs, visitor_period=None):
     report = {
         "started_at_utc": timestamp(),
         "conditions": {
@@ -216,7 +223,8 @@ def collect(connection, port, match, duration, *, profile=PROFILE, workers=WORKE
             if progress:
                 progress("stage_start", {"name": name, "target_rps": rate, "duration": duration})
             before = db_snapshot(connection) if db_snapshot else None
-            stage = run_stage(connection, port, name, rate, duration, pool, workers=workers, snapshotter=snapshotter)
+            stage = run_stage(connection, port, name, rate, duration, pool, workers=workers, snapshotter=snapshotter,
+                              visitor_period=visitor_period)
             if db_snapshot:
                 stage["db_before"] = before
                 stage["db_after"] = db_snapshot(connection)

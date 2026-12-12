@@ -19,3 +19,20 @@ button:disabled { opacity: .72; cursor: wait; }
 :focus-visible { outline: 3px solid #2c74da; outline-offset: 3px; }
 #feedback { font-weight: 650; }
 #feedback:empty { display: none; }
+main { --pad: clamp(1.25rem,5vw,3rem); overflow:hidden; box-shadow:0 12px 48px #1334640d; }
+main:has(#login-form:not([hidden])) { max-width: 520px; }
+.admin-banner { margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 1.75rem;
+  background:linear-gradient(90deg,#0a2249f5,#10295777),url("/festival/assets/campus-stage.webp") center 58%/cover;
+  color:white; padding:1.6rem var(--pad); }
+.admin-banner p { margin:0; color:#d2e9ff; font-size:.9rem; }
+.admin-banner p + p { font-size:1.5rem; font-weight:800; color:white; }
+h1 { font-size:clamp(1.6rem,4vw,2rem); }
+.login-hint { color:#4e657b; word-break:keep-all; }
+output { float:right; font-size:.85rem; color:#50708c; }
+form > button { width:100%; }
+#preview { background:#f3f7ff; padding:1rem; border-radius:12px; overflow-wrap:anywhere; }
+#preview summary { cursor:pointer; font-weight:700; color:#164c92; }
+#preview-title { display:block; font-size:1.25rem; margin:1rem 0; }
+.urgent { color:#ab441b; }
+#preview-body div { white-space:pre-wrap; min-height:1em; }
+#preview-body h3 { font-size:1.05rem; color:#11529b; margin:.25rem 0; }

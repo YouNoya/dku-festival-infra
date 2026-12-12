@@ -1,0 +1,16 @@
+{
+  "public_board_http": 200,
+  "desktop_publish_button_visible": true,
+  "without_invite_write_form_hidden": true,
+  "anonymous_admin_post_http": 401,
+  "publish_http": 201,
+  "notice_id": 1000008,
+  "mobile_publish_button_visible": true,
+  "list_http": 200,
+  "list_source": "solid-cloud-live",
+  "list_contains_same_id": true,
+  "detail_http": 200,
+  "detail_source": "solid-cloud-live",
+  "solid_cloud_source_matches": true,
+  "checked_at_utc": "2026-12-09T12:49:55.831+00:00"
+}

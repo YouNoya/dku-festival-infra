@@ -24,6 +24,7 @@ API_IMAGE_FILES = (
     "requirements.txt",
     "app.py",
     "festival/index.html",
+    "festival/assets/campus-stage.webp",
     "festival/assets/festival.css",
     "festival/assets/festival.js",
 )

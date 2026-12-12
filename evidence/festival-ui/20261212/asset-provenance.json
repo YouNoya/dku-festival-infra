@@ -1,0 +1,31 @@
+{
+  "verified_date_kst": "2026-12-12",
+  "scope": "Local source and project file comparison. Original PNG is outside the submission.",
+  "source": {
+    "origin": "OpenAI image generation in the project Codex conversation",
+    "format": "PNG",
+    "size_px": [
+      1536,
+      1024
+    ],
+    "sha256": "02f4158c4ec6bc6105bb52af1e8ffb82fa3f8557e4e2315041144e5e5fbbeb24"
+  },
+  "reproduction": {
+    "library": "Pillow 12.1.1",
+    "mode": "RGB",
+    "format": "WEBP",
+    "quality": 84,
+    "method": 6
+  },
+  "asset": {
+    "path": "notice-api/festival/assets/campus-stage.webp",
+    "size_px": [
+      1536,
+      1024
+    ],
+    "bytes": 127072,
+    "sha256": "b75a2d5b7312c0202d859f54979ffbdb8b13531117e3d2cefd062f4af588e9fc"
+  },
+  "identical_bytes_after_reencoding": true,
+  "matches_local_update_evidence": "evidence/notice-local/api-update/20261212T091743Z/verification.json"
+}

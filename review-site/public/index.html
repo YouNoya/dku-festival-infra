@@ -9,38 +9,44 @@
 </head>
 <body class="review-home">
   <main class="review-main">
+    <nav class="portal-nav" aria-label="바로가기">
+      <strong>단국대학교 <span>죽전캠퍼스</span></strong>
+      <a href="#trials">인프라 시험</a><a href="/demo/index.html">S1 실측 기록 ↗</a>
+    </nav>
     <header class="review-intro">
-      <p class="review-course">인프라 설계 및 구축 · 기말과제</p>
+      <p class="review-course">인프라 설계 및 구축 · 기말과제 시연</p>
       <h1>단국대학교<br>축제 공지 서비스</h1>
-      <p class="review-lead">축제 공지를 확인하고, 시험 공지가 장애 뒤 다시 열리는 과정을 봅니다.</p>
+      <p class="review-lead">비가 와서 공연장이 바뀌었다면 어디로 가야 할까요?<br>죽전캠퍼스 공연·입장·귀가 안내를 한곳에서 확인하세요.</p>
+      <a class="visit" href="/festival">축제 공지 보기 <span aria-hidden="true">→</span></a>
     </header>
+    <section id="trials" aria-labelledby="trial-heading">
+      <h2 id="trial-heading">공지 서비스 운영 시험</h2>
+      <p class="review-note">각 시험은 Solid Cloud의 격리 환경에서 실행됩니다. 시험 화면에서 시작 버튼을 누르면 한 회차가 진행됩니다.</p>
     <div class="review-choices">
-      <a class="review-choice review-visitor" href="/festival">
-        <span class="review-context">관람객 화면 · Solid Cloud 게시 공지</span>
-        <h2>축제 공지 보기</h2>
-        <p>Solid Cloud에서 공개한 시연 공지를 목록과 상세에서 확인합니다.</p>
-        <span class="review-action">공지 목록 열기 <span aria-hidden="true">→</span></span>
-      </a>
       <a class="review-choice" href="/demo/approval.html">
-        <span class="review-context">S1 · Solid Cloud 격리 시험</span>
+        <span class="review-context">S1 · 운영자 승인</span>
         <h2>장애 감지와 승인 복구</h2>
-        <p>공지 조회 장애의 근거를 확인하고, 복구를 승인해 실제 조회가 회복되는지 확인합니다.</p>
+        <p>DB 중단으로 목록 조회가 실패하면 감지 근거를 살펴보고 복구를 승인합니다.</p>
         <span class="review-action">S1 시험 열기 <span aria-hidden="true">→</span></span>
       </a>
       <a class="review-choice" href="/demo/growth.html">
-        <span class="review-context">S2 · Solid Cloud 격리 시험</span>
+        <span class="review-context">S2 · 성능과 확장</span>
         <h2>요청량 증가</h2>
         <p>공지 조회를 최대 초당 40회까지 늘려 성공률, 응답시간, DB 연결 수를 확인합니다.</p>
         <span class="review-action">S2 시험 열기 <span aria-hidden="true">→</span></span>
       </a>
       <a class="review-choice" href="/demo/live.html">
-        <span class="review-context">Solid Cloud · 격리 시험</span>
+        <span class="review-context">추가 시험 · 자동 전환</span>
         <h2>실시간 장애 전환</h2>
-        <p>시험 공지의 조회 실패와 다른 노드에서의 자동 회복을 실제 HTTP 응답으로 확인합니다.</p>
+        <p>시험 중 축제 공지의 조회 경로가 바뀝니다. 응답한 API와 회복 시간을 비교해 보세요.</p>
         <span class="review-action">실시간 관측 열기 <span aria-hidden="true">→</span></span>
       </a>
     </div>
-    <p class="review-note"><a href="/demo/index.html">LangGraph 승인 복구 실측 기록</a></p>
+    </section>
+    <footer class="history-links"><strong>측정 기록</strong>
+      <a href="/demo/index.html">LangGraph 승인 복구 실측 기록</a>
+      <a href="/demo/archive.html">12월 4일 실측 보관본</a>
+    </footer>
   </main>
 </body>
 </html>

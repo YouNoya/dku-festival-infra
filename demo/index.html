@@ -46,6 +46,11 @@
 
     <p id="load-error" class="load-error" role="alert" hidden></p>
 
+    <nav class="jump" aria-label="실측 기록 탐색">
+      <a href="#timeline">단계별 근거 ↓</a>
+      <a href="#status-title">서비스 상태 ↓</a>
+      <a href="#metrics-title">회복 시간과 호출 횟수 ↓</a>
+    </nav>
     <div class="workspace">
       <section class="surface timeline" id="timeline" aria-labelledby="timeline-title">
         <div class="panel-heading">
@@ -106,6 +111,11 @@
         </article>
       </div>
     </section>
+    <details class="reading-guide">
+      <summary>앱이 응답하는데 공지 조회는 왜 실패했나요?</summary>
+      <p>앱 응답은 웹 서버가 요청에 답하는지 확인합니다. 준비 상태와 목록 조회는 PostgreSQL에 접속해 공지 테이블을 읽습니다. DB가 멈추면 웹 서버는 200으로 답해도 두 조회에서 503이 발생할 수 있습니다.</p>
+      <p>복구 단계에서 준비 상태와 목록이 각각 세 번 연속 200으로 돌아왔는지, 같은 제안을 다시 처리할 때 시작 호출이 추가됐는지 살펴보세요.</p>
+    </details>
   </main>
 
   <footer class="shell footer">인프라 설계 및 구축 기말과제 · 단계별 재생 · 시간은 실측 KST</footer>

@@ -84,6 +84,36 @@ function renderEvidence(trial, rows) {
   }
 }
 
+function compareRows(trial, rows) {
+  const [a, b] = [0, 4].map(size => rows.find(r => r.target === 20 && r.pool_size === size));
+  get("pair").hidden = !(a && b);
+  if (!a || !b) return;
+  for (const [id, key, unit, digits] of [["app-pair", "vm_p95", " ms", 3], ["db-pair", "db_sessions", "건", 0]]) {
+    const top = Math.max(a[key], b[key], 0.001);
+    get(id).replaceChildren(...[a,b].map((row, i) => {
+      const group = document.createElement("div");
+      const label = document.createElement("dt");
+      const value = document.createElement("dd");
+      const bar = document.createElement("span");
+      const fill = document.createElement("i");
+      label.textContent = i ? "재사용" : "매번 연결";
+      value.textContent = metric(row[key], unit, digits);
+      bar.className = "comparison-bar" + (i ? " is-after" : "");
+      bar.setAttribute("aria-hidden", "true");
+      fill.style.setProperty("--fill", (100 * (row[key] ?? 0) / top) + "%");
+      bar.append(fill);
+      group.append(label, value, bar);
+      return group;
+    }));
+  }
+  const valid = [a,b].every(r => !r.stop && r.visitors === 100 && r.actual >= 19 &&
+    r.sent && r.ok / r.sent >= 0.99 && r.matched === r.ok && r.db_sessions != null && r.vm_p95 != null);
+  const improved = b.vm_p95 < a.vm_p95 && b.db_sessions / b.ok < a.db_sessions / a.ok;
+  const result = trial.phase !== "complete" || !valid ? "비교 조건 미충족" :
+    improved ? "앱 p95와 성공당 신규 세션 모두 감소" : "두 지표의 동시 개선은 확인되지 않았습니다.";
+  get("pair-result").textContent = "조회 성공 " + a.ok + "/" + a.sent + " → " + b.ok + "/" + b.sent + "건 · " + result;
+}
+
 function renderLoad(rows, trial, targets) {
   const hasData = rows.length > 0;
   const values = new Map(rows.map(row => [row.index, row]));
@@ -107,7 +137,7 @@ function renderLoad(rows, trial, targets) {
     const item = document.createElement("li");
     if (isMeasuring && index === trial.index) item.setAttribute("aria-current", "step");
     const name = document.createElement("span");
-    name.textContent = index === 0 ? "평시" : index === last ? "복귀"
+    name.textContent = trial?.profile === "festival-pair" ? ((index < 5 ? "전" : "후") + " · " + target) : index === 0 ? "평시" : index === last ? "복귀"
       : target >= 20 ? target / targets[0] + "배" : "증가";
     const number = document.createElement("strong");
     number.textContent = metric(value, "", Number.isInteger(value) ? 0 : 2);
@@ -121,6 +151,8 @@ function renderLoad(rows, trial, targets) {
     return item;
   });
   get("load-bars").replaceChildren(...bars);
+  get("load-bars").classList.toggle("paired", trial?.profile === "festival-pair");
+  get("load-bars").classList.toggle("six-stages", targets.length === 6);
 }
 
 function render(data) {
@@ -137,7 +169,7 @@ function render(data) {
   availability.textContent = status[data.status] ?? status.offline;
   const labels = {
     preparing: "격리 시험 환경 준비 중",
-    measuring: "측정 중 · 목표 초당 " + targets[current?.index] + "회",
+    measuring: (current?.profile === "festival-pair" ? (current.index < 5 ? "매번 연결" : "연결 재사용") + " · " + (current.index + 1) + "/11" : "측정 중") + " · 목표 초당 " + targets[current?.index] + "회",
     complete: "요청량 증가와 평시 복귀 측정 완료",
     partial: "중단 기준 도달 · 수집한 표본 표시",
     failed: "시험 종료 · 완료 조건 미확인",
@@ -147,6 +179,7 @@ function render(data) {
   phase.textContent = labels[current?.phase] ?? "대기 중";
   phase.dataset.phase = current?.phase ?? "";
   const rows = current?.stages ?? [];
+  compareRows(current, rows);
   renderLoad(rows, current, targets);
   renderEvidence(current, rows);
   get("growth-results").hidden = !rows.length;
@@ -154,10 +187,10 @@ function render(data) {
     const tr = document.createElement("tr");
     const header = document.createElement("th");
     header.scope = "row";
-    header.textContent = row.index === targets.length - 1 ? "복귀 · 2회/초" : row.target + "회/초";
+    header.textContent = row.pool_size != null ? (row.pool_size ? "후" : "전") + " · " + row.target + "회/초" : row.index === targets.length - 1 ? "복귀 · 2회/초" : row.target + "회/초";
     tr.append(header);
     const success = row.sent ? row.ok + "/" + row.sent + "건 (" + (100 * row.ok / row.sent).toFixed(1) + "%)" : "—";
-    for (const value of [metric(row.actual, "", 2), success, metric(row.pc_p95, " ms", 2),
+    for (const value of [metric(row.visitors, "명"), metric(row.actual, "", 2), success, metric(row.pc_p95, " ms", 2),
       metric(row.vm_p95, " ms", 2), metric(row.db_sessions, "건"), metric(row.cpu_peak, "%", 1)]) {
       const td = document.createElement("td");
       td.textContent = value;

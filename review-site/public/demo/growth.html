@@ -9,17 +9,21 @@
 </head>
 <body>
 <main class="live-main">
-  <nav class="live-nav" aria-label="체험 메뉴"><a href="/">체험 홈</a><a href="/demo/approval.html">S1 승인 복구</a></nav>
+  <nav class="live-nav" aria-label="체험 메뉴"><a href="/">체험 홈</a><a href="/demo/approval.html">S1 승인 복구</a><a href="/festival">축제 공지</a><a href="/demo/live.html">자동 전환</a></nav>
   <header class="live-header">
-    <p class="eyebrow">단국대학교 축제 공지 · 기말과제</p>
-    <h1>S2 요청량 증가</h1>
-    <p>격리된 Solid Cloud API에 공지 목록 조회를 보냅니다. 구간마다 15초씩 초당 2 → 5 → 10 → 20 → 40 → 2회로 변경합니다.</p>
+    <p class="eyebrow">S2 · 요청량 증가　/　Solid Cloud 격리 시험</p>
+    <h1>조회 요청이 몰리면 어떻게 될까요?</h1>
+    <p>가상 관람객이 10명에서 100명으로 늘면 공지 조회도 초당 2회에서 20회로 늘어납니다. 같은 축제 공지 6건을 읽을 때 DB 연결을 재사용하면 얼마나 달라지는지 확인하세요.</p>
     <div class="live-actions"><button type="button" id="begin" disabled>S2 부하 시험 시작</button></div>
     <p id="availability" class="live-note" aria-live="polite">시험 준비 상태 확인 중</p>
     <p id="feedback" class="live-error" role="status"></p>
   </header>
+    <aside class="instructions" aria-label="시험 안내">
+      <div><strong>측정 조건</strong><p>가상 관람객마다 5초에 한 번씩 순서를 나눠 조회합니다. 15초씩 11구간, 준비와 정리를 포함해 약 4분이 걸립니다.</p></div>
+      <div><strong>읽는 방법</strong><p>먼저 매번 DB에 연결하고, 이어서 연결을 최대 4개까지 재사용합니다. p95는 요청의 95%가 끝난 시간이며 낮을수록 빠릅니다.</p></div>
+    </aside>
   <section class="live-panel" aria-labelledby="measure-heading">
-    <h2 id="measure-heading">이번 실제 측정 · DB 연결 풀 적용</h2>
+    <h2 id="measure-heading">최근 측정 결과</h2>
     <p id="phase" class="stage" aria-live="polite">대기 중</p>
     <p id="run-metadata" class="live-note" hidden></p>
     <p id="summary" class="live-note">측정이 끝나면 구간별 결과가 표시됩니다.</p>
@@ -28,6 +32,15 @@
       <div id="success-metric"><span>전체 공지 조회 성공</span><strong id="success-value">—</strong></div>
       <div><span>평시 요청률 복귀</span><strong id="return-value">—</strong></div>
     </div>
+    <section id="pair" hidden>
+      <h3>100명 구간 비교 · 목표 초당 20회</h3>
+      <div class="growth-comparisons">
+        <article class="comparison-panel"><h3>앱 처리시간 p95</h3><dl id="app-pair"></dl></article>
+        <article class="comparison-panel"><h3>신규 DB 세션</h3><dl id="db-pair"></dl></article>
+      </div>
+      <p id="pair-result"></p>
+      <p class="live-note">DB 세션에는 상태 확인과 측정용 연결도 포함됩니다. 초당 40회 구간은 적용 후에만 추가로 측정합니다.</p>
+    </section>
     <figure id="load-chart" class="load-chart" hidden>
       <figcaption id="load-chart-caption">측정 구간</figcaption>
       <ol id="load-bars"></ol>
@@ -36,7 +49,7 @@
       <summary>구간별 응답시간과 DB·CPU 수치</summary>
       <div class="growth-scroll" role="region" aria-label="이번 측정 결과 표" tabindex="0">
       <table class="growth-table">
-        <thead><tr><th scope="col">구간</th><th scope="col">실제 요청/초</th><th scope="col">조회 성공</th><th scope="col">요청 p95</th><th scope="col">앱 p95</th><th scope="col">신규 DB 세션</th><th scope="col">VM CPU 최고</th></tr></thead>
+        <thead><tr><th scope="col">구간</th><th scope="col">가상 관람객</th><th scope="col">실제 요청/초</th><th scope="col">조회 성공</th><th scope="col">요청 p95</th><th scope="col">앱 p95</th><th scope="col">신규 DB 세션</th><th scope="col">VM CPU 최고</th></tr></thead>
         <tbody id="measurements"></tbody>
       </table>
       </div>
@@ -63,7 +76,7 @@
       <p><a id="evidence-download" hidden>마스킹된 전체 표본 JSON 내려받기</a></p>
     </details>
   </section>
-  <section class="live-panel trial-panel" aria-labelledby="reference-heading">
+  <details class="live-panel trial-panel" aria-labelledby="reference-heading"><summary>이전 실험 참고 · 12월 2일 기본 VM</summary>
     <h2 id="reference-heading">기존 10배 실험의 개선 전후 · 목표 초당 20회</h2>
     <div class="growth-comparisons">
       <article class="comparison-panel">
@@ -86,7 +99,7 @@
       </article>
     </div>
     <p class="live-note">12월 2일에 개선 전후를 각각 두 번 측정한 범위입니다. 막대 길이는 범위의 최댓값을 나타냅니다.</p>
-  </section>
+  </details>
 </main>
 </body>
 </html>

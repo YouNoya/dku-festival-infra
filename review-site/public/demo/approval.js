@@ -14,7 +14,7 @@ const phaseLabels = {
   expired: "시험 종료 · 승인 시간 만료",
 };
 const formatTime = new Intl.DateTimeFormat("ko-KR", {
-  timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+  timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
 });
 let current;
 let sending = false;

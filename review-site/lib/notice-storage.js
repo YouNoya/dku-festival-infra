@@ -6,7 +6,10 @@ async function readNotices() {
   const { get } = require("@vercel/blob");
   const result = await get(PATHNAME, { access: "private", useCache: false });
   if (result?.statusCode !== 200 || !result.stream) throw new Error("Notice store read failed");
-  return parseSnapshot(await new Response(result.stream).json());
+  const snapshot = parseSnapshot(await new Response(result.stream).json());
+  const uploadedAt = result.blob?.uploadedAt;
+  const publishedAt = Number.isFinite(uploadedAt?.getTime()) ? uploadedAt.toISOString() : null;
+  return { ...snapshot, publishedAt };
 }
 
 async function writeNotices(snapshot) {

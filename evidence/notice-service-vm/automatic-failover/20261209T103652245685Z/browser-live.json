@@ -1,0 +1,84 @@
+{
+  "lifecycle": [
+    "preparing",
+    "ready",
+    "stopping",
+    "outage",
+    "recovering",
+    "recovered",
+    "rejoining",
+    "complete"
+  ],
+  "direct_iframe_http": [
+    200,
+    502,
+    200
+  ],
+  "public_events_observed_while_active": [
+    "preparing",
+    "ready",
+    "stopping",
+    "outage",
+    "recovering",
+    "recovered",
+    "rejoining"
+  ],
+  "public_start_blocked": true,
+  "unsigned_feed_write_blocked": true,
+  "unauthorized_operator_start_blocked": true,
+  "archived_replay_http": 200,
+  "mobile_no_horizontal_overflow": true,
+  "duplicate_start_http": 409,
+  "run_id": "c7ef03a0d24f40d7",
+  "published_timeline": [
+    {
+      "phase": "preparing",
+      "at": "2026-12-09T10:36:40.914+00:00"
+    },
+    {
+      "phase": "ready",
+      "at": "2026-12-09T10:37:16.904+00:00",
+      "http": 200,
+      "backend": "a",
+      "notice_id": 1
+    },
+    {
+      "phase": "stopping",
+      "at": "2026-12-09T10:37:28.907+00:00"
+    },
+    {
+      "phase": "outage",
+      "at": "2026-12-09T10:37:30.236+00:00",
+      "http": 502
+    },
+    {
+      "phase": "recovering",
+      "at": "2026-12-09T10:38:10.607+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 41.703
+    },
+    {
+      "phase": "recovered",
+      "at": "2026-12-09T10:38:16.284+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 43.796
+    },
+    {
+      "phase": "rejoining",
+      "at": "2026-12-09T10:38:34.286+00:00"
+    },
+    {
+      "phase": "complete",
+      "at": "2026-12-09T10:38:47.574+00:00"
+    }
+  ],
+  "public_rendered_final_status": true,
+  "public_notice_http": [
+    200,
+    200
+  ],
+  "public_notice_snapshot_unchanged": true,
+  "cloud_evidence": "evidence/notice-service-vm/automatic-failover/20261209T103652245685Z/verification.json"
+}

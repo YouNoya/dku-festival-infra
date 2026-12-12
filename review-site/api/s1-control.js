@@ -136,7 +136,8 @@ function approvalEvidence(value, now) {
 
 const GROWTH_TARGETS = [2, 5, 10, 20, 2];
 const GROWTH_TARGETS_EXTENDED = [2, 5, 10, 20, 40, 2];
-const growthTargets = profile => profile === "extended-40" ? GROWTH_TARGETS_EXTENDED : GROWTH_TARGETS;
+const FESTIVAL_PAIR = [...GROWTH_TARGETS, ...GROWTH_TARGETS_EXTENDED];
+const growthTargets = profile => profile === "festival-pair" ? FESTIVAL_PAIR : profile === "extended-40" ? GROWTH_TARGETS_EXTENDED : GROWTH_TARGETS;
 const GROWTH_SECONDS = 15;
 const GROWTH_STOPS = new Set(["health_before", "health_after", "repeated_ready_failure", "timeout_or_5xx_limit"]);
 
@@ -173,6 +174,8 @@ function growthEvidence(id, trial, phase, stages, evidence, now) {
     const started_at_utc = readTime(measurements.started_at_utc);
     if (!started_at_utc && stage.sent) return null;
     const samples = [];
+    const slots = new Set();
+    const visitors = new Set();
     const ids = new Set();
     let successes = 0;
     let matches = 0;
@@ -196,9 +199,19 @@ function growthEvidence(id, trial, phase, stages, evidence, now) {
         successes++;
         if (vm_log) matches++;
       }
-      samples.push({ started_at_utc: started, status: row.status, request_id: row.request_id,
+      const extra = {};
+      if (trial.profile === "festival-pair") {
+        if (!Number.isInteger(row.slot) || row.slot < 0 || row.slot >= stage.target * GROWTH_SECONDS
+            || slots.has(row.slot) || row.visitor !== 1 + row.slot % (5 * stage.target)
+            || (row.response_bytes !== null && (!Number.isSafeInteger(row.response_bytes) || row.response_bytes < 0))) return null;
+        slots.add(row.slot);
+        visitors.add(row.visitor);
+        Object.assign(extra, { slot: row.slot, visitor: row.visitor, response_bytes: row.response_bytes });
+      }
+      samples.push({ ...extra, started_at_utc: started, status: row.status, request_id: row.request_id,
         client_ms: row.client_ms, error: row.error, vm_log });
     }
+    if (trial.profile === "festival-pair" && visitors.size !== stage.visitors) return null;
     if (successes !== stage.ok || matches !== stage.matched) return null;
     result.push({ ...stage, started_at_utc, window_s: measurements.window_s, samples });
   }
@@ -233,6 +246,11 @@ function growthRows(rows, targets) {
       const value = row[key];
       if (value !== null && (!Number.isFinite(value) || value < 0)) return null;
       metrics[key] = value;
+    }
+    if (targets === FESTIVAL_PAIR) {
+      if (!Number.isInteger(row.visitors) || row.visitors < 0 || row.visitors > Math.min(row.sent, row.target * 5)
+          || row.pool_size !== (index < 5 ? 0 : 4) || row.notice_count !== 6) return null;
+      Object.assign(metrics, { visitors: row.visitors, pool_size: row.pool_size, notice_count: row.notice_count });
     }
     result.push({ index, target: row.target, sent: row.sent, ok: row.ok, matched: row.matched, stop: row.stop ?? null, ...metrics });
     prior = index;
@@ -379,7 +397,7 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
           break;
         }
         case "growth-stage": {
-          if (body.profile !== undefined && (body.index !== 0 || body.profile !== "extended-40")) {
+          if (body.profile !== undefined && (body.index !== 0 || !["extended-40", "festival-pair"].includes(body.profile))) {
             return respond(res, 409, { error: "profile" });
           }
           const profile = body.profile ?? growthTrial?.profile;
@@ -387,7 +405,7 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
           const last = targets.length - 1;
           if (!growthRun || body.id !== growthTrial.id || state.job.stage !== "running"
               || !Number.isInteger(body.index) || !targets[body.index]
-              || !(body.index === growthTrial.index + 1 || (growthTrial.index >= 0 && body.index === last && growthTrial.index < last))) {
+              || !(body.index === growthTrial.index + 1 || (growthTrial.index >= 0 && (body.index === last || (profile === "festival-pair" && body.index === 4)) && growthTrial.index < body.index))) {
             return respond(res, 409, { error: "stage" });
           }
           if (body.index === 0) {

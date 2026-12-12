@@ -80,30 +80,76 @@ test("trial responses are forwarded without falling back to the published notice
   assert.equal(reads, 0);
 });
 
-test("the base live route is used on the first request and never masked by published data", async () => {
+test("base route outage serves the actual posted data and direct reads resume on recovery", async () => {
   const live = { id: "b".repeat(16), host: "notice.region.lhr.life" };
-  let available = true;
+  const publishedAt = "2026-12-09T09:05:00.000Z";
+  const current = { ...announcement, id: 1000003, title: "Current notice" };
+  let status = 200;
+  let reads = 0;
   const app = createNoticesApi({
-    read: async () => { throw new Error("published data must not be read"); },
+    read: async () => {
+      reads++;
+      return { notices: [announcement], publishedAt };
+    },
     findLiveRoute: async () => live,
-    fetchLive: async (route, path) => {
-      assert.equal(route, live);
-      assert.equal(path, "/notices/1000003");
-      if (!available) throw new Error("transport offline");
-      return { status: 200, body: { id: 1000003 }, backend: null };
+    fetchLive: async () => {
+      if (status === 0) throw new Error("transport offline");
+      return { status, body: current, backend: null };
     },
   });
-  const req = { method: "GET", url: "/notices?notice_id=1000003" };
-  const first = responseStub();
-  const headers = {};
-  first.setHeader = (name, value) => { headers[name] = value; };
-  await app(req, first);
-  assert.equal(first.statusCode, 200);
-  assert.equal(headers["X-Notice-Source"], "solid-cloud-live");
-  available = false;
-  const offline = responseStub();
-  await app(req, offline);
-  assert.equal(offline.statusCode, 502);
+  const get = async (url) => {
+    const res = {
+      ...responseStub(),
+      headers: {},
+      setHeader(name, value) { this.headers[name] = value; },
+    };
+    await app({ method: "GET", url }, res);
+    return res;
+  };
+
+  assert.equal((await get("/notices?notice_id=1000003")).body.title, "Current notice");
+  assert.equal(reads, 0);
+
+  status = 0;
+  const list = await get("/notices?page=1&page_size=20");
+  assert.equal(list.statusCode, 200);
+  assert.deepEqual(list.body.items, [{ ...announcement, id: 1000003 }]);
+  assert.equal(list.headers["X-Notice-Source"], "solid-cloud-publication-fallback");
+  assert.equal(list.headers["X-Notice-Published-At"], publishedAt);
+  assert.equal(list.headers["Cache-Control"], "no-store");
+
+  status = 503;
+  const detail = await get("/notices?notice_id=1000003");
+  assert.equal(detail.statusCode, 200);
+  assert.deepEqual(detail.body, list.body.items[0]);
+  assert.equal(detail.headers["X-Notice-Source"], "solid-cloud-publication-fallback");
+
+  const unpublished = await get("/notices?notice_id=1000004");
+  assert.equal(unpublished.statusCode, 503);
+  assert.equal(unpublished.headers["X-Notice-Source"], "solid-cloud-publication-fallback");
+
+  status = 404;
+  assert.equal((await get("/notices?notice_id=1000003")).statusCode, 404);
+  assert.equal(reads, 3);
+
+  status = 200;
+  const recovered = await get("/notices?notice_id=1000003");
+  assert.equal(recovered.statusCode, 200);
+  assert.equal(recovered.body.title, "Current notice");
+  assert.equal(recovered.headers["X-Notice-Source"], "solid-cloud-live");
+  assert.equal(recovered.headers["X-Notice-Published-At"], undefined);
+  assert.equal(reads, 3);
+});
+
+test("a failed live route and unavailable publication give 503", async () => {
+  const app = createNoticesApi({
+    read: async () => { throw new Error("publication offline"); },
+    findLiveRoute: async () => ({ id: "b".repeat(16), host: "notice.region.lhr.life" }),
+    fetchLive: async () => { throw new Error("transport offline"); },
+  });
+  const res = responseStub();
+  await app({ method: "GET", url: "/notices" }, res);
+  assert.equal(res.statusCode, 503);
 });
 
 test("only the authorized and verified base live route is registered", async () => {
@@ -138,4 +184,107 @@ test("only the authorized and verified base live route is registered", async () 
   ready = true;
   assert.equal(await put(route, "Bearer " + credential), 200);
   assert.deepEqual(written, [route]);
+});
+
+test("published reads try the PostgreSQL standby before the saved publication", async () => {
+  const routes = { primary: { id: "a" }, standby: { id: "b" } };
+  const notice = { ...announcement, id: 1000003 };
+  let primaryStatus = 503;
+  let standbyStatus = 200;
+  let standbyReads = 0;
+  let savedReads = 0;
+  const app = createNoticesApi({
+    read: async () => { savedReads++; return { notices: [announcement] }; },
+    findLiveRoute: async () => routes.primary,
+    findStandbyRoute: async () => routes.standby,
+    fetchLive: async () => ({ status: primaryStatus, body: notice }),
+    fetchStandby: async (route, path) => {
+      assert.equal(route, routes.standby);
+      assert.equal(path, "/notices/1000003");
+      standbyReads++;
+      return { status: standbyStatus, body: notice };
+    },
+  });
+  async function get() {
+    const headers = {};
+    const res = { ...responseStub(), setHeader(name, value) { headers[name] = value; } };
+    await app({ method: "GET", url: "/notices?notice_id=1000003" }, res);
+    return [res.statusCode, headers["X-Notice-Source"]];
+  }
+
+  assert.deepEqual(await get(), [200, "solid-cloud-db-standby"]);
+  assert.equal(standbyReads, 1);
+  assert.equal(savedReads, 0);
+  standbyStatus = 503;
+  assert.deepEqual(await get(), [200, "solid-cloud-publication-fallback"]);
+  assert.equal(savedReads, 1);
+  standbyStatus = 404;
+  assert.deepEqual(await get(), [503, "solid-cloud-db-standby"]);
+  assert.equal(savedReads, 1);
+  primaryStatus = 404;
+  assert.deepEqual(await get(), [404, "solid-cloud-live"]);
+  assert.equal(standbyReads, 3);
+  primaryStatus = 200;
+  assert.deepEqual(await get(), [200, "solid-cloud-live"]);
+  assert.equal(standbyReads, 3);
+});
+
+test("routing overlaps independent lookups but never sends a trial to the main API", async () => {
+  let liveStarted = false;
+  let liveReads = 0;
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const handler = createNoticesApi({
+    findRelay: () => pending,
+    findLiveRoute: async () => { liveStarted = true; return {}; },
+    fetchLive: async () => { liveReads++; return null; },
+    fetchTrial: async () => ({ status: 503, body: { detail: "trial" } }),
+  });
+  const response = { ...responseStub(), headers: {}, setHeader(k,v) { this.headers[k]=v; } };
+  const done = handler({method: "GET", url: "/notices"}, response);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(liveStarted, true);
+  release({});
+  await done;
+  assert.equal(liveReads, 0);
+  assert.equal(response.statusCode, 503);
+  assert.equal(response.headers["X-Notice-Source"], "solid-cloud-trial");
+  assert.equal(response.headers["Cache-Control"], "no-store");
+  assert.match(response.headers["Server-Timing"], /trial;dur=/);
+});
+
+test("failed trial lookup cannot fall through to live, standby or snapshot", async () => {
+  let calls = 0;
+  const unexpected = async () => { calls++; return null; };
+  const handler = createNoticesApi({
+    findRelay: async () => { throw new Error("storage unavailable"); },
+    findLiveRoute: async () => ({}), fetchLive: unexpected,
+    findStandbyRoute: unexpected, read: unexpected,
+  });
+  const response = responseStub();
+  await handler({ method: "GET", url: "/notices" }, response);
+  assert.equal(response.statusCode, 503);
+  assert.equal(calls, 0);
+});
+
+test("a warm list needs a fresh matching VM confirmation, scoped to the current route", async () => {
+  const { readLive } = require("../review-site/lib/s1-relay.js");
+  const live = { id: "e".repeat(16), host: "review.lhr.life" };
+  const secret = require("node:crypto").randomBytes(32).toString("hex");
+  const path = "/notices?page=1&page_size=20";
+  const full = JSON.stringify({ items: [announcement] });
+  const reply = (status, data, match, id = live.id) => new Response(data, {
+    status, headers: { "x-trial-response": id, "x-notice-match": match || "" }
+  });
+  await readLive(live, path, secret, async () => reply(200, full));
+  const proof = async (url, { headers }) => reply(204, null, headers["X-Notice-Digest"]);
+  const ok = await readLive(live, path, secret, proof);
+  assert.deepEqual(ok.body, JSON.parse(full));
+  assert.equal(ok.transfer, "validated");
+  await assert.rejects(readLive(live, path, secret, async () => reply(204, null, "bad")));
+  await assert.rejects(readLive({ ...live, host: "other.lhr.life" }, path, secret, proof));
+  await assert.rejects(readLive(live, "/notices/1", secret, proof));
+  await assert.rejects(readLive(live, path, secret, async () => { throw new Error("down"); }));
+  const failed = await readLive(live, path, secret, async () => reply(503, "{}"));
+  assert.equal(failed.status, 503);
 });

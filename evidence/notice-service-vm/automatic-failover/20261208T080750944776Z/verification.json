@@ -1,0 +1,375 @@
+{
+  "scope": "three Solid Cloud VMs, test-only containers, no VM power actions",
+  "started_at_utc": "2026-12-08T08:07:50.944776+00:00",
+  "verified": true,
+  "stage": "complete",
+  "loopback_only_peer_tunnels": true,
+  "vms_with_healthy_etcd_before": 3,
+  "initial_roles": {
+    "a": "f",
+    "b": "t"
+  },
+  "original_notice_id": 1,
+  "pre_failure_copy_confirmed": true,
+  "samples": [
+    {
+      "elapsed_s": 1.297,
+      "status": 502,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 2.406,
+      "status": 502,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 3.578,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 4.531,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 5.531,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 6.485,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 7.485,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 8.453,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 9.406,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 10.375,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 11.36,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 12.344,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 13.391,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 14.36,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 15.36,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 16.375,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 17.36,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 18.344,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 19.328,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 20.297,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 21.266,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 22.235,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 23.25,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 24.219,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 25.172,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 26.156,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 27.063,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 28.031,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 29.047,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 30.063,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 31.047,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 32.016,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 32.969,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 33.938,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 34.906,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 35.922,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 36.875,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 37.828,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 38.844,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 39.781,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 41.266,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 42.25,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 43.344,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 44.328,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 45.375,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 46.36,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 47.375,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 48.313,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 49.297,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 50.344,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 51.297,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 52.281,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 53.313,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 54.25,
+      "status": 503,
+      "backend": null,
+      "fixture_matches": false
+    },
+    {
+      "elapsed_s": 55.25,
+      "status": 200,
+      "backend": "b",
+      "fixture_matches": true
+    },
+    {
+      "elapsed_s": 56.266,
+      "status": 200,
+      "backend": "b",
+      "fixture_matches": true
+    },
+    {
+      "elapsed_s": 57.313,
+      "status": 200,
+      "backend": "b",
+      "fixture_matches": true
+    }
+  ],
+  "stop_to_first_success_s": 55.25,
+  "stop_to_three_successes_s": 57.313,
+  "after_listing": [
+    200,
+    "b"
+  ],
+  "after_festival": [
+    200,
+    "b"
+  ],
+  "new_notice_id": 34,
+  "final_roles": {
+    "a": "t",
+    "b": "f"
+  },
+  "post_switch_data_replicated": true,
+  "isolated_trial_removed": true
+}

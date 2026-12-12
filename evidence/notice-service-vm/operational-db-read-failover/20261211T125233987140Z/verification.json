@@ -1,0 +1,108 @@
+{
+  "scope": "Default public Vercel route and basic service PostgreSQL; fault affects the base DB container only",
+  "independent_primary_restore_delay_s": 45,
+  "rounds": [
+    {
+      "phase": "before",
+      "started_at_utc": "2026-12-11T12:52:37.210+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "completed_at_utc": "2026-12-11T12:52:38.578+00:00",
+        "client_ms": 1375.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "completed_at_utc": "2026-12-11T12:52:39.860+00:00",
+        "client_ms": 1281.0
+      },
+      "list_matches": true,
+      "detail_matches": true
+    },
+    {
+      "phase": "during",
+      "started_at_utc": "2026-12-11T12:52:44.081+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-db-standby",
+        "completed_at_utc": "2026-12-11T12:52:48.415+00:00",
+        "client_ms": 4343.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-db-standby",
+        "completed_at_utc": "2026-12-11T12:52:48.251+00:00",
+        "client_ms": 4171.0
+      },
+      "list_matches": true,
+      "detail_matches": true
+    },
+    {
+      "phase": "during",
+      "started_at_utc": "2026-12-11T12:52:48.418+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-db-standby",
+        "completed_at_utc": "2026-12-11T12:52:52.830+00:00",
+        "client_ms": 4407.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-db-standby",
+        "completed_at_utc": "2026-12-11T12:52:52.342+00:00",
+        "client_ms": 3922.0
+      },
+      "list_matches": true,
+      "detail_matches": true
+    },
+    {
+      "phase": "after",
+      "started_at_utc": "2026-12-11T12:52:57.047+00:00",
+      "list": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "completed_at_utc": "2026-12-11T12:52:57.970+00:00",
+        "client_ms": 922.0
+      },
+      "detail": {
+        "status": 200,
+        "source": "solid-cloud-live",
+        "completed_at_utc": "2026-12-11T12:52:58.164+00:00",
+        "client_ms": 1110.0
+      },
+      "list_matches": true,
+      "detail_matches": true
+    }
+  ],
+  "passed": true,
+  "public_trial_slots_before": [
+    4,
+    5,
+    5
+  ],
+  "public_notice_count": 6,
+  "standby_streaming_before": true,
+  "independent_restore_timer_active": true,
+  "stop_requested_at_utc": "2026-12-11T12:52:40.259+00:00",
+  "stop_confirmed_at_utc": "2026-12-11T12:52:41.078+00:00",
+  "primary_during": [
+    "exited",
+    "200",
+    "503"
+  ],
+  "standby_in_recovery_during": true,
+  "primary_restart_sent_at_utc": "2026-12-11T12:52:55.977+00:00",
+  "standby_streaming_after": true,
+  "primary_after": [
+    "running",
+    "200",
+    "200"
+  ],
+  "restore_timer_cleaned": true,
+  "public_trial_slots_after": [
+    4,
+    5,
+    5
+  ]
+}

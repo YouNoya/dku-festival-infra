@@ -203,7 +203,7 @@ VM에서 새 제안을 명시적으로 승인했다. 검증기 첫 503 이후 �
 
 현재 VM의 API는 v0.2.0과 Psycopg 최대 연결 4개를 사용한다. 2026-12-02 20:02:19 KST에 API만 교체했으며 DB 컨테이너·볼륨과 Terraform 자원은 유지했다. 원격 공지 등록·조회, 상태 확인과 정상 감시를 검증했다. 로컬에서는 DB 중단 후 API 회복을 포함한 통합 시험 7개를 다시 통과했다. PC 지연의 범위는 겹치며 시험은 성장 구간당 15초다. 현재 요금은 미확인이고 실험으로 인한 추가 자원 할당은 없다. [S2 시나리오 및 재현 명령](../scenarios/S2-growth.md)
 
-2026-12-08 KST 17:20 촬영용 `--demo` 옵션으로 개선 후 실측을 한 회 확인했다. 실제 19.99 RPS 구간에서 조회 300/300건이 성공했고, 서버 p95 10.05ms, 촬영 PC p95 144.64ms, 신규 DB 연결 11건을 한글 콘솔에 표시했다. 정상 반환을 집계하는 원시 JSON 필드는 이전 실측과 동일하다. [촬영용 실행 방법](RUNBOOK.md#s2-영상-촬영용-한글-콘솔) · 이번 측정 원본
+2026-12-08 KST 17:20 촬영용 `--demo` 옵션으로 개선 후 실측을 한 회 확인했다. 실제 19.99 RPS 구간에서 조회 300/300건이 성공했고, 서버 p95 10.05ms, 촬영 PC p95 144.64ms, 신규 DB 연결 11건을 한글 콘솔에 표시했다. 정상 반환을 집계하는 원시 JSON 필드는 이전 실측과 동일하다. [촬영용 실행 방법](RUNBOOK.md#s2-영상-촬영용-한글-콘솔) · [이번 측정 원본](../evidence/notice-service-vm/s2-growth/after/20261208T082040011000Z/measurement.json)
 
 ## Solid Cloud API VM 장애 전환
 
@@ -361,7 +361,7 @@ Patroni와 etcd를 사용한 격리 시험에서 자동 승격을 실측했다. 
 
 ### Solid Cloud 공개 공지 자동 반영
 
-기본 서비스 VM에서 `[공개]` 제목이 붙은 공지를 조회해 약 1분마다 인증된 HTTPS로 비공개 Vercel Blob에 전송하는 타이머를 가동했다. 기존 공개 주소의 등록 요청은 405, 인증 없는 동기화 요청은 401이었다. 가상 공지 등록 후 명령을 추가로 실행하지 않았으며, Solid Cloud HTTP 201 응답 뒤 15.61초에 공개 상세를 처음 확인했다. 공개 목록의 3건이 4건으로 늘었고, 공개 표시 제거와 내용 일치를 확인했다. 등록·반영 원본 · [등록 안내](RUNBOOK.md#solid-cloud-공지의-공개-화면-자동-반영)
+기본 서비스 VM에서 `[공개]` 제목이 붙은 공지를 조회해 약 1분마다 인증된 HTTPS로 비공개 Vercel Blob에 전송하는 타이머를 가동했다. 기존 공개 주소의 등록 요청은 405, 인증 없는 동기화 요청은 401이었다. 가상 공지 등록 후 명령을 추가로 실행하지 않았으며, Solid Cloud HTTP 201 응답 뒤 15.61초에 공개 상세를 처음 확인했다. 공개 목록의 3건이 4건으로 늘었고, 공개 표시 제거와 내용 일치를 확인했다. [등록·반영 원본](../evidence/notice-service-vm/review-publication/20261209T101210817968Z/verification.json) · [등록 안내](RUNBOOK.md#solid-cloud-공지의-공개-화면-자동-반영)
 
 ## 한계와 다음 단계
 
@@ -383,7 +383,7 @@ S1의 v0.2.0 승인 복구는 LangGraph 도입 전 비교 기준으로 확보했
 
 ## 외부 소프트웨어와 라이선스
 
-[THIRD_PARTY.md](../THIRD_PARTY.md)에 사용한 외부 구성요소 30개의 버전 근거, 라이선스, 공식 출처와 제출 시 조치를 정리했다. 설치 패치나 이미지의 다이제스트를 확인하지 못한 항목도 표시했다. 소스 중심의 제출 범위에서 외부 실행 파일·wheel·가상환경·Provider 캐시·이미지가 최종 ZIP에 들어가지 않는지 확인하는 작업이 남아 있다.
+[THIRD_PARTY.md](../THIRD_PARTY.md)에 당시 확인한 외부 구성요소의 버전 근거, 라이선스, 공식 출처와 제출 시 조치를 정리했다. 설치 패치나 이미지의 다이제스트를 확인하지 못한 항목도 표시했다. 소스 중심의 제출 범위에서 외부 실행 파일·wheel·가상환경·Provider 캐시·이미지가 최종 ZIP에 들어가지 않는지 확인하는 작업이 남아 있다.
 
 ## 공개 실시간 자동 전환 시연
 
@@ -391,21 +391,21 @@ S1의 v0.2.0 승인 복구는 LangGraph 도입 전 비교 기준으로 확보했
 
 평가자용 Vercel 화면에서 시험 도중 장애와 회복이 갱신됐다. 공개 축제 공지 목록은 시험 전후 HTTP 200을 반환했고 응답 데이터가 일치했다. 중단 전 VM 복구 타이머의 대기를 확인했고, PostgreSQL 대기 노드의 자동 승격, 새 공지 쓰기, 기존 주 노드의 대기 노드 재합류, 임시 자원 정리를 확인했다. 이 회차는 Patroni 기반 전환을 검증했으며 LangGraph 승인 복구 실측은 별도로 제공한다.
 
-[운영자 시작 및 시연 순서](RUNBOOK.md#vercel에서-버튼으로-실시간-장애-전환-시연) · [평가자용 실시간 관측](https://dku-festival-review-2026.vercel.app/demo/live.html) · Chrome 검증 원본 · Solid Cloud 검증 원본
+[운영자 시작 및 시연 순서](RUNBOOK.md#vercel에서-버튼으로-실시간-장애-전환-시연) · [평가자용 실시간 관측](https://dku-festival-review-2026.vercel.app/demo/live.html) · [Chrome 검증 원본](../evidence/notice-service-vm/automatic-failover/20261209T103652245685Z/browser-live.json) · [Solid Cloud 검증 원본](../evidence/notice-service-vm/automatic-failover/20261209T103652245685Z/verification.json)
 
 ## Vercel에서 직접 실행하는 자동 전환 시연
 
 2026-12-09 KST에 Vercel 실행 링크를 열고 Chrome에서 시작 버튼을 눌렀다. Vercel은 요청을 202로 접수했고, 실행 링크 재사용은 409, 실행 링크 없는 요청은 401을 반환했다. Chrome은 공개 Vercel 주소만 사용했다. 시험은 Solid Cloud의 기존 격리 VM들이 수행했고, Vercel 화면에 공지 조회 HTTP 200 → 502 → 200이 표시됐다. 주 노드 중단 요청부터 첫 200까지 47.975초, 연속 세 번 정상 조회까지 49.240초였다. VM 측 보조 복구 타이머, 시험 자원 정리와 공개 축제 공지 데이터 유지도 확인했다.
 
-[재현 순서](RUNBOOK.md#vercel에서-버튼으로-실시간-장애-전환-시연) · 브라우저 검증 · Solid Cloud 검증
+[재현 순서](RUNBOOK.md#vercel에서-버튼으로-실시간-장애-전환-시연) · [브라우저 검증](../evidence/notice-service-vm/hosted-failover/20261209T105242926947Z/browser.json) · [Solid Cloud 검증](../evidence/notice-service-vm/hosted-failover/20261209T105242926947Z/verification.json)
 
-일반 Vercel 주소의 **시험 시작하기** 버튼으로 준비된 공개 회차를 한 번 실행할 수 있다. Chrome에서 실행 링크 없이 요청이 접수되고 시험 공지 조회가 HTTP 200 → 502 → 200으로 바뀌었다. 중단 요청부터 연속 세 번 정상 조회까지 45.049초였다. 같은 회차의 후속 실행은 HTTP 409로 차단됐다. 시험 자원 정리를 확인한 뒤 다음 공개 회차를 준비했다. 브라우저 검증 · Solid Cloud 실측
+일반 Vercel 주소의 **시험 시작하기** 버튼으로 준비된 공개 회차를 한 번 실행할 수 있다. Chrome에서 실행 링크 없이 요청이 접수되고 시험 공지 조회가 HTTP 200 → 502 → 200으로 바뀌었다. 중단 요청부터 연속 세 번 정상 조회까지 45.049초였다. 같은 회차의 후속 실행은 HTTP 409로 차단됐다. 시험 자원 정리를 확인한 뒤 다음 공개 회차를 준비했다. [브라우저 검증](../evidence/notice-service-vm/public-s1-button/20261209T112025987595Z/browser.json) · [Solid Cloud 실측](../evidence/notice-service-vm/public-s1-button/20261209T112025987595Z/verification.json)
 
 ## 축제 공지 화면에 Solid Cloud 게시 데이터만 표시
 
 2026-12-09 KST에 기존 예시 축제 공지 세 건을 기본 서비스 PostgreSQL에 `[공개]` 시연 공지로 등록했다. 기존 게시 타이머가 별도 호출 없이 세 건을 전송했다. Vercel 배포 묶음의 고정 공지를 제거했고 공개 목록·상세는 게시 저장소를 조회한다. 과제용 가상 공지 4건의 제목·본문·등록 시각을 DB와 대조했다. Chrome의 데스크톱과 모바일 화면에서 상세를 열었고 공개 등록 요청은 HTTP 405였다. 첫 화면은 공지 조회와 실시간 장애 전환을 주요 메뉴로 안내하며 LangGraph 승인 복구 기록 링크도 제공한다.
 
-[공개 축제 공지](https://dku-festival-review-2026.vercel.app/festival) · 자동 게시 검증 · 브라우저 검증
+[공개 축제 공지](https://dku-festival-review-2026.vercel.app/festival) · [자동 게시 검증](../evidence/notice-service-vm/review-festival-source/20261209T110222908777Z/publication.json) · [브라우저 검증](../evidence/notice-service-vm/review-festival-source/20261209T110222908777Z/browser-verification.json)
 
 ## 공개 축제 화면의 실제 조회 장애·회복
 
@@ -413,7 +413,7 @@ S1의 v0.2.0 승인 복구는 LangGraph 도입 전 비교 기준으로 확보했
 
 시험에 쓰는 HTTPS 연결과 사전 조회에서 실제 200을 확인한 뒤 장애를 시작한다. 초기 연결 준비에 실패한 시도는 주 노드를 중단하기 전에 끝났다. 완료한 시험에서는 임시 자원을 정리하고 공개 공지 조회를 기존 게시 경로로 되돌렸다. 평가자용 공개 시작을 두 번 준비했고 한 번에 하나만 접수하도록 확인했다.
 
-브라우저 조회 기록 · Solid Cloud 원시 기록 · [시연 안내](RUNBOOK.md#vercel에서-버튼으로-실시간-장애-전환-시연)
+[브라우저 조회 기록](../evidence/notice-service-vm/real-festival-http/20261209T114527924554Z/browser.json) · [Solid Cloud 원시 기록](../evidence/notice-service-vm/real-festival-http/20261209T114527924554Z/verification.json) · [시연 안내](RUNBOOK.md#vercel에서-버튼으로-실시간-장애-전환-시연)
 
 ## 첫 공지 조회부터 기본 Solid Cloud API 연결
 
@@ -421,7 +421,7 @@ S1의 v0.2.0 승인 복구는 LangGraph 도입 전 비교 기준으로 확보했
 
 기본 VM의 읽기 전용 서비스는 호스트키를 고정한 localhost.run 연결로 공개 표시가 붙은 공지만 전달한다. 초기 Quick Tunnel 연결은 외부 429 제한으로 정상 경로에 등록되지 않아 대체 연결로 변경했다. 공개 주소는 Vercel을 사용하고, 시연 중에는 격리 시험 API로 조회가 전환된다. 시험 실행기가 평시 직접 조회에서 같은 공지 묶음을 읽는 것과 평가자용 실행 두 건이 대기 중인 것을 확인했다. 이번 회차의 브라우저 검증은 평시 조회를 대상으로 수행했다.
 
-브라우저 검증 · 실제 시험 중 브라우저 검증
+[브라우저 검증](../evidence/notice-service-vm/always-live-festival/20261209T121517178263Z/browser.json) · [실제 시험 중 브라우저 검증](../evidence/notice-service-vm/real-festival-http/20261209T114527924554Z/browser.json)
 
 ## 시험 준비 실패 시 회차 유지
 
@@ -429,43 +429,43 @@ S1의 v0.2.0 승인 복구는 LangGraph 도입 전 비교 기준으로 확보했
 
 시험 연결도 호스트키를 확인한 localhost.run으로 변경했다. 준비 중에는 공개 회차를 예약하고, 외부 조회에서 실제 정상 응답을 확인한 뒤 중단 요청을 발행하는 시점에 회차 하나를 차감한다. 준비 실패는 별도 상태로 표시하며 회차를 유지한다.
 
-외부 Chrome에서 시험 공지가 HTTP 200 → 502·503 → 200으로 바뀌고 다른 API가 같은 상세를 반환했다. 준비 중 두 회차 유지, 중단 요청 뒤 한 회차 차감, 종료 후 기본 Solid Cloud API 복귀를 확인했다. 종료 후 두 회차를 다시 준비했다. 브라우저 검증 · Solid Cloud 검증
+외부 Chrome에서 시험 공지가 HTTP 200 → 502·503 → 200으로 바뀌고 다른 API가 같은 상세를 반환했다. 준비 중 두 회차 유지, 중단 요청 뒤 한 회차 차감, 종료 후 기본 Solid Cloud API 복귀를 확인했다. 종료 후 두 회차를 다시 준비했다. [브라우저 검증](../evidence/notice-service-vm/base-live-and-failover/20261209T122713910785Z/browser.json) · [Solid Cloud 검증](../evidence/notice-service-vm/base-live-and-failover/20261209T122713910785Z/verification.json)
 
 ## Vercel 운영자 공지 작성
 
 2026-12-09 21:44 KST에 Vercel 공개 주소를 Chrome으로 열어 운영자 초대로 가상의 긴급 공지 한 건을 등록했다. 등록은 HTTP 201, 별도 방문자 브라우저의 목록·상세는 HTTP 200이었다. Solid Cloud 기본 API에서 동일한 공지의 필드를 대조했다. 같은 제출을 재시도했을 때 같은 공개 ID를 반환했고 목록에 해당 공지는 한 건이었다.
 
-초대 없는 등록은 HTTP 401, 공개 `/notices` 등록은 HTTP 405, 유효한 초대로 보낸 잘못된 입력은 HTTP 400이었다. 로컬 Node 테스트 10건과 Python 테스트 3건이 통과했다. 등록 검증 전후 격리 시험 상태는 `ready`였다. [재현 방법](RUNBOOK.md#vercel-운영자-공지-작성) · 브라우저 검증
+초대 없는 등록은 HTTP 401, 공개 `/notices` 등록은 HTTP 405, 유효한 초대로 보낸 잘못된 입력은 HTTP 400이었다. 로컬 Node 테스트 10건과 Python 테스트 3건이 통과했다. 등록 검증 전후 격리 시험 상태는 `ready`였다. [재현 방법](RUNBOOK.md#vercel-운영자-공지-작성) · [브라우저 검증](../evidence/notice-service-vm/festival-admin/20261209T124425084402Z/browser.json)
 
-Vercel 공개 공지의 상단에 **공지 등록** 버튼을 추가했다. 2026-12-09 21:49 KST에 공개 페이지에서 버튼을 눌러 초대 링크를 입력하고 시연용 공지 한 건을 실제 등록했다. 등록 HTTP 201, 별도 모바일 브라우저의 공개 목록·상세 HTTP 200, Solid Cloud 원본 일치를 확인했다. 공개 버튼을 통한 등록 검증
+Vercel 공개 공지의 상단에 **공지 등록** 버튼을 추가했다. 2026-12-09 21:49 KST에 공개 페이지에서 버튼을 눌러 초대 링크를 입력하고 시연용 공지 한 건을 실제 등록했다. 등록 HTTP 201, 별도 모바일 브라우저의 공개 목록·상세 HTTP 200, Solid Cloud 원본 일치를 확인했다. [공개 버튼을 통한 등록 검증](../evidence/notice-service-vm/festival-admin/20261209T124955831690Z/board-button.json)
 
 ## Vercel 단일 관리자 로그인
 
-2026-12-10 16:49 KST에 공개 주소의 관리자 접근을 Chrome에서 검증했다. 일반 방문자에게 등록 버튼이 숨겨졌고 직접 등록 요청과 기존 초대 인증은 HTTP 401이었다. 관리자 로그인과 새로고침 후 세션 유지, 공개 화면의 등록 버튼, 로그아웃 후 접근 차단을 확인했다. 기존 공지의 등록 요청을 재시도해 같은 ID와 HTTP 201을 확인했고 공개 목록은 동일했다. Node 테스트 11건과 Python 테스트 3건도 통과했다. 관리자 전용 접근 실측
+2026-12-10 16:49 KST에 공개 주소의 관리자 접근을 Chrome에서 검증했다. 일반 방문자에게 등록 버튼이 숨겨졌고 직접 등록 요청과 기존 초대 인증은 HTTP 401이었다. 관리자 로그인과 새로고침 후 세션 유지, 공개 화면의 등록 버튼, 로그아웃 후 접근 차단을 확인했다. 기존 공지의 등록 요청을 재시도해 같은 ID와 HTTP 201을 확인했고 공개 목록은 동일했다. Node 테스트 11건과 Python 테스트 3건도 통과했다. [관리자 전용 접근 실측](../evidence/notice-service-vm/festival-admin/20261210T074915436814Z/owner-access.json)
 
 ## 채점 기간 공개 장애 전환 대기
 
-Solid Cloud 격리 환경의 실행기를 2026-12-31 23:59:59 KST까지 대기하도록 활성화했다. 공개 회차는 5개이며 한 번에 한 회차만 실행된다. 버튼이 눌릴 때 Vercel에서 활성 연결로 시작 신호를 전달한다. 2026-12-10 19:19 KST에 초대 링크 없이 Chrome에서 버튼을 눌러 HTTP 202, 실제 장애 HTTP 502와 회복 HTTP 200, 재합류 및 완료를 확인했다. 회차는 5에서 4로 한 번 차감됐고, 완료 후 기본 공지 목록이 기존과 일치했다. 검증 후 남은 회차를 5로 채우고 모바일 브라우저에서 버튼 활성화와 5회 표시를 확인했다. 브라우저 검증
+Solid Cloud 격리 환경의 실행기를 2026-12-31 23:59:59 KST까지 대기하도록 활성화했다. 공개 회차는 5개이며 한 번에 한 회차만 실행된다. 버튼이 눌릴 때 Vercel에서 활성 연결로 시작 신호를 전달한다. 2026-12-10 19:19 KST에 초대 링크 없이 Chrome에서 버튼을 눌러 HTTP 202, 실제 장애 HTTP 502와 회복 HTTP 200, 재합류 및 완료를 확인했다. 회차는 5에서 4로 한 번 차감됐고, 완료 후 기본 공지 목록이 기존과 일치했다. 검증 후 남은 회차를 5로 채우고 모바일 브라우저에서 버튼 활성화와 5회 표시를 확인했다. [브라우저 검증](../evidence/notice-service-vm/assessment-window/20261210T101927739981Z/browser.json)
 
 ## Vercel S1 공개 승인 복구
 
 2026-12-10 KST에 공개 모바일 Chrome에서 S1을 시작해 격리 PostgreSQL 중단, 앱 생존 200, 준비 상태와 목록 각각 연속 503 세 건, 세 경로의 요청 로그 대조를 확인했다. 시작 브라우저만 승인할 수 있었고 별도 브라우저의 요청은 HTTP 403이었다. 승인 후 LangGraph가 DB 시작을 한 번 실행했으며 목록과 검증용 상세가 HTTP 200으로 돌아왔다. 회차별 볼륨·네트워크 정리 및 기본 공개 공지 목록 일치를 확인했다.
 
-초기 준비 시도에서 컨테이너 파일 접근 권한과 초기화 순서를 보완했다. 한 차례 DB 중단 뒤 직렬 요청으로 기존 판정 기준 안에 연속 표본이 모이지 않아 세 경로를 병렬로 관측하도록 개선했다. 모든 실패 시도에서 격리 자원을 정리했다. 최신 온라인 검증과 기존 기본 VM S1 실측은 별도로 보존한다. 브라우저 실측
+초기 준비 시도에서 컨테이너 파일 접근 권한과 초기화 순서를 보완했다. 한 차례 DB 중단 뒤 직렬 요청으로 기존 판정 기준 안에 연속 표본이 모이지 않아 세 경로를 병렬로 관측하도록 개선했다. 모든 실패 시도에서 격리 자원을 정리했다. 최신 온라인 검증과 기존 기본 VM S1 실측은 별도로 보존한다. [브라우저 실측](../evidence/notice-service-vm/hosted-approval/20261210T105058057488Z/browser.json)
 
 ## Vercel S2 공개 부하 시험
 
 2026-12-10 KST에 공개 모바일 Chrome에서 시작 버튼을 눌러 15초씩 다섯 구간을 실제 실행했다. 전체 목록 조회 585/585건이 성공했다. 초당 20회에서 300/300건 성공, 같은 요청 로그 300건 일치, 앱 p95 4.587ms, 신규 DB 세션 8건이었다. 마지막 초당 2회 복귀 및 격리 자원 정리를 확인했다. 기본 공개 목록은 시험 전후 일치했다. 검증 이후 S1과 S2의 남은 공개 회차는 각각 다섯 회다.
 
-배포 초기 상태 저장에서 Vercel Blob의 ETag 불일치가 발생했다. 압축하지 않은 표현을 읽도록 바꾼 뒤 조건부 갱신과 실제 시작이 정상 동작했다. 공개 브라우저 검증 · 서버 원시 측정
+배포 초기 상태 저장에서 Vercel Blob의 ETag 불일치가 발생했다. 압축하지 않은 표현을 읽도록 바꾼 뒤 조건부 갱신과 실제 시작이 정상 동작했다. [공개 브라우저 검증](../evidence/notice-service-vm/hosted-growth/20261210T110425932827Z/browser.json) · [서버 원시 측정](../evidence/notice-service-vm/hosted-growth/20261210T110425932827Z/measurement.json)
 
 ## 평가자용 S1·S2 결과 화면
 
-2026-12-10 KST에 공개 Vercel 페이지를 데스크톱 1160px과 모바일 390px에서 확인했다. S1에는 완료 회차의 503과 200, 승인 후 시작 건수를 나란히 표시한다. S2에는 실제 구간별 요청률과 성공 건수, 별도 저장된 연결 풀 적용 전후를 그래프로 표시한다. 공개 응답에서 S1 시작 1회, S2 최고 초당 20회와 585/585건을 대조했다. S1 화면 · S2 화면 · 검증 결과
+2026-12-10 KST에 공개 Vercel 페이지를 데스크톱 1160px과 모바일 390px에서 확인했다. S1에는 완료 회차의 503과 200, 승인 후 시작 건수를 나란히 표시한다. S2에는 실제 구간별 요청률과 성공 건수, 별도 저장된 연결 풀 적용 전후를 그래프로 표시한다. 공개 응답에서 S1 시작 1회, S2 최고 초당 20회와 585/585건을 대조했다. [S1 화면](../evidence/notice-service-vm/review-results-ui/20261210T112515948182Z/approval.png) · [S2 화면](../evidence/notice-service-vm/review-results-ui/20261210T112515948182Z/growth.png) · [검증 결과](../evidence/notice-service-vm/review-results-ui/20261210T112515948182Z/verification.json)
 
 ## Vercel 공개 S2 회차별 증빙
 
-2026-12-11 15:50 KST에 비로그인 Chrome 모바일 폭 390px에서 공개 S2를 시작해 완료, 대표 요청 ID 대조, 같은 회차의 JSON 다운로드를 확인했다. 전체 585건이 HTTP 200이며 요청 ID와 VM 로그가 585건 일치했다. 초당 20회 구간은 300건 모두 성공·로그 일치였다. Solid Cloud 게이트웨이에 남은 원시 기록을 다운로드와 대조하고 다섯 구간의 앱 p95를 재계산했다. 관측 중과 종료 후 기본 공개 목록이 같았고 격리 시험 자원을 정리했다. 공개 S2 회차를 5회로 보충했다. 검증 결과 · 마스킹한 JSON · 모바일 화면
+2026-12-11 15:50 KST에 비로그인 Chrome 모바일 폭 390px에서 공개 S2를 시작해 완료, 대표 요청 ID 대조, 같은 회차의 JSON 다운로드를 확인했다. 전체 585건이 HTTP 200이며 요청 ID와 VM 로그가 585건 일치했다. 초당 20회 구간은 300건 모두 성공·로그 일치였다. Solid Cloud 게이트웨이에 남은 원시 기록을 다운로드와 대조하고 다섯 구간의 앱 p95를 재계산했다. 관측 중과 종료 후 기본 공개 목록이 같았고 격리 시험 자원을 정리했다. 공개 S2 회차를 5회로 보충했다. [검증 결과](../evidence/notice-service-vm/s2-public-evidence/20261211T065024364076Z/verification.json) · [마스킹한 JSON](../evidence/notice-service-vm/s2-public-evidence/20261211T065024364076Z/public-evidence.json) · [모바일 화면](../evidence/notice-service-vm/s2-public-evidence/20261211T065024364076Z/mobile.png)
 
 ## Vercel 공개 S2의 40회/초 확장 구간
 
@@ -475,7 +475,39 @@ Solid Cloud 격리 환경의 실행기를 2026-12-31 23:59:59 KST까지 대기�
 
 Vercel 재생 주소에서 공개 S1의 최신 회차를 직접 읽고 시험 중 같은 탭을 자동 갱신한다. 감지·제안 시간은 격리 VM 관측, 승인은 Vercel 접수, DB 시작과 회복은 격리 실행기의 완료 기록을 사용한다. 이전 완료 회차에서 누락된 시작·검증 시각은 SQLite 원본과 실행 ID를 대조해 보완했다. 12월 4일 자료는 별도 보관본과 로컬 재생 경로에서 유지한다.
 
-2026-12-10 20:36 KST에 별도 모바일 관측 탭을 열어 둔 채 공개 S1 시험을 실행했다. 페이지 이동 없이 새 회차의 목록 HTTP 503과 승인 대기, 승인 후 HTTP 200을 확인했다. 첫 관측 503부터 기존 공지 회복 확인까지 15.540초였다. DB 시작 1회, 중복 재개 추가 시작 0회였다. 재생 버튼도 같은 최신 회차를 사용했다. 브라우저 검증
+2026-12-10 20:36 KST에 별도 모바일 관측 탭을 열어 둔 채 공개 S1 시험을 실행했다. 페이지 이동 없이 새 회차의 목록 HTTP 503과 승인 대기, 승인 후 HTTP 200을 확인했다. 첫 관측 503부터 기존 공지 회복 확인까지 15.540초였다. DB 시작 1회, 중복 재개 추가 시작 0회였다. 재생 버튼도 같은 최신 회차를 사용했다. [브라우저 검증](../evidence/notice-service-vm/latest-s1-timeline/20261210T113553117757Z/verification.json)
+
+## GitHub Actions Terraform 검사
+
+비공개 GitHub 저장소의 Ubuntu 실행기에서 네 Terraform 구성의 포맷, 읽기 전용 초기화, 구성 검증, TFLint가 통과했다. 첫 실행의 CloudStack Provider 잠금 파일에 Linux 체크섬을 보완했다. GitHub 업로드 사본만 별도로 만들고 시크릿 파일을 제외했으며 Gitleaks로 스테이징과 커밋 이력을 검사했다. [검증 기록](../evidence/submission/captures/20261211/ci-verification.json)
+
+## 공개 접속 경로 우회 검증
+
+2026-12-11 21:36 KST에 Vercel의 기존 공개 주소에 자동 우회를 적용했다. 기본 Solid Cloud VM의 `notice-festival-live.service`만 일시 정지하고, VM 측 해제 타이머를 사전 확인했다. 정지 동안 VM 내부의 live와 ready는 모두 HTTP 200이었다. 공개 주소의 목록과 기존 공지 상세는 정지 전·중·해제 후 각각 HTTP 200이었다. 응답 출처는 `solid-cloud-live` → `solid-cloud-publication-fallback` → `solid-cloud-live`였다. 목록 6건과 대표 상세의 ID·제목·본문·등록 시각이 기준 응답과 일치했다.
+
+정지 중 공개 응답시간은 목록 3.187초, 상세 2.453초였다. 두 경로의 단일 요청 실측이다. 17개 로컬 검사로 저장본이 없을 때 503, 원본 404 보존, 격리 시험의 오류 전달을 확인했다. 독립 해제 타이머를 정리했고 평가용 회차 수는 전후 동일했다. 저장본은 마지막 게시 시점까지의 조회를 제공한다. 최신 쓰기와 Vercel 자체 장애는 이 검증 범위 밖이다. [공개 경로 실측](../evidence/notice-service-vm/public-read-fallback/20261211T123610922981Z/verification.json)
+
+## 기본 서비스 PostgreSQL 읽기 자동 전환
+
+2026-12-11 KST에 기본 DB에서 별도 Solid Cloud VM의 읽기 전용 PostgreSQL로 비동기 WAL 복제를 연결했다. 평시 Vercel은 기본 API에서 읽고, 기본 API 접속 실패나 5xx에는 대기 DB의 공개 조회 경로를 사용한다. 대기 경로도 사용할 수 없으면 Vercel 저장본을 사용한다. 관리자 등록은 기본 DB를 사용한다. 추가 VM 없이 별도 컨테이너와 볼륨을 사용했으며 DB 포트는 루프백에 묶었다.
+
+21:52 KST에 기본 DB 컨테이너가 종료된 동안 VM 내부의 live 200과 ready 503을 확인했다. 공개 URL에서 목록·상세를 두 번씩 조회해 모두 HTTP 200이었다. 네 응답의 출처는 대기 DB였으며 목록 6건과 대표 상세의 ID·제목·본문·등록 시각이 일치했다. DB 복구 후 목록·상세는 원본에서 200을 반환했고 WAL 스트리밍을 재개했다. 독립 복구 타이머를 사전 확인하고 종료 후 정리했다. [운영 실측](../evidence/notice-service-vm/operational-db-read-failover/20261211T125233987140Z/verification.json)
+
+첫 회차는 대기 조회에는 성공했지만 원본 복구 후 systemd 소켓의 재활성화 제한에 걸려 WAL 스트리밍이 돌아오지 않았다. 기본 DB 주소가 배정될 때까지 프록시가 대기·재시도하도록 수정한 뒤 자동 재연결을 확인했다. [첫 운영 회차](../evidence/notice-service-vm/operational-db-read-failover/20261211T125005850713Z/verification.json)
+
+별도의 Patroni 격리 회차에서도 공개 URL의 조회가 A의 200 → 502·503 → B의 200으로 바뀌었다. 시험 컨테이너 중단 요청부터 첫 정상 28.827초, 연속 세 번 정상 30.059초였다. [격리 회차와 평가자 경로 실측](../evidence/notice-service-vm/public-db-failover/20261211T124145873094Z/summary.json)
+
+## 현재 배포와 Terraform 재현 범위 대조
+
+CloudStack의 실행 VM 6대와 Terraform 출력이 일치했다. 기본·시험 서비스 상태와 운영 복제본의 WAL 스트리밍, 공개 조회를 읽기 전용으로 확인했다. 기본 서비스의 삭제 후 재생성 실측과 외부 Vercel 설정의 재구축 범위를 구분했다. [현재 배포와 재현 범위](DEPLOYMENT_SCOPE.md)
+
+## 월 비용과 제출 증빙 보완
+
+12월 11일 관측 자원 6대를 기준으로 AWS Lightsail 서울 공개 단가를 적용했다. Vercel Pro 기본료를 포함하고 월간 활성 사용자 100명을 가정할 때 기본 1대는 월 USD 32(0.32/명), 공개 읽기 대기 포함 2대는 44(0.44/명), 시험 환경 포함 6대는 92(0.92/명)다. 학생 계정과 Vercel의 실제 청구액은 미확인이다. [단가·가정·산식](COST_ESTIMATE.md)
+
+S1 승인 복구, S2 연결 풀 전후와 공개 40 RPS, 운영 PostgreSQL 대기 조회 전환의 실측 원본 12개를 대조해 제출용 요약 캡처 3장을 추가했다. 공개 S2의 1,185개 요청은 응답 상태와 요청 ID를 대조하고 구간별 p95를 재계산했다. [요약과 원본 대조](../evidence/submission/captures/20261211/cross-check.json) · [제출 증빙 목록](SUBMISSION_EVIDENCE.md)
+
+라이선스 목록을 소프트웨어 42개 항목과 관리형 서비스 3개로 갱신했다. 기본 API의 Python·Pydantic과 시험 게이트웨이의 HAProxy 설치 버전을 조회했다. Vercel은 프로젝트의 Node.js 설정을 확인했고, 실제 함수의 패치 버전은 미확인이다. [외부 구성요소와 라이선스](../THIRD_PARTY.md) · [버전 조회 기록](../evidence/submission/captures/20261211/runtime-versions.json)
 
 ## 아직 확인/결정할 사항
 
@@ -487,3 +519,65 @@ Vercel 재생 주소에서 공개 S1의 최신 회차를 직접 읽고 시험 �
 ## 재개 시 읽을 파일
 
 README.md → docs/NOTICE_VM.md → evidence/notice-service-vm/verification.json. 이전 VM 시험은 terraform/smoke-vm/README.md와 evidence/smoke-vm/VERIFICATION.md를 참고한다.
+
+## 축제 관람객 화면 개편
+
+2026-12-12 KST에 축제 무대 이미지와 공지 분류·검색을 기존 Vercel 주소에 배포했다. 검색은 현재 페이지의 제목과 본문에 적용한다. 공개 Chrome에서 1366·390·320px 모두 기본 Solid Cloud 목록과 상세가 HTTP 200을 반환했고, 긴급 공지 열기, 목록 복귀, 빈 검색 결과 초기화, 방문자 등록 버튼 숨김을 확인했다. 로컬 Node 검사 11건과 Python 검사 3건이 통과했다. [배포·검증 기록](../evidence/festival-ui/20261212/verification.json)
+
+## 죽전캠퍼스 공지와 공개 체험 화면
+
+2026-12-12 KST에 과제용 가상 공지 여섯 건의 본문을 수정했다. 죽전캠퍼스의 지명은 [학교 안내](https://ipsi.dankook.ac.kr/bbs/fileview.php?bbsid=juk_guidebook&file_seq=6868#page=40)를 참고했다. 시간·운영 방식은 시연용이다. 공지 ID·제목·등록 시각을 보존했고, Vercel에서 여섯 상세 모두 기본 Solid Cloud 경로로 HTTP 200과 본문 일치를 확인했다.
+
+공개 Chrome에서 1366·390·320px로 홈, 목록·상세, 관리자 로그인, S1·S2·자동 전환, 최신·보관 타임라인을 열었다. 검색·분류·링크 복사·목록 복귀와 기존 실측 결과를 확인했다. 관리자 작성 미리보기는 로컬 모의 세션으로 확인했다. 신규 등록이나 추가 장애·부하 시험은 수행하지 않았다. 로컬 Node 검사 18건과 Python 3건이 통과했다. [검증 기록](../evidence/festival-ui/20261212/campus-portal.json)
+
+## 12월 12일 공개 S2 한 회차 전후 비교
+
+공개 페이지와 격리 실행기 변경 후 회차 61e2e48181259bc1에서 v0.2.0 공지 6건을 검증했다. 20 RPS 목표에서 앱 p95는 **32.383 → 5.625 ms**로 82.63% 줄었다. 성공 100건당 신규 세션은 **104.33 → 2.67개**로 97.44% 줄었다. 전체 1,770건 모두 성공했고 요청 ID와 서버 로그가 일치했다. 세션에는 상태 확인용 연결도 들어간다. 같은 API 버전과 시험 DB에서 풀 크기만 0에서 4로 바꿨다. 40 RPS는 적용 후 추가 시험이다. 고정 순서 한 회차라 캐시 예열과 VM의 다른 작업 영향을 분리할 수 없다. 학생 개인의 교육용 Solid Cloud 사용료는 0원이다. [예산 가정](COST_ESTIMATE.md) · [검산 및 재현](../scenarios/S2-growth.md) · [원시 기록](../evidence/notice-service-vm/s2-festival/61e2e48181259bc1/measurement.json)
+
+측정 출력 테스트 4건, 공개 사이트 테스트 19건, VM에서 격리 실행기 모의 테스트 2건 통과. 첫 준비 실패 후 회차 미차감과 정리를 확인했다. 재시도에서 11구간을 완료하고 화면 상단 세션 수 표시 오류 수정 후 같은 회차의 공개 결과·다운로드·데스크톱 및 모바일 차트를 재검증했다. S1은 다시 실행하지 않았다.
+
+## S2 추가 검증 · 공지 목록 캐시
+
+두 조건에서 각각 3,600건을 모두 처리했다. 캐시를 켜자 목록 SQL은 3,600회에서 90회로 97.50% 줄었다. 적중은 3,510건(97.50%)이었다. 요청 ID 7,200개를 API 로그와 대조했고, PostgreSQL의 pg_stat_statements 집계가 각 구간의 캐시 미적중 또는 우회 횟수와 일치했다. VM과 디스크를 추가하지 않았다. 응답 크기는 5,911바이트로 같았고 조건별 전송 본문은 21.28 MB였다. DB 조회 작업은 줄었지만 부록 A의 CDN 요청량과 월 예산 가정은 그대로다. 실제 청구액 절감이나 증설을 피할 수 있는 기간은 측정하지 않았다.
+
+캐시는 기본값 0(끔)이며 S2 격리 비교에서만 2초로 설정했다. 기존 공개 S2 버튼은 연결 풀을 비교한다. 아래 명령은 저장된 결과만 읽는다.
+
+```powershell
+python -B -X utf8 scripts/verify_s2_cache.py evidence/notice-service-vm/s2-cache/20261212T080545773588Z
+```
+
+12월 12일 17:05:46~17:12:54 KST에 Solid Cloud 격리 VM에서 축제 공지 6건을 조회했다. 연결 풀은 최대 4개로 고정하고, 캐시를 끈 경우와 2초간 보관한 경우를 각각 60초씩 세 번 비교했다. 구간마다 API만 새로 띄우고 같은 DB를 사용했다. 준비 요청은 제외했다.
+
+첫 목록 20건만 API 프로세스 메모리에 저장한다. 등록을 커밋한 뒤 캐시를 비웠다. 긴급 공지 등록 201 응답 직후 첫 목록 조회(3.134 ms)에서 새 공지를 확인했다. 다음 조회는 캐시를 사용했고 상세도 일치했다. 이 수치는 한 번의 관측으로, 최대 반영 시간을 보장하지 않는다. 다른 프로세스에서 등록하거나 DB가 중단되면 만료 전까지 이전 목록이 보일 수 있다. 상세 조회와 준비 상태 확인은 항상 DB를 읽는다. 공개 서비스와 S1은 캐시를 끈 기존 설정을 유지한다.
+
+기존 API 통합 시험 7개와 캐시 단위 검사 5개가 통과했다. 로컬 예비 시험에서 기존 이미지에 빠진 축제 정적 파일을 읽기 전용으로 연결했다. 재시작 후 포트가 달라진 회귀 시험은 임시 포트를 고정해 다시 실행했다. 격리 시험 자원 정리를 확인했다. 공용 서비스 재배포와 다중 프로세스 간 무효화는 진행하지 않았다.
+
+[VM 원본](../evidence/notice-service-vm/s2-cache/20261212T080545773588Z/measurement.json) · [검산 결과](../evidence/notice-service-vm/s2-cache/20261212T080545773588Z/verification.json) · [비교 화면](../evidence/notice-service-vm/s2-cache/20261212T080545773588Z/comparison.png) · [측정 코드](../scripts/measure_s2_cache.py) · [재현 절차](../scenarios/S2-growth.md)
+
+## 12월 12일 제출용 마스킹 사본으로 진단 테스트 재검증
+
+진단 테스트와 [오프라인 실행 안내](RUNBOOK.md#저장된-실험-증빙-진단)가 같은 [DB 중단 마스킹 사본](../evidence/submission/masked/notice-service-vm/db-drill/20261202T062820753000Z/measurement.json)을 직접 읽도록 변경했다. 기존 판정 규칙과 증빙 원본은 유지했다.
+
+진단 CLI와 테스트 파일, 정상·부하·마스킹 DB 중단 기록만 둔 임시 폴더에서 `python -B -X utf8 -m unittest discover -s scripts -p test_notice_diagnosis.py -v`를 실행했다. 변경 전 10개 중 8개가 실패했고 변경 후 임시 폴더와 프로젝트 루트에서 각각 10개 모두 통과했다. 안내서의 다섯 조회 사례 중 DB 종료가 확인된 시점에만 `start_postgresql` 제안이 나왔다. 실제 DB 제어와 최종 제출물 전체 검사는 수행하지 않았다.
+
+## 12월 12일 API 업데이트의 축제 대표 이미지 검증
+
+최초 배포와 업데이트 전송 파일에 모두 있던 `campus-stage.webp`가 VM의 업데이트 복사·백업 목록에서 빠져 있었다. [업데이트 스크립트](../deploy/update-notice-api.sh)에 추가하고, 실제로 내려받은 이미지가 전송본과 같은지 확인한 뒤 성공 처리한다. 실패 시험 중 Compose 교체 뒤 이전 이미지 ID만으로 복구하지 못해, 교체 전에 임시 태그로 이전 이미지를 확보하도록 보완했다. 롤백 자체가 실패하면 수동 복구에 필요한 백업과 태그를 남긴다.
+
+- 파일 목록 검사 명령은 프로젝트 루트에서 `python -B -X utf8 -m unittest discover -s scripts -p test_notice_release.py -v`다. 수정 전 3개 중 1개 실패, 수정 후 3개 모두 통과했다. 전송 목록에 없는 임시 JS 파일을 추가했을 때도 누락을 검출했다.
+- 별도 로컬 Docker 프로젝트에서 Git Bash로 업데이트 스크립트를 실행했다. 이미지 누락 배포본은 적용 전에 거부했다. 정상 업데이트 후 대표 이미지 404 → 200 및 파일 일치를 확인했다. 이미지 응답 불일치 시 기존 파일이 있으면 복원하고 없으면 새 파일을 제거했다. 두 경우 모두 이전 API 이미지·연결 풀, 동일 DB 컨테이너와 live·ready 200을 확인했다.
+- 위 명령은 파일 목록만 검사한다. Docker 통합 확인은 별도로 수행했고 시험 자원을 정리했다. Solid Cloud와 Vercel은 재배포하지 않았다. [검증 요약](../evidence/notice-local/api-update/20261212T091743Z/verification.json)
+
+## 12월 12일 CI 제출 사본과 이미지 출처 대조
+
+README, 배포 범위 문서와 이 문서의 CI 링크를 [12월 11일 JSON 제출 사본](../evidence/submission/captures/20261211/ci-verification.json)으로 통일했다. 원본 끝의 줄바꿈 표시를 제외한 JSON 객체가 사본과 같고 [현재 워크플로](../.github/workflows/terraform-ci.yml)의 네 구성과 검사 항목이 일치했다. 이 결과는 당시 커밋에 해당한다. 최신 코드의 GitHub Actions와 최종 제출물 시크릿 검사는 남아 있다.
+
+[라이선스·이미지 출처](../THIRD_PARTY.md)에 PostgreSQL 통계 확장, 축제 대표 이미지, 도표와 제작 도구를 보완했다. [이미지 대조 기록](../evidence/festival-ui/20261212/asset-provenance.json)에 변환 조건과 해시를 남겼다. [AI 활용 기록](../ai-log.md)에 감시 누락 후 재시험, S2, 제출 사본과 배포 파일 수정 과정을 추가했다.
+
+## 12월 12일 공개 조회 지연 개선
+
+Vercel과 기본 VM의 공지 중계에 응답 압축과 첫 목록 변경 확인을 적용했다. 시험 상태와 기본 경로 정보를 병렬 조회하고, 일반 화면에서 최근 15초 이내의 기본 목록으로 상세·복귀를 먼저 보여 준 뒤 최신 응답을 확인한다. 승인·시험 동작과 DB 구성은 유지했다.
+
+- 같은 Chrome 탭에서 각 동작을 5회씩 측정했다. 첫 목록 표시 중앙값은 2.682초에서 1.097초, 상세와 목록 복귀 미리보기는 각각 0.006초였다. 최종 API 응답 중앙값은 순서대로 1.029초, 1.135초, 1.027초였다. 최종 15건 모두 기본 경로 HTTP 200이었다.
+- 관련 테스트 31건, 로컬 화면 9개 사례, 배포 정적 파일 24개 일치를 확인했다. S1·S2는 다시 실행하지 않았다. 기존 제출 후보에는 이번 변경이 없으므로 최신본 반영 시 후보 재생성과 전체 검사, CI 확인이 필요하다.
+- [측정 기준과 재현](../evidence/notice-service-vm/public-latency/20261212/README.md) · [표본](../evidence/notice-service-vm/public-latency/20261212/measurement.json)

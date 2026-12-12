@@ -11,20 +11,27 @@
 <body>
   <header><a href="/festival">← 축제 공지 목록</a><button id="logout" type="button" hidden>로그아웃</button></header>
   <main>
-    <p class="eyebrow">단국대학교 축제 공지</p>
+    <div class="admin-banner"><p class="eyebrow">단국대학교 · 죽전캠퍼스</p>
+    <p>축제 공지 관리</p></div>
     <h1>관리자 로그인</h1>
     <form id="login-form" method="post" hidden>
+      <p class="login-hint">관리자 계정으로 접속하면 안내문을 작성하고 공개 전 내용을 확인할 수 있습니다.</p>
       <label for="owner-password">관리자 비밀번호</label>
       <input id="owner-password" name="password" type="password" required maxlength="64" autocomplete="current-password">
       <button type="submit">로그인</button>
     </form>
     <form id="notice-form" hidden>
       <p class="note">등록하면 공개 공지 목록에 바로 표시됩니다. 시연용 내용만 입력해 주세요.</p>
-      <label for="title">제목</label>
+      <label for="title">제목 <output id="title-count">0 / 110</output></label>
       <input id="title" name="title" type="text" required maxlength="110" placeholder="예: 축제 안내 데스크 운영 시간">
-      <label for="body">본문</label>
+      <label for="body">본문 <output id="body-count">0 / 5000</output></label>
       <textarea id="body" name="body" rows="7" required maxlength="5000" placeholder="관람객에게 안내할 내용을 입력하세요."></textarea>
       <label class="checkbox"><input id="urgent" name="urgent" type="checkbox"> 긴급 공지로 표시</label>
+      <details id="preview">
+        <summary>등록 전 미리보기</summary>
+        <strong id="preview-title"></strong>
+        <div id="preview-body"></div>
+      </details>
       <button type="submit">공지 등록</button>
     </form>
     <p id="feedback" role="status" aria-live="polite"></p>

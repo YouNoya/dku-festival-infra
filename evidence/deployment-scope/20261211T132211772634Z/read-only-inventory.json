@@ -1,0 +1,226 @@
+{
+  "started_at_utc": "2026-12-11T13:22:11.772634+00:00",
+  "completed_at_utc": "2026-12-11T13:22:15.485378+00:00",
+  "scope": "Read-only local Terraform state inventory, CloudStack API listing, SSH service checks and public HTTPS GET",
+  "terraform_commands": [
+    "terraform state list",
+    "terraform output -json with sensitive output filtered in memory"
+  ],
+  "cloudstack_queries": [
+    "listVirtualMachines",
+    "listVolumes",
+    "listNetworks",
+    "listAccounts"
+  ],
+  "existing_records": [
+    "evidence/smoke-vm/VERIFICATION.md",
+    "evidence/notice-service-vm/terraform-rebuild/20261204T100516244416Z/verification.json",
+    "evidence/notice-service-vm/api-vm-failover/20261203T080501019003Z/measurement.json",
+    "evidence/notice-service-vm/ha-pair/20261208T074455585592Z/verification.json",
+    "evidence/notice-service-vm/operational-db-read-failover/20261211T125233987140Z/verification.json",
+    "evidence/github-actions/20261211-terraform-ci/verification.json"
+  ],
+  "cloudstack_and_terraform": {
+    "cloud_running_count": 6,
+    "cloud_visible_vm_count": 6,
+    "volumes_visible": 6,
+    "attached_network_count": 1,
+    "root_storage_quota_gib": {
+      "total": 120,
+      "limit": "120",
+      "available": "0"
+    },
+    "configs": {
+      "smoke-vm": {
+        "state_list_exit": 0,
+        "state_resource_count": 0,
+        "cloud_match_count": 0,
+        "expected_cloud_count": 0
+      },
+      "notice-service": {
+        "state_list_exit": 0,
+        "state_resource_count": 1,
+        "cloud_match_count": 1,
+        "expected_cloud_count": 1
+      },
+      "notice-failover": {
+        "state_list_exit": 0,
+        "state_resource_count": 3,
+        "cloud_match_count": 3,
+        "expected_cloud_count": 3
+      },
+      "notice-ha": {
+        "state_list_exit": 0,
+        "state_resource_count": 2,
+        "cloud_match_count": 2,
+        "expected_cloud_count": 2
+      }
+    },
+    "machines": [
+      {
+        "name": "infra-notices-vm",
+        "state": "Running",
+        "id_matches_terraform": true,
+        "cpu": 1,
+        "ram_mib": 2048,
+        "root_gib": [
+          20.0
+        ],
+        "separate_data_volumes": 0,
+        "network_type": [
+          "Shared"
+        ]
+      },
+      {
+        "name": "infra-notices-fo-api-a",
+        "state": "Running",
+        "id_matches_terraform": true,
+        "cpu": 1,
+        "ram_mib": 2048,
+        "root_gib": [
+          20.0
+        ],
+        "separate_data_volumes": 0,
+        "network_type": [
+          "Shared"
+        ]
+      },
+      {
+        "name": "infra-notices-fo-api-b",
+        "state": "Running",
+        "id_matches_terraform": true,
+        "cpu": 1,
+        "ram_mib": 2048,
+        "root_gib": [
+          20.0
+        ],
+        "separate_data_volumes": 0,
+        "network_type": [
+          "Shared"
+        ]
+      },
+      {
+        "name": "infra-notices-fo-gateway",
+        "state": "Running",
+        "id_matches_terraform": true,
+        "cpu": 1,
+        "ram_mib": 2048,
+        "root_gib": [
+          20.0
+        ],
+        "separate_data_volumes": 0,
+        "network_type": [
+          "Shared"
+        ]
+      },
+      {
+        "name": "infra-notices-ha-primary",
+        "state": "Running",
+        "id_matches_terraform": true,
+        "cpu": 1,
+        "ram_mib": 2048,
+        "root_gib": [
+          20.0
+        ],
+        "separate_data_volumes": 0,
+        "network_type": [
+          "Shared"
+        ]
+      },
+      {
+        "name": "infra-notices-ha-standby",
+        "state": "Running",
+        "id_matches_terraform": true,
+        "cpu": 1,
+        "ram_mib": 2048,
+        "root_gib": [
+          20.0
+        ],
+        "separate_data_volumes": 0,
+        "network_type": [
+          "Shared"
+        ]
+      }
+    ]
+  },
+  "read_only_service_probes": {
+    "basic": {
+      "app": "running healthy",
+      "db": "running healthy",
+      "https_relay": "active",
+      "publication_timer": "active",
+      "wal_socket": "active",
+      "version": "0.2.0",
+      "live": 200,
+      "ready": 200
+    },
+    "api_failover": {
+      "haproxy": "active",
+      "api_a_link": "active",
+      "api_b_link": "active",
+      "assessment_worker": "active",
+      "list_probes": [
+        {
+          "http": 200,
+          "backend": "api-a"
+        },
+        {
+          "http": 200,
+          "backend": "api-b"
+        },
+        {
+          "http": 200,
+          "backend": "api-a"
+        },
+        {
+          "http": 200,
+          "backend": "api-b"
+        }
+      ],
+      "backend_health": {
+        "api-a": [
+          200,
+          200
+        ],
+        "api-b": [
+          200,
+          200
+        ]
+      }
+    },
+    "ha": {
+      "primary_lab_db_is_in_recovery": true,
+      "standby_lab_db_is_in_recovery": false,
+      "public_replica_in_recovery": true,
+      "public_replica_wal": "streaming",
+      "public_replica_relay": "active",
+      "public_replica_live": 200,
+      "public_replica_ready": 200
+    },
+    "public": {
+      "festival": {
+        "http": 200
+      },
+      "list": {
+        "http": 200,
+        "source": "solid-cloud-live",
+        "count": 6
+      },
+      "s1_page": {
+        "http": 200
+      },
+      "s2_page": {
+        "http": 200
+      },
+      "anonymous_session": {
+        "http": 200,
+        "signed_in": false
+      },
+      "detail": {
+        "http": 200,
+        "source": "solid-cloud-live",
+        "same_id": true
+      }
+    }
+  }
+}

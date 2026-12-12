@@ -1,0 +1,58 @@
+{
+  "run_id": "f8e040ce9b6fe3db",
+  "button_http": 202,
+  "repeat_http": 409,
+  "anonymous_http": 401,
+  "event_http_on_screen": {
+    "ready": "HTTP 200",
+    "outage": "HTTP 502",
+    "recovering": "HTTP 200",
+    "recovered": "HTTP 200"
+  },
+  "live_timeline": [
+    {
+      "phase": "preparing",
+      "at": "2026-12-09T10:50:48.712+00:00"
+    },
+    {
+      "phase": "ready",
+      "at": "2026-12-09T10:51:10.910+00:00",
+      "http": 200,
+      "backend": "a",
+      "notice_id": 1
+    },
+    {
+      "phase": "stopping",
+      "at": "2026-12-09T10:51:22.910+00:00"
+    },
+    {
+      "phase": "outage",
+      "at": "2026-12-09T10:51:23.784+00:00",
+      "http": 502
+    },
+    {
+      "phase": "recovering",
+      "at": "2026-12-09T10:52:10.885+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 47.975
+    },
+    {
+      "phase": "recovered",
+      "at": "2026-12-09T10:52:13.764+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 49.24
+    },
+    {
+      "phase": "rejoining",
+      "at": "2026-12-09T10:52:25.764+00:00"
+    },
+    {
+      "phase": "complete",
+      "at": "2026-12-09T10:52:38.327+00:00"
+    }
+  ],
+  "only_public_vercel_origin": true,
+  "existing_public_notices_unchanged": true
+}

@@ -1,0 +1,50 @@
+{
+  "run_id": "1d17120418b8851d",
+  "notice_id": 1000006,
+  "visitor_responses": [
+    {
+      "source": "solid-cloud-live",
+      "http": 200,
+      "backend": null
+    },
+    {
+      "source": "solid-cloud-trial",
+      "http": 200,
+      "backend": "a"
+    },
+    {
+      "source": "solid-cloud-trial",
+      "http": 502,
+      "backend": null
+    },
+    {
+      "source": "solid-cloud-trial",
+      "http": 503,
+      "backend": null
+    },
+    {
+      "source": "solid-cloud-trial",
+      "http": 200,
+      "backend": "b"
+    },
+    {
+      "source": "solid-cloud-live",
+      "http": 200,
+      "backend": null
+    }
+  ],
+  "visitor_list_during_outage": {
+    "http": 503,
+    "source": "solid-cloud-trial",
+    "error_visible": true
+  },
+  "same_detail_error_visible": true,
+  "same_detail_recovered_visible": true,
+  "returned_to_base_live": true,
+  "reviewer_slot_after_run": 1,
+  "prep_does_not_debit": true,
+  "fault_started_debits_once": true,
+  "first_source": "solid-cloud-live",
+  "private_details_404": 2,
+  "reviewer_slots_ready": 2
+}

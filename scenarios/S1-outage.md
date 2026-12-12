@@ -177,4 +177,6 @@ python -X utf8 -m unittest discover -s scripts -p test_notice_recovery.py -v
 
 ## 공개 브라우저에서 격리 S1 실행
 
-[공개 시연](https://dku-festival-review-2026.vercel.app/demo/approval.html)에서 평가자가 시험 시작과 복구 승인을 직접 수행할 수 있다. 감시 규칙과 LangGraph 체크포인트, SQLite 승인·실행 이력을 재사용한다. 격리 게이트웨이에 회차별 Compose DB를 준비하며 기본 VM의 공지와 복구 저장소는 계속 별도로 사용한다. 실제 브라우저에서 200·503·503, 시험을 시작한 브라우저의 승인, DB 시작 1회, 공지 상세 200과 자원 정리를 확인했다. 공개 격리 실험 원본
+[공개 시연](https://dku-festival-review-2026.vercel.app/demo/approval.html)에서 평가자가 시험 시작과 복구 승인을 직접 수행할 수 있다. 감시 규칙과 LangGraph 체크포인트, SQLite 승인·실행 이력을 재사용한다. 격리 게이트웨이에 회차별 Compose DB를 준비하며 기본 VM의 공지와 복구 저장소는 계속 별도로 사용한다. 실제 브라우저에서 200·503·503, 시험을 시작한 브라우저의 승인, DB 시작 1회, 공지 상세 200과 자원 정리를 확인했다. [공개 격리 실험 원본](../evidence/notice-service-vm/hosted-approval/20261210T105058057488Z/browser.json)
+
+[제출용 S1 요약 캡처](../evidence/submission/captures/20261211/s1-approval.png)는 공개 격리 회차의 15.540초·DB 시작 1회·중복 추가 시작 0회와 기본 VM의 승인·타이머 회차를 구분한다. 저장된 실측 원본으로 재구성했다. [수치 대조](../evidence/submission/captures/20261211/cross-check.json)

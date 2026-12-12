@@ -1,0 +1,4 @@
+# Solid Cloud 시험 대기 DB에서 관측한 Patroni와 PostgreSQL 로그 (UTC)
+2026-12-08 08:08:31,026 INFO: promoted self to leader by acquiring session lock
+2026-12-08 08:08:31.034 UTC [40] LOG:  received promote request
+2026-12-08 08:08:31.045 UTC [40] LOG:  selected new timeline ID: 2

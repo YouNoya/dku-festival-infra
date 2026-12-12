@@ -1,6 +1,7 @@
 """Authenticate small read-only HTTPS connections to a Solid Cloud notice API."""
 from contextlib import contextmanager
 from hashlib import sha256
+import gzip
 import hmac
 from http.client import HTTPConnection, HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -39,10 +40,26 @@ def read_server(token, run_id, upstream_port, *, reader=None, purpose="notice-tr
         def log_message(self, *_args):
             pass
 
-        def send(self, status, body, *, upstream=False, backend=None):
+        def send(self, status, body, *, upstream=False, backend=None, transfer=False):
+            match = None
+            compressed = False
+            if transfer and self.headers.get("X-Notice-Transfer") == "gzip-v1":
+                # Compute only after a successful, authenticated read of the current public data.
+                digest = sha256(body).hexdigest()
+                if self.headers.get("X-Notice-Digest") == digest:
+                    status, body, match = 204, b"", digest
+                elif len(body) >= 768:
+                    packed = gzip.compress(body, compresslevel=3, mtime=0)
+                    if len(packed) < len(body):
+                        body, compressed = packed, True
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
+            if match:
+                self.send_header("X-Notice-Match", match)
+            else:
+                self.send_header("Content-Length", str(len(body)))
+            if compressed:
+                self.send_header("Content-Encoding", "gzip")
             self.send_header("Cache-Control", "no-store")
             if upstream:
                 self.send_header("X-Trial-Response", run_id)
@@ -68,7 +85,8 @@ def read_server(token, run_id, upstream_port, *, reader=None, purpose="notice-tr
                     raw = b'{"detail":"The Solid Cloud notice API returned an error"}'
                 else:
                     json.loads(raw)
-                return self.send(status, raw, upstream=True, backend=backend)
+                return self.send(status, raw, upstream=True, backend=backend,
+                                 transfer=(status == 200 and purpose == "festival-live-read:"))
             except (OSError, HTTPException, ValueError, KeyError, TypeError):
                 return self.send(502, b'{"detail":"The read connection could not process the notice response"}')
 

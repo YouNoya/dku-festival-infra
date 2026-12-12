@@ -118,3 +118,21 @@ form.addEventListener("submit", async (event) => {
     submit.disabled = false;
   }
 });
+function previewDraft() {
+  const { title, body, urgent } = form.elements;
+  document.getElementById("title-count").textContent = title.value.length + " / " + title.maxLength;
+  document.getElementById("body-count").textContent = body.value.length + " / " + body.maxLength;
+  const name = document.getElementById("preview-title");
+  name.textContent = (urgent.checked ? "[긴급] " : "") + (title.value.trim() || "제목을 입력하세요.");
+  name.classList.toggle("urgent", urgent.checked);
+  const lines = (body.value.trim() || "본문을 입력하세요.").split(/\r?\n/);
+  document.getElementById("preview-body").replaceChildren(...lines.map(line => {
+    const match = line.match(/^\[([^\]]{1,50})\]$/);
+    const row = document.createElement(match ? "h3" : "div");
+    row.textContent = match ? match[1] : line;
+    return row;
+  }));
+}
+form.addEventListener("input", previewDraft);
+form.addEventListener("reset", () => queueMicrotask(previewDraft));
+previewDraft();

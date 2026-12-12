@@ -1,0 +1,14 @@
+{
+  "date_kst": "2026-12-12",
+  "production_url": "https://dku-festival-review-2026.vercel.app/festival",
+  "deployment_id": "[MASKED_DEPLOYMENT_ID]",
+  "production_state": "READY",
+  "browser": "Chrome (Playwright), guest",
+  "tested_widths_px": [1366, 390, 320],
+  "list_http": 200,
+  "detail_http": 200,
+  "list_source_at_all_widths": "solid-cloud-live",
+  "observed_at_each_width": ["cover image loaded", "no horizontal overflow", "guest registration control hidden", "transit filter matches", "empty search and reset", "urgent notice opens", "return to list"],
+  "node_tests_passed": 11,
+  "python_tests_passed": 3
+}

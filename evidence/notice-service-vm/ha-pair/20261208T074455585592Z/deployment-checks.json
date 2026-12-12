@@ -1,0 +1,27 @@
+{
+  "terraform": {
+    "creates": 2,
+    "changes": 0,
+    "deletes": 0,
+    "fmt_exit": 0,
+    "validate_exit": 0,
+    "tflint_version": "0.66.0",
+    "tflint_exit": 0,
+    "tflint_issues": 0
+  },
+  "entry_point_tests": {
+    "passed": 3
+  },
+  "quota_remaining": {
+    "instances": 2,
+    "vcpu": 2,
+    "memory_gib": 4,
+    "volumes": 2,
+    "primary_storage_gib": 0
+  },
+  "native_lb": {
+    "current_shared_network_has_lb": false,
+    "isolated_lb_offering_listed": true,
+    "managed_gateway_ha_verified": false
+  }
+}

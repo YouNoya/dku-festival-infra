@@ -435,3 +435,18 @@ h1 {
   .metrics { margin-top: 18px; }
   .metric-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
 }
+.intro { background:linear-gradient(115deg,#0a2243,#144a80); color:white; }
+.intro .intro-copy, .intro .replay-hint, .intro .run-zone { color:#d8eaff; }
+.intro .run-scenario,.intro .run-meta p,.intro .replay-controls a { color:#fff; }
+.intro .primary-button { background:#f8fbff; color:#103764; }
+.intro .primary-button:hover:enabled { background:#cfebff; }
+.intro .player-icon { border-left-color:currentColor; }
+.intro .primary-button.is-playing .player-icon { border-inline-color:currentColor; }
+.jump { display:flex; flex-wrap:wrap; gap:12px 22px; margin:0 0 18px; }
+.jump a { color:#174e8c; font-size:.92rem; text-decoration:none; font-weight:700; }
+.jump a:hover { text-decoration:underline; }
+.reading-guide { background:white; padding:18px 22px; border:1px solid var(--line); border-radius:14px; margin:20px 0; }
+.reading-guide summary { color:#134d8e; cursor:pointer; font-weight:700; }
+.reading-guide p { margin-top:10px; line-height:1.75; }
+.shell { overflow-wrap:anywhere; }
+#timeline,#metrics-title,#status-title { scroll-margin-top:18px; }

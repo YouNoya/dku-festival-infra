@@ -10,6 +10,7 @@ services:
       PGDATABASE: notices
       PGUSER: notices
       NOTICES_DB_POOL_SIZE: "${NOTICES_DB_POOL_SIZE:-4}"
+      NOTICES_LIST_CACHE_SECONDS: "${NOTICES_LIST_CACHE_SECONDS:-0}"
       PGPASSWORD: ${NOTICES_DB_PASSWORD:?Set NOTICES_DB_PASSWORD via .env.notices}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2).close()"]

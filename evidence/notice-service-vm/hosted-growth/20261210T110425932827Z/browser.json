@@ -1,0 +1,102 @@
+{
+  "started_at_utc": "2026-12-10T11:04:25.932+00:00",
+  "before": 5,
+  "start_http": 202,
+  "trial_state": {
+    "status": "ready",
+    "remaining": 4,
+    "trial": {
+      "id": "d75abaea51ba3091",
+      "phase": "complete",
+      "started_at": "2026-12-10T11:04:31.888Z",
+      "index": 4,
+      "stages": [
+        {
+          "index": 0,
+          "target": 2,
+          "sent": 30,
+          "ok": 30,
+          "matched": 30,
+          "stop": null,
+          "actual": 2,
+          "pc_p95": 9.565,
+          "vm_p95": 6.687,
+          "db_sessions": 9,
+          "cpu_peak": 29.902,
+          "mem_min": 1312.871
+        },
+        {
+          "index": 1,
+          "target": 5,
+          "sent": 75,
+          "ok": 75,
+          "matched": 75,
+          "stop": null,
+          "actual": 5,
+          "pc_p95": 8.683,
+          "vm_p95": 5.587,
+          "db_sessions": 9,
+          "cpu_peak": 33.498,
+          "mem_min": 1298.004
+        },
+        {
+          "index": 2,
+          "target": 10,
+          "sent": 150,
+          "ok": 150,
+          "matched": 150,
+          "stop": null,
+          "actual": 10,
+          "pc_p95": 6.98,
+          "vm_p95": 4.834,
+          "db_sessions": 8,
+          "cpu_peak": 17.327,
+          "mem_min": 1316.555
+        },
+        {
+          "index": 3,
+          "target": 20,
+          "sent": 300,
+          "ok": 300,
+          "matched": 300,
+          "stop": null,
+          "actual": 20,
+          "pc_p95": 6.833,
+          "vm_p95": 4.587,
+          "db_sessions": 8,
+          "cpu_peak": 22.439,
+          "mem_min": 1312.148
+        },
+        {
+          "index": 4,
+          "target": 2,
+          "sent": 30,
+          "ok": 30,
+          "matched": 30,
+          "stop": null,
+          "actual": 2,
+          "pc_p95": 10.51,
+          "vm_p95": 6.822,
+          "db_sessions": 8,
+          "cpu_peak": 15.686,
+          "mem_min": 1296.395
+        }
+      ],
+      "cleaned": true
+    }
+  },
+  "measured_indexes_observed": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "mobile_fits": true,
+  "results_table_displayed": true,
+  "public_notices_unchanged": true,
+  "separate_s1_remaining": 5,
+  "separate_failover_remaining": 4,
+  "after_refill": 5,
+  "approval_remaining_final": 5
+}

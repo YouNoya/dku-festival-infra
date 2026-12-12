@@ -182,6 +182,7 @@ def operator_server(*, port=OPERATOR_PORT, runner=execute):
         "/assets/review.css": ("assets/review.css", "text/css; charset=utf-8"),
         "/festival": (ROOT / "notice-api" / "festival" / "index.html", "text/html; charset=utf-8"),
         "/festival/assets/festival.css": (ROOT / "notice-api" / "festival" / "assets" / "festival.css", "text/css; charset=utf-8"),
+        "/festival/assets/campus-stage.webp": (ROOT / "notice-api" / "festival" / "assets" / "campus-stage.webp", "image/webp"),
         "/festival/assets/festival.js": (ROOT / "notice-api" / "festival" / "assets" / "festival.js", "text/javascript; charset=utf-8"),
     }
 

@@ -1,0 +1,43 @@
+{
+  "date_kst": "2026-12-12",
+  "deployment": "[MASKED_DEPLOYMENT_ID]",
+  "public_url": "https://dku-festival-review-2026.vercel.app",
+  "chrome_widths": [
+    1366,
+    390,
+    320
+  ],
+  "no_horizontal_overflow": [
+    "/",
+    "/festival",
+    "/festival?notice=…",
+    "/festival/admin (guest)",
+    "/demo/approval.html",
+    "/demo/growth.html",
+    "/demo/live.html",
+    "/demo/index.html",
+    "/demo/archive.html"
+  ],
+  "details": {
+    "http_200": 6,
+    "source": "solid-cloud-live",
+    "matches_fixture": 6,
+    "original_titles_ids_times_preserved": 6
+  },
+  "checked": [
+    "5 categories",
+    "search",
+    "copy link",
+    "return",
+    "S1 latest result",
+    "S2 results table, 6 stages",
+    "automatic failover recent result",
+    "both timelines"
+  ],
+  "local_only": [
+    "editor preview with simulated session"
+  ],
+  "node_pass": 18,
+  "python_pass": 3,
+  "new_trials": 0
+}

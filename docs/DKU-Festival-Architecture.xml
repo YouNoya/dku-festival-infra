@@ -1,0 +1,517 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false" pages="4">
+  <diagram id="dku-festival-01" name="01  공개 서비스">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kicker" parent="1" value="단국대학교 축제 공지     /     인프라 설계 및 구축     ·     2026. 12. 12" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="23" width="1180" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="page" parent="1" value="공개 서비스      01  /  04" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=16;fontStyle=1;align=right;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="1332" y="22" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" value="축제 공지 조회와 관리자 등록" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#102B49;fontSize=34;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="46" y="52" width="1490" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" value="관람객은 같은 공개 주소를 사용한다. 조회는 기본 API, 대기 API, 마지막 공개 게시본 순으로 시도하며 등록은 기본 DB에서만 처리한다." style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="109" width="1504" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;fillColor=#C8D7E7;strokeColor=none;" vertex="1">
+          <mxGeometry x="48" y="933" width="1504" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" parent="1" value="근거    docs/DEPLOYMENT_SCOPE.md    ·    review-site/api/notices.js    ·    review-site/api/festival-admin.js    ·    scripts/install_public_db_standby.py" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="945" width="1504" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="users" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#F6F9FD;strokeColor=#B7CADB;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="48" y="165" width="240" height="634" as="geometry" />
+        </mxCell>
+        <mxCell id="users-title" parent="users" value="접속 사용자" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="196" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#F6F9FD;strokeColor=#91B7EF;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="364" y="165" width="408" height="634" as="geometry" />
+        </mxCell>
+        <mxCell id="web-title" parent="web" value="Vercel   /   공개 HTTPS" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="364" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="prod" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#F6F9FD;strokeColor=#91B7EF;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="914" y="165" width="638" height="242" as="geometry" />
+        </mxCell>
+        <mxCell id="prod-title" parent="prod" value="Solid Cloud   /   infra-notices-vm" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="594" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rep" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#F5FBF9;strokeColor=#78C6B9;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="914" y="556" width="638" height="243" as="geometry" />
+        </mxCell>
+        <mxCell id="rep-title" parent="rep" value="Solid Cloud   /   infra-notices-ha-standby" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#00766C;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="594" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="owner" parent="users" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#6848AD&quot;&gt;&lt;b&gt;공지 관리자&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;로그인 후 작성&lt;br&gt;등록 결과 확인&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="17" y="78" width="206" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="visitor" parent="users" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#195CB9&quot;&gt;&lt;b&gt;축제 관람객&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;로그인 없이 조회&lt;br&gt;목록 · 상세&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#EEF5FF;strokeColor=#91B7EF;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="17" y="271" width="206" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="u-msg" parent="users" value="공개 접속에는&lt;br&gt;학교 VPN이 필요 없다.&lt;br&gt;운영 관리는 VPN과&lt;br&gt;SSH를 사용한다." style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="15" y="448" width="210" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="write" parent="web" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#6848AD&quot;&gt;&lt;b&gt;관리자 등록 함수&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;세션 · 요청 출처 · 입력 검증&lt;br&gt;인증된 등록만 기본 API로 전달&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="22" y="78" width="364" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="read" parent="web" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#195CB9&quot;&gt;&lt;b&gt;축제 화면과 조회 함수&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;/festival   ·   GET /notices&lt;br&gt;상세 조회   GET /notices/{id}&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#EEF5FF;strokeColor=#91B7EF;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="22" y="266" width="364" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="blob" parent="web" value="&lt;div style=&quot;line-height:1.28;font-size:20px;color:#A0500E&quot;&gt;&lt;b&gt;Vercel Blob&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;비공개 저장소의 마지막 공개 게시본&lt;br&gt;기본 VM에서 주기적으로 동기화&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;shape=cylinder3;boundedLbl=1;size=12;spacingTop=7;fillColor=#FFF6E8;strokeColor=#E5AF70;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="22" y="457" width="364" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="prod" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#195CB9&quot;&gt;&lt;b&gt;FastAPI  v0.2.0&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;목록 · 상세 · 등록&lt;br&gt;연결 풀 최대 4개&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#EEF5FF;strokeColor=#91B7EF;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="25" y="65" width="242" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="prod" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#102B49&quot;&gt;&lt;b&gt;기본 PostgreSQL&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;읽기 · 쓰기&lt;br&gt;Compose 데이터 볼륨&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;shape=cylinder3;boundedLbl=1;size=12;spacingTop=7;fillColor=#FFFFFF;strokeColor=#B8CCDD;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="355" y="65" width="255" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="reader" parent="rep" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#00766C&quot;&gt;&lt;b&gt;읽기 전용 API&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;기본 경로 연결 실패&lt;br&gt;또는 5xx일 때 조회&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="25" y="65" width="242" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="repl" parent="rep" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#00766C&quot;&gt;&lt;b&gt;운영 조회 복제본&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;읽기 전용 PostgreSQL&lt;br&gt;시험 DB와 볼륨 분리&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;shape=cylinder3;boundedLbl=1;size=12;spacingTop=7;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="355" y="65" width="255" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="owner" target="write" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" source="visitor" target="read" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#195CB9;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#195CB9;labelBackgroundColor=#ffffff;" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" source="write" target="api" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.25;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;" value="등록">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="301" />
+              <mxPoint x="870" y="265.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" parent="1" source="read" target="api" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#195CB9;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.28;entryX=0.5;entryY=1;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#195CB9;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="846" y="467.4" />
+              <mxPoint x="846" y="420" />
+              <mxPoint x="1060" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" source="read" target="reader" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#00766C;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.76;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#00766C;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="846" y="529.8" />
+              <mxPoint x="846" y="692" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" parent="web" source="read" target="blob" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#A0500E;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#A0500E;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;" value="③ 두 경로 불가">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="prod" source="api" target="db" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#195CB9;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#195CB9;labelBackgroundColor=#ffffff;" value="SQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="rep" source="reader" target="repl" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#00766C;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#00766C;labelBackgroundColor=#ffffff;" value="SELECT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" parent="1" source="db" target="repl" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#00766C;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#00766C;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="route1" parent="1" value="① 평시 조회   ·   HTTPS 중계" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="866" y="433" width="354" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="route2" parent="1" value="② 대기 조회   ·   별도 HTTPS 중계" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#00766C;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="865" y="504" width="360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="wal" parent="1" value="비동기 WAL 복제&lt;br&gt;사설 SSH 터널" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#00766C;fontSize=15;fontStyle=1;align=right;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="1228" y="452" width="155" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge" parent="1" value="인증된 중계" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#6848AD;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="787" y="210" width="115" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="proof" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#00766C&quot;&gt;&lt;b&gt;운영 DB 중단 시험   ·   4/4 HTTP 200&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;같은 공개 주소에서 대기 DB로 목록과 상세 조회를 각각 두 번 확인했다.&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="48" y="827" width="723" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="risk" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#A0500E&quot;&gt;&lt;b&gt;남은 장애점   ·   Vercel과 기본 쓰기 DB&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;비동기 복제와 게시 동기화에는 지연이 생길 수 있다. 운영 쓰기는 자동 전환하지 않는다.&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFF6E8;strokeColor=#E5AF70;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="794" y="827" width="758" height="84" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dku-festival-02" name="02  배포 구성">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kicker" parent="1" value="단국대학교 축제 공지     /     인프라 설계 및 구축     ·     2026. 12. 12" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="23" width="1180" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="page" parent="1" value="배포 구성      02  /  04" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=16;fontStyle=1;align=right;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="1332" y="22" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" value="Terraform으로 만든 VM 6대와 역할" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#102B49;fontSize=34;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="46" y="52" width="1490" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" value="Solid Cloud의 기존 Shared Network를 함께 사용한다. Small 한 대는 1 vCPU, 메모리 2 GiB, 루트 디스크 20 GiB다." style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="109" width="1504" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;fillColor=#C8D7E7;strokeColor=none;" vertex="1">
+          <mxGeometry x="48" y="933" width="1504" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" parent="1" value="근거    docs/DEPLOYMENT_SCOPE.md    ·    terraform/    ·    scripts/notice_failover.py    ·    scripts/notice_ha_lab.py    ·    12월 11일 배포 목록 대조" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="945" width="1504" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ci" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#48627C&quot;&gt;&lt;b&gt;GitHub Actions&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;4개 구성 정적 검사&lt;br&gt;fmt · init · validate · TFLint&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F2F6FB;strokeColor=#B7CADB;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="48" y="163" width="306" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="vpn" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#6848AD&quot;&gt;&lt;b&gt;운영자 PC · 학교 VPN&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;계획 대상과 변경 수 확인&lt;br&gt;구성별 state 분리&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="425" y="163" width="308" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="tf" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#195CB9&quot;&gt;&lt;b&gt;Terraform · CloudStack&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;Provider 0.5.0   /   plan → apply&lt;br&gt;VM 생성 · cloud-init 공개키 설정&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#EEF5FF;strokeColor=#91B7EF;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="806" y="163" width="343" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#00766C&quot;&gt;&lt;b&gt;SSH 배포 스크립트&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;Ubuntu 24.04 게스트 구성&lt;br&gt;Docker Compose · systemd&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="1220" y="163" width="332" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="ci" target="vpn" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#48627C;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#48627C;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;" value="검토">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" source="vpn" target="tf" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;" value="수동">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" source="tf" target="deploy" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#195CB9;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#195CB9;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="net" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#F6F9FD;strokeColor=#B7CADB;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="48" y="342" width="1504" height="447" as="geometry" />
+        </mxCell>
+        <mxCell id="net-title" parent="net" value="DKU   /   Shared Network     ·     총 6 vCPU     ·     메모리 12 GiB     ·     루트 디스크 120 GiB" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="1460" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" source="deploy" target="net" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#00766C;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.8896276595744681;entryY=0;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#00766C;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="base" parent="net" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#FFFFFF;strokeColor=#91B7EF;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="22" y="61" width="363" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="base-title" parent="base" value="notice-service   /   1대" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="319" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="fo" parent="net" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#FFFFFF;strokeColor=#B7A5E6;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="405" y="61" width="615" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="fo-title" parent="fo" value="notice-failover   /   3대" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#6848AD;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="571" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="ha" parent="net" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#FFFFFF;strokeColor=#78C6B9;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="1040" y="61" width="442" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="ha-title" parent="ha" value="notice-ha   /   2대" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#00766C;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="398" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="vm1" parent="base" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#195CB9&quot;&gt;&lt;b&gt;infra-notices-vm&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;기본 FastAPI · PostgreSQL&lt;br&gt;공지 등록과 조회 · 게시 동기화&lt;br&gt;운영 WAL 전송&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#EEF5FF;strokeColor=#91B7EF;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="18" y="62" width="327" height="158" as="geometry" />
+        </mxCell>
+        <mxCell id="basecap" parent="base" value="기본 서비스에서 승인 복구를 검증했다.&lt;br&gt;현재 공개 S1·S2는 별도 시험&lt;br&gt;실행기에서 처리한다." style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="20" y="236" width="323" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="vm2" parent="fo" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#6848AD&quot;&gt;&lt;b&gt;infra-notices-fo-gateway&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;HAProxy · 공용 시험 PostgreSQL · 평가 실행기&lt;br&gt;회차별 격리 Compose와 자동 전환 시험의 제3 노드&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="19" y="62" width="577" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="vm3" parent="fo" value="&lt;div style=&quot;line-height:1.28;font-size:17px;color:#6848AD&quot;&gt;&lt;b&gt;infra-notices-fo-api-a&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;시험 FastAPI  A&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="19" y="225" width="277" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="vm4" parent="fo" value="&lt;div style=&quot;line-height:1.28;font-size:17px;color:#6848AD&quot;&gt;&lt;b&gt;infra-notices-fo-api-b&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;시험 FastAPI  B&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="319" y="225" width="277" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="fo" source="vm2" target="vm3" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=0.24003466204506066;exitY=1;entryX=0.5;entryY=0;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="fo" source="vm2" target="vm4" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=0.7599653379549394;exitY=1;entryX=0.5;entryY=0;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vm5" parent="ha" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#00766C&quot;&gt;&lt;b&gt;infra-notices-ha-primary&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;시험 API · DB 후보 노드 A&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="18" y="62" width="406" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="vm6" parent="ha" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#00766C&quot;&gt;&lt;b&gt;infra-notices-ha-standby&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;시험 API · DB 후보 노드 B&lt;br&gt;별도 컨테이너에 운영 읽기 복제본 공존&lt;br&gt;VM 이름과 현재 DB 역할은 달라질 수 있다.&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="18" y="190" width="406" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="past" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#48627C&quot;&gt;&lt;b&gt;smoke-vm   /   현재 0대&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;초기 생성 · SSH · 삭제 검증 완료&lt;br&gt;기본 구성의 삭제 후 재생성도 별도 검증&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F2F6FB;strokeColor=#B7CADB;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="48" y="814" width="460" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="external" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#48627C&quot;&gt;&lt;b&gt;별도 설정   /   외부 의존성&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;학교 VPN · 기존 네트워크와 이미지&lt;br&gt;Vercel · Blob · HTTPS 중계는 별도로 구성&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F2F6FB;strokeColor=#B7CADB;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="529" y="814" width="500" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="local" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#48627C&quot;&gt;&lt;b&gt;로컬 검증   /   VM 수에서 제외&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;Docker 통합 시험 · PostgreSQL 격리 복원&lt;br&gt;임시 SQLite로 승인과 재개 기록 재생&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F2F6FB;strokeColor=#B7CADB;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="1050" y="814" width="502" height="98" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dku-festival-03" name="03  S1 · S2">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kicker" parent="1" value="단국대학교 축제 공지     /     인프라 설계 및 구축     ·     2026. 12. 12" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="23" width="1180" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="page" parent="1" value="S1 · S2      03  /  04" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=16;fontStyle=1;align=right;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="1332" y="22" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" value="평가자가 시작하는 두 가지 격리 시험" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#102B49;fontSize=34;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="46" y="52" width="1490" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" value="공개 시연은 기본 공지 DB와 분리된다. 게이트웨이 VM에서 회차별로 API와 PostgreSQL을 실행하고 종료 후 시험 자원을 정리한다." style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="109" width="1504" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;fillColor=#C8D7E7;strokeColor=none;" vertex="1">
+          <mxGeometry x="48" y="933" width="1504" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" parent="1" value="근거    scripts/notice_s1_approval_trial.py    ·    scripts/notice_s2_growth_trial.py    ·    scenarios/S1-outage.md    ·    scenarios/S2-growth.md" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="945" width="1504" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#48627C&quot;&gt;&lt;b&gt;평가자 브라우저&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;S1 복구 승인  /  S2 부하 시험&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F2F6FB;strokeColor=#B7CADB;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="48" y="162" width="335" height="97" as="geometry" />
+        </mxCell>
+        <mxCell id="control" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#195CB9&quot;&gt;&lt;b&gt;Vercel   /   시험 제어 API&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;회차 관리 · 승인 상태 · 마스킹된 결과&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#EEF5FF;strokeColor=#91B7EF;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="523" y="162" width="410" height="97" as="geometry" />
+        </mxCell>
+        <mxCell id="runner" parent="1" value="&lt;div style=&quot;line-height:1.28;font-size:19px;color:#6848AD&quot;&gt;&lt;b&gt;infra-notices-fo-gateway&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;평가 실행기 · 격리된 Docker Compose&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="1090" y="162" width="462" height="97" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="browser" target="control" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#195CB9;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#195CB9;labelBackgroundColor=#ffffff;startArrow=block;startFill=1;" value="시작 · 결과">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" source="control" target="runner" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;startArrow=block;startFill=1;" value="회차 수신 · 보고">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#FAF9FE;strokeColor=#B7A5E6;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="48" y="300" width="1504" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-title" parent="s1" value="S1     PostgreSQL 중단과 승인 복구     /     demo/approval.html" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#6848AD;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="1460" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#F6F9FD;strokeColor=#91B7EF;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="48" y="618" width="1504" height="294" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-title" parent="s2" value="S2     축제 공지 조회량 10배 증가     /     demo/growth.html" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="1460" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-0" parent="s1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#48627C&quot;&gt;&lt;b&gt;01   시험 DB 중단&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;보조 타이머 먼저 예약&lt;br&gt;시험 DB만 정상 종료&lt;br&gt;API는 계속 실행&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F2F6FB;strokeColor=#B7CADB;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="22" y="64" width="260" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-1" parent="s1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#A0500E&quot;&gt;&lt;b&gt;02   장애 판단&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;live 200 · DB exited&lt;br&gt;ready와 목록 각각&lt;br&gt;3회 연속 503 확인&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFF6E8;strokeColor=#E5AF70;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="322" y="64" width="260" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="s1" source="s1-0" target="s1-1" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-2" parent="s1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#6848AD&quot;&gt;&lt;b&gt;03   복구 제안&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;요청 ID와 로그 대조&lt;br&gt;LangGraph 승인 대기&lt;br&gt;체크포인트 저장&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="622" y="64" width="260" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="s1" source="s1-1" target="s1-2" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-3" parent="s1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#6848AD&quot;&gt;&lt;b&gt;04   승인 후 재개&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;평가자가 복구 승인&lt;br&gt;SQLite 실행권 확보&lt;br&gt;DB 종료 재확인 후 시작&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="922" y="64" width="260" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="s1" source="s1-2" target="s1-3" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-4" parent="s1" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#00766C&quot;&gt;&lt;b&gt;05   조회 회복&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;ready와 목록 각각&lt;br&gt;3회 연속 200 확인&lt;br&gt;기존 상세와 내용 대조&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="1222" y="64" width="260" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="s1" source="s1-3" target="s1-4" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-out" parent="s1" value="공개 실측   ·   첫 503부터 회복 확인까지 15.540초     /     승인 경로 DB 시작 1회     /     중복 재개 시 추가 시작 0회" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#6848AD;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="23" y="211" width="1458" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-note" parent="s1" value="승인 기록과 실행 이력은 SQLite에 남긴다. 승인이 없거나 실행이 실패하면 별도 타이머가 시험 DB의 복구를 시도한다." style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="23" y="244" width="1458" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-0" parent="s2" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#48627C&quot;&gt;&lt;b&gt;01   공지 6건 준비&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;가상 관람객 10명 → 100명&lt;br&gt;한 명당 5초에 한 번 조회&lt;br&gt;목표 2 → 20 RPS&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F2F6FB;strokeColor=#B7CADB;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="22" y="65" width="335" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-1" parent="s2" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#195CB9&quot;&gt;&lt;b&gt;02   연결 풀 미사용&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;요청마다 새 DB 연결&lt;br&gt;2 → 5 → 10 → 20 → 2 RPS&lt;br&gt;20 RPS 구간 300/300 성공&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#EEF5FF;strokeColor=#91B7EF;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="397" y="65" width="335" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="s2" source="s2-0" target="s2-1" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#195CB9;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#195CB9;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-2" parent="s2" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#195CB9&quot;&gt;&lt;b&gt;03   연결 풀 최대 4개&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;같은 DB · 시험 API만 교체&lt;br&gt;2 → 5 → 10 → 20 → 40 → 2 RPS&lt;br&gt;20 RPS 구간 300/300 성공&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#EEF5FF;strokeColor=#91B7EF;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="772" y="65" width="335" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="s2" source="s2-1" target="s2-2" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#195CB9;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#195CB9;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-3" parent="s2" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#00766C&quot;&gt;&lt;b&gt;04   요청별 대조&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;HTTP 요청 ID와 앱 로그 매칭&lt;br&gt;전체 1,770건 성공 · 누락 0건&lt;br&gt;40 RPS는 적용 후에만 측정&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="1147" y="65" width="335" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" parent="s2" source="s2-2" target="s2-3" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#195CB9;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#195CB9;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-out" parent="s2" value="20 RPS 실측   ·   앱 p95   32.383 → 5.625 ms     /     신규 DB 세션   313 → 8건     /     VM 추가 할당 0대" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="213" width="1460" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-note" parent="s2" value="12월 12일 시험 VM 내부에서 구간당 15초씩 측정했다. 최대 동시 요청은 8건이다. 자동 증설이나 외부 인터넷 응답시간은 측정하지 않았다." style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="251" width="1460" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dku-festival-04" name="04  장애 전환">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kicker" parent="1" value="단국대학교 축제 공지     /     인프라 설계 및 구축     ·     2026. 12. 12" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="23" width="1180" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="page" parent="1" value="장애 전환      04  /  04" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=16;fontStyle=1;align=right;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="1332" y="22" width="220" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" value="API VM 전환과 PostgreSQL 자동 승격" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#102B49;fontSize=34;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="46" y="52" width="1490" height="49" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" value="두 실험은 서로 다른 회차와 데이터로 진행했다. 운영 조회 복제본은 읽기 전용이며 아래 시험의 자동 승격 대상에 포함되지 않는다." style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=18;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="109" width="1504" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;fillColor=#C8D7E7;strokeColor=none;" vertex="1">
+          <mxGeometry x="48" y="933" width="1504" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source" parent="1" value="근거    docs/NOTICE_FAILOVER.md    ·    docs/NOTICE_AUTO_FAILOVER.md    ·    scripts/verify_notice_auto_failover_cloud.py    ·    review-site/api/notices.js" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="48" y="945" width="1504" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="fo" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#F6F9FD;strokeColor=#91B7EF;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="48" y="160" width="1504" height="334" as="geometry" />
+        </mxCell>
+        <mxCell id="fo-title" parent="fo" value="A     API VM 한 대 중단     /     게이트웨이와 공용 시험 DB 유지" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="1460" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="testpc" parent="fo" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#48627C&quot;&gt;&lt;b&gt;시험 PC&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;학교 VPN · SSH 터널&lt;br&gt;같은 주소로 계속 조회&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F2F6FB;strokeColor=#B7CADB;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="22" y="106" width="246" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="lb" parent="fo" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#195CB9&quot;&gt;&lt;b&gt;게이트웨이 HAProxy&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;라운드 로빈 분산&lt;br&gt;ready 검사 주기 1초&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#EEF5FF;strokeColor=#91B7EF;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="345" y="106" width="253" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="a" parent="fo" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#A0500E&quot;&gt;&lt;b&gt;API A  /  VM 중단&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;2회 실패 시 제외&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFF6E8;strokeColor=#E5AF70;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="745" y="53" width="298" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="b" parent="fo" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#00766C&quot;&gt;&lt;b&gt;API B  /  계속 응답&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;A 복귀 전까지 단독 처리&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="745" y="179" width="298" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="shared" parent="fo" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#102B49&quot;&gt;&lt;b&gt;공용 시험 PostgreSQL&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;게이트웨이 VM에 위치&lt;br&gt;두 API가 같은 공지를 조회&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;shape=cylinder3;boundedLbl=1;size=12;spacingTop=7;fillColor=#FFFFFF;strokeColor=#B8CCDD;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="1170" y="98" width="310" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="fo" source="testpc" target="lb" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#195CB9;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#195CB9;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="fo" source="lb" target="a" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#A0500E;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#A0500E;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="669" y="162" />
+              <mxPoint x="669" y="98" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" parent="fo" source="a" target="shared" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#A0500E;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#A0500E;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1106" y="98" />
+              <mxPoint x="1106" y="162" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" parent="fo" source="lb" target="b" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#00766C;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#00766C;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="669" y="162" />
+              <mxPoint x="669" y="224" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="fo" source="b" target="shared" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#00766C;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#00766C;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1106" y="224" />
+              <mxPoint x="1106" y="162" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a-out" parent="fo" value="중단 요청부터 두 조회 경로 연속 정상까지 6.112초   ·   전환 중 503 두 건   ·   A 정지 구간 B에서 101/101건 성공   ·   A는 2회 성공 후 재합류" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#195CB9;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="283" width="1460" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="ha" parent="1" value="" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=26;fillColor=#F4FBFA;strokeColor=#78C6B9;strokeWidth=1.3;container=1;collapsible=0;recursiveResize=0;" vertex="1">
+          <mxGeometry x="48" y="520" width="1504" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="ha-title" parent="ha" value="B     격리 PostgreSQL 자동 승격     /     시험 주 DB · 연결 API · etcd 한 멤버 중단" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#00766C;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="10" width="1460" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" parent="ha" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#48627C&quot;&gt;&lt;b&gt;시험 조회 경로&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;공개 시연 중에는&lt;br&gt;실제 시험 실패도 전달&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#F2F6FB;strokeColor=#B7CADB;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="22" y="112" width="246" height="117" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" parent="ha" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#00766C&quot;&gt;&lt;b&gt;시험 HAProxy&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;게이트웨이 VM&lt;br&gt;준비된 API만 선택&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="343" y="112" width="264" height="117" as="geometry" />
+        </mxCell>
+        <mxCell id="p" parent="ha" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#A0500E&quot;&gt;&lt;b&gt;기존 주 노드  /  중단&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;시험 API · Patroni · PostgreSQL&lt;br&gt;복구 후 대기 노드로 재합류&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#FFF6E8;strokeColor=#E5AF70;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="759" y="52" width="354" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="ha" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#00766C&quot;&gt;&lt;b&gt;대기 노드  /  승격&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;시험 API · Patroni · PostgreSQL&lt;br&gt;승격 후 조회와 새 등록 확인&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;rounded=1;absoluteArcSize=1;arcSize=22;fillColor=#E8F8F4;strokeColor=#78C6B9;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="759" y="198" width="354" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="etcd" parent="ha" value="&lt;div style=&quot;line-height:1.28;font-size:18px;color:#6848AD&quot;&gt;&lt;b&gt;etcd 3개 멤버&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:6px;font-size:15px;line-height:1.42;color:#102B49&quot;&gt;HA VM 두 대와&lt;br&gt;게이트웨이에 분산&lt;br&gt;과반수 2개로 리더 선출&lt;/div&gt;" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;shape=cylinder3;boundedLbl=1;size=12;spacingTop=7;fillColor=#F3F0FD;strokeColor=#B7A5E6;strokeWidth=1.6;align=center;verticalAlign=middle;spacing=4;" vertex="1">
+          <mxGeometry x="1231" y="96" width="248" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="ha" source="entry" target="proxy" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#00766C;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#00766C;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="ha" source="proxy" target="p" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#A0500E;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#A0500E;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="682" y="170.5" />
+              <mxPoint x="682" y="103.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" parent="ha" source="p" target="etcd" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;startArrow=block;startFill=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1170" y="103.5" />
+              <mxPoint x="1170" y="171" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" parent="ha" source="proxy" target="s" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#00766C;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#00766C;labelBackgroundColor=#ffffff;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="682" y="170.5" />
+              <mxPoint x="682" y="249.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" parent="ha" source="s" target="etcd" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#6848AD;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#6848AD;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;startArrow=block;startFill=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1170" y="249.5" />
+              <mxPoint x="1170" y="171" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" parent="ha" source="p" target="s" edge="1" style="edgeStyle=none;rounded=1;orthogonalLoop=1;html=1;strokeWidth=2.4;strokeColor=#00766C;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontFamily=Malgun Gothic;fontStyle=1;fontSize=14;fontColor=#00766C;labelBackgroundColor=#ffffff;dashed=1;dashPattern=5 4;" value="장애 전 복제">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b-out" parent="ha" value="12월 8일 Solid Cloud 실측   ·   중단 명령부터 기존 상세 첫 200까지 55.250초   ·   연속 3회 200까지 57.313초" style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#00766C;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="315" width="1460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b-note" parent="ha" value="해당 수치는 게이트웨이 내부에서 관측했다. VM 전원은 유지했다. 운영 쓰기 장애 전환과 Vercel 자체 장애는 검증 범위에 포함되지 않는다." style="fontFamily=Malgun Gothic;fontSize=16;whiteSpace=wrap;html=1;shadow=0;text;fillColor=none;strokeColor=none;fontColor=#48627C;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1">
+          <mxGeometry x="22" y="348" width="1460" height="27" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
