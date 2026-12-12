@@ -180,3 +180,26 @@ python -X utf8 -m unittest discover -s scripts -p test_notice_recovery.py -v
 [공개 시연](https://dku-festival-review-2026.vercel.app/demo/approval.html)에서 평가자가 시험 시작과 복구 승인을 직접 수행할 수 있다. 감시 규칙과 LangGraph 체크포인트, SQLite 승인·실행 이력을 재사용한다. 격리 게이트웨이에 회차별 Compose DB를 준비하며 기본 VM의 공지와 복구 저장소는 계속 별도로 사용한다. 실제 브라우저에서 200·503·503, 시험을 시작한 브라우저의 승인, DB 시작 1회, 공지 상세 200과 자원 정리를 확인했다. [공개 격리 실험 원본](../evidence/notice-service-vm/hosted-approval/20261210T105058057488Z/browser.json)
 
 [제출용 S1 요약 캡처](../evidence/submission/captures/20261211/s1-approval.png)는 공개 격리 회차의 15.540초·DB 시작 1회·중복 추가 시작 0회와 기본 VM의 승인·타이머 회차를 구분한다. 저장된 실측 원본으로 재구성했다. [수치 대조](../evidence/submission/captures/20261211/cross-check.json)
+
+## 추가 검증 · 12월 12일 휴대폰 Slack에서 승인
+
+[격리 승인 타임라인과 원시 기록](../evidence/notice-service-vm/guardian-slack-approval/notice-approve-22c56cebc44e/README.md)에서 사전에 정한 시험 DB 한 건에 한해 Slack 본인 승인 → LangGraph 재개 → 같은 컨테이너 시작 → 공지 상세 일치·복제 재개 → 휴대폰 결과 수신을 확인했다. 감지부터 검증 완료까지 57.288초에 승인 대기가 포함된다. 승인 수신 후에는 30.233초였다. Docker 시작 1건, 타이머 개입 0건이다. 공개 시연 버튼 결과와 별도로 집계했다. 컨테이너 기동 뒤에도 503이 이어졌으므로 후속 실험에서는 DB 연결 가능 시각과 API 연결 풀 재접속 시각을 구분해 측정한다.
+
+## 연결 풀 재접속 지연 조사 · 로컬 비교
+
+실제 휴대폰 승인 회차는 Docker 시작에서 목록 첫 성공까지 26.145초였다. 당시 DB 직접 조회 시점은 기록하지 않아 전체 지연을 한 원인으로 귀속할 수 없다. 로컬에서는 동일한 일회용 PostgreSQL 17.11에 두 API를 연결했다. psycopg-pool 3.3.0, 풀 최대 4, 캐시 끔, 공지 1건이다. 동일한 DB를 중단하고 다시 시작해 두 설정을 동시에 비교했다. 그 외 경로는 같은 소스를 썼다.
+
+| DB 중단 유지 | SQL 확인 | 기존 목록 첫 200 | 변경 후 목록 첫 200 | 접속 오류 로그 건수 전 → 후 |
+|---|---:|---:|---:|---:|
+| [36초](../evidence/notice-service-vm/pool-reconnect/reconnect-3ed5b3f579cd/verification.json) | 1.532초 | 4.985초 | 1.782초 | 10 → 14 |
+| [54초](../evidence/notice-service-vm/pool-reconnect/reconnect-0a52afbea03e/verification.json) | 1.594초 | 19.453초 | 4.063초 | 12 → 20 |
+
+기준은 PC 단조 시계에서 Compose 시작 요청부터 각 결과를 확인할 때까지다. SQL은 시작 명령이 반환된 뒤 컨테이너 내부에서 공지 ID를 읽었다. 실제 DB 준비는 더 빨랐을 수 있다. HTTP는 3개 경로를 두 API에 병렬로 보내고 한 묶음이 끝나야 다음을 시작했다. 최소 간격은 1초, 요청 제한은 4초다. live는 모두 200이고 두 설정에서 세 번 연속 정상과 기존 공지 ID 1 상세를 확인했다.
+
+기본 설정은 연결에 실패하면 재시도 간격을 늘리며 한 재접속 주기를 최대 300초 유지한다. DB가 준비돼도 풀의 다음 시도까지 기다릴 수 있다. `reconnect_timeout=5`로 주기를 단축했다. 5초 안에 서비스가 복구된다는 보장은 없다. 계속된 요청으로 새 연결을 더 자주 시도해 DB 장애 중 오류 로그가 늘었다. 시간 조건별 한 번씩만 관측했다.
+
+재현은 Docker Desktop에서 `docker build -t infra-notices-api ./notice-api`, `docker pull postgres:17.11`로 이미지를 준비한 다음 `python -B -X utf8 scripts/verify_pool_reconnect.py --hold 36`과 `--hold 54`를 각각 실행한다. 기존 VM·DB와 독립된 로컬 시험이며, 실행마다 새 프로젝트를 만들고 해당 자원만 정리한다.
+
+### 공개 재검증 · 22:59 KST
+
+[새 회차](../evidence/notice-service-vm/integration-20261212/4d92c52c1d8e1466/observed.json)에서 사전 허용된 제안 한 건만 시험을 시작한 HTTP 세션에서 대리 승인했다. 독립 보조 타이머가 활성이고 DB가 exited임을 확인했다. live 200, ready와 목록 각각 세 번 503, 3개 경로 로그 일치. 첫 503 22:59:36.331 → 제안 41.371 → DB 시작 기록 44.370 → 검증 완료 48.883. 시험 VM 기준 12.552초, DB 시작 기록 후 4.513초. 시작 1회, 추가 호출 0회, 세 경로 및 상세 200, 정리 완료. 22:59:43.453은 공개 제어 API의 승인 접수 시각이다. 이 회차에는 휴대폰 승인 대기 시간이 없다.

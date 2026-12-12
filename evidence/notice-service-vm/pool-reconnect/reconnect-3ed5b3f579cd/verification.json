@@ -1,0 +1,878 @@
+{
+  "clock": "monotonic seconds",
+  "observations": [
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 8.454,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 10.438,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 10.438,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 8.438,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 10.438,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 10.454,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 10.469,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 12.485,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 12.485,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 10.469,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 12.469,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 12.469,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 12.516,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 14.516,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 14.516,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 12.5,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 14.516,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 14.532,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 14.532,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 16.547,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 16.547,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 14.532,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 16.547,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 16.547,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 16.579,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 18.579,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 18.563,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 16.563,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 18.563,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 18.563,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 18.594,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 20.594,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 20.594,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 18.594,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 20.61,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 20.594,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 20.625,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 22.641,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 22.641,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 20.625,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 22.641,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 22.641,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 22.657,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 24.657,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 24.657,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 22.657,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 24.657,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 24.657,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 24.672,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 26.672,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 26.672,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 24.672,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 26.672,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 26.672,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 26.688,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 28.704,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 28.704,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 26.688,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 28.688,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 28.704,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 28.704,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 30.735,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 30.719,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 28.719,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 30.735,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 30.735,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 30.75,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 32.766,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 32.75,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 30.75,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 32.75,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 32.75,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 32.782,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 34.782,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 34.782,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 32.782,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 34.782,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 34.782,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 34.797,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 36.813,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 36.813,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 34.813,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 36.813,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 36.797,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 36.813,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 38.829,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 38.829,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 36.829,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 38.829,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 38.829,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 38.844,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 40.844,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 40.844,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 38.844,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 40.844,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 40.844,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 40.86,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 42.86,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 42.86,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 40.86,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 42.86,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 42.86,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 42.875,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 44.875,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 44.891,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 42.875,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 44.875,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 44.891,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 44.907,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 46.922,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 46.922,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 44.922,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 46.204,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 46.204,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 46.954,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 48.938,
+      "status": 503
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 48.938,
+      "status": 503
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 46.938,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 46.954,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 46.954,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 48.954,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 49.407,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 49.407,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 48.954,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 48.954,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 48.954,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 49.954,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 49.954,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 49.969,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 49.954,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 49.954,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 49.954,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/live",
+      "at": 50.938,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/health/ready",
+      "at": 50.954,
+      "status": 200
+    },
+    {
+      "api": "original",
+      "route": "/notices?page=1&page_size=20",
+      "at": 50.954,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/live",
+      "at": 50.938,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/health/ready",
+      "at": 50.954,
+      "status": 200
+    },
+    {
+      "api": "bounded",
+      "route": "/notices?page=1&page_size=20",
+      "at": 50.954,
+      "status": 200
+    }
+  ],
+  "start_utc": "2026-12-12T13:46:55.065332+00:00",
+  "stop_request": 7.5,
+  "stopped": 8.422,
+  "start_request": 44.422,
+  "start_return": 45.313,
+  "sql_confirmed": 45.954,
+  "original_connect_errors_utc": [
+    "2026-12-12T13:47:06.316393976Z",
+    "2026-12-12T13:47:06.351724133Z",
+    "2026-12-12T13:47:09.542990473Z",
+    "2026-12-12T13:47:09.697260438Z",
+    "2026-12-12T13:47:13.721387839Z",
+    "2026-12-12T13:47:14.097232214Z",
+    "2026-12-12T13:47:19.742005920Z",
+    "2026-12-12T13:47:20.623148720Z",
+    "2026-12-12T13:47:29.515447235Z",
+    "2026-12-12T13:47:31.357416840Z"
+  ],
+  "original": {
+    "start_to_list_s": 4.985,
+    "list_503": 20,
+    "detail_matches": true
+  },
+  "bounded_connect_errors_utc": [
+    "2026-12-12T13:47:06.297795414Z",
+    "2026-12-12T13:47:06.316308466Z",
+    "2026-12-12T13:47:09.556406603Z",
+    "2026-12-12T13:47:09.607350291Z",
+    "2026-12-12T13:47:13.065565279Z",
+    "2026-12-12T13:47:13.100444816Z",
+    "2026-12-12T13:47:15.956216875Z",
+    "2026-12-12T13:47:19.239965503Z",
+    "2026-12-12T13:47:23.251944877Z",
+    "2026-12-12T13:47:26.079773819Z",
+    "2026-12-12T13:47:29.459643347Z",
+    "2026-12-12T13:47:33.342634309Z",
+    "2026-12-12T13:47:36.221647941Z",
+    "2026-12-12T13:47:39.543445025Z"
+  ],
+  "bounded": {
+    "start_to_list_s": 1.782,
+    "list_503": 18,
+    "detail_matches": true
+  },
+  "cleaned": true
+}

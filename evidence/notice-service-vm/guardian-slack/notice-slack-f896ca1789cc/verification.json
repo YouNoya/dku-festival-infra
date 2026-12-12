@@ -1,0 +1,283 @@
+{
+  "stage": "finished",
+  "scope": "isolated_compose",
+  "clock": "VM UTC",
+  "at": "2026-12-12T12:29:15.976+00:00",
+  "production_before": {
+    "state": "running",
+    "health": "healthy",
+    "code": 0,
+    "oom": false,
+    "api": true
+  },
+  "before": {
+    "state": "running",
+    "health": "healthy",
+    "code": 0,
+    "oom": false,
+    "api": true
+  },
+  "version": {
+    "version": "0.2.0",
+    "db_pool_size": 4
+  },
+  "fixture_http": 201,
+  "images_match": true,
+  "streaming_before": true,
+  "db_port_published": false,
+  "timer_active": true,
+  "stop_requested": "2026-12-12T12:29:31.371+00:00",
+  "stopped": "2026-12-12T12:29:31.602+00:00",
+  "state_after_stop": {
+    "state": "exited",
+    "health": "unhealthy",
+    "code": 0,
+    "oom": false,
+    "api": true
+  },
+  "after": {
+    "state": "running",
+    "health": "healthy",
+    "code": 0,
+    "oom": false,
+    "api": true
+  },
+  "same_containers": true,
+  "detail_matches": true,
+  "streaming_after": true,
+  "final_http": {
+    "live": {
+      "status": 200,
+      "request_id": "401af594-9300-4bdf-8190-c76aed50ab55",
+      "error": null,
+      "at": "2026-12-12T12:29:48.692+00:00"
+    },
+    "ready": {
+      "status": 200,
+      "request_id": "2176a026-616d-43e6-96e7-0535fb40448b",
+      "error": null,
+      "at": "2026-12-12T12:29:48.689+00:00"
+    },
+    "list": {
+      "status": 200,
+      "request_id": "8e3c91e6-1d5f-4791-8133-56e895d8f4ff",
+      "error": null,
+      "at": "2026-12-12T12:29:48.698+00:00"
+    }
+  },
+  "docker_starts": 1,
+  "docker_exits": 1,
+  "fallback_calls": 0,
+  "events": [
+    {
+      "at": "2026-12-12T12:29:37.698+00:00",
+      "incident": "29181ddfbc734a5ca4ccd5b923da160c",
+      "kind": "incident",
+      "label": "장애 감지",
+      "samples": [
+        {
+          "live": {
+            "status": 200,
+            "request_id": "ffeae3ad-e724-415b-bbd9-706c8cc642d5",
+            "error": null,
+            "at": "2026-12-12T12:29:31.609+00:00"
+          },
+          "ready": {
+            "status": 503,
+            "request_id": "8bd7d580-e656-4826-8f13-3e323e6b2b56",
+            "error": null,
+            "at": "2026-12-12T12:29:33.608+00:00"
+          },
+          "list": {
+            "status": 503,
+            "request_id": "1a8beb24-9ea8-413d-b1a7-1940985bc318",
+            "error": null,
+            "at": "2026-12-12T12:29:33.611+00:00"
+          }
+        },
+        {
+          "live": {
+            "status": 200,
+            "request_id": "9094f4e8-cf4b-4294-9215-2c46bf8946cd",
+            "error": null,
+            "at": "2026-12-12T12:29:33.643+00:00"
+          },
+          "ready": {
+            "status": 503,
+            "request_id": "25da94c3-43bd-456d-bec2-7d410c8ff67e",
+            "error": null,
+            "at": "2026-12-12T12:29:35.646+00:00"
+          },
+          "list": {
+            "status": 503,
+            "request_id": "294ddd5c-8a4e-4aa3-b03d-23c2f68ef685",
+            "error": null,
+            "at": "2026-12-12T12:29:35.646+00:00"
+          }
+        },
+        {
+          "live": {
+            "status": 200,
+            "request_id": "12d9278a-bb92-4fd4-8a87-206b982b6ff5",
+            "error": null,
+            "at": "2026-12-12T12:29:35.674+00:00"
+          },
+          "ready": {
+            "status": 503,
+            "request_id": "7dc36434-6c80-4188-9080-6889e05a65fe",
+            "error": null,
+            "at": "2026-12-12T12:29:37.676+00:00"
+          },
+          "list": {
+            "status": 503,
+            "request_id": "62236197-64b2-41e1-930e-af698ccd5e6a",
+            "error": null,
+            "at": "2026-12-12T12:29:37.676+00:00"
+          }
+        }
+      ],
+      "drill": "notice-slack-f896ca1789cc",
+      "db": {
+        "state": "exited",
+        "health": "unhealthy",
+        "code": 0,
+        "oom": false,
+        "api": true
+      },
+      "delivery": "sent",
+      "tries": 1
+    },
+    {
+      "at": "2026-12-12T12:29:39.748+00:00",
+      "incident": "29181ddfbc734a5ca4ccd5b923da160c",
+      "kind": "dispatch",
+      "label": "DB 시작 요청",
+      "drill": "notice-slack-f896ca1789cc",
+      "evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "c601518e-d4ba-4558-8f7d-4193f8eefc30",
+          "error": null,
+          "at": "2026-12-12T12:29:37.702+00:00"
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "81585ac9-0f03-4ef1-9b79-46e29fd18631",
+          "error": null,
+          "at": "2026-12-12T12:29:39.704+00:00"
+        },
+        "list": {
+          "status": 503,
+          "request_id": "7b202920-6aa3-436e-bf1d-1a182c7223d1",
+          "error": null,
+          "at": "2026-12-12T12:29:39.703+00:00"
+        }
+      },
+      "delivery": "sent",
+      "tries": 1
+    },
+    {
+      "at": "2026-12-12T12:29:39.956+00:00",
+      "incident": "29181ddfbc734a5ca4ccd5b923da160c",
+      "kind": "started",
+      "label": "시작 명령 성공",
+      "drill": "notice-slack-f896ca1789cc",
+      "delivery": "sent",
+      "tries": 1
+    },
+    {
+      "at": "2026-12-12T12:29:48.319+00:00",
+      "incident": "29181ddfbc734a5ca4ccd5b923da160c",
+      "kind": "recovered",
+      "label": "서비스 회복 확인",
+      "samples": [
+        {
+          "live": {
+            "status": 200,
+            "request_id": "d41b7a1b-8256-4b23-a3f4-19eefeb83cbf",
+            "error": null,
+            "at": "2026-12-12T12:29:46.076+00:00"
+          },
+          "ready": {
+            "status": 200,
+            "request_id": "c23eb5d9-d0a2-4754-9bbc-85f4ce3b8431",
+            "error": null,
+            "at": "2026-12-12T12:29:46.786+00:00"
+          },
+          "list": {
+            "status": 200,
+            "request_id": "19eb4c6c-cbbb-4ed5-9d06-44a3d03e752a",
+            "error": null,
+            "at": "2026-12-12T12:29:46.781+00:00"
+          }
+        },
+        {
+          "live": {
+            "status": 200,
+            "request_id": "f4ce0183-a749-4eb4-9b95-facf951b7506",
+            "error": null,
+            "at": "2026-12-12T12:29:47.080+00:00"
+          },
+          "ready": {
+            "status": 200,
+            "request_id": "2bc01f39-0237-449a-8df6-51067ad1a55f",
+            "error": null,
+            "at": "2026-12-12T12:29:47.084+00:00"
+          },
+          "list": {
+            "status": 200,
+            "request_id": "5a92b538-46b6-48f3-952b-20ef67fa88d3",
+            "error": null,
+            "at": "2026-12-12T12:29:47.090+00:00"
+          }
+        },
+        {
+          "live": {
+            "status": 200,
+            "request_id": "99bea3dc-0052-4dfb-b57b-53383e141071",
+            "error": null,
+            "at": "2026-12-12T12:29:48.077+00:00"
+          },
+          "ready": {
+            "status": 200,
+            "request_id": "6556bb8e-f091-440c-9217-7a0f25530778",
+            "error": null,
+            "at": "2026-12-12T12:29:48.083+00:00"
+          },
+          "list": {
+            "status": 200,
+            "request_id": "fc3e969c-64cc-4df0-a30c-09d044885bce",
+            "error": null,
+            "at": "2026-12-12T12:29:48.084+00:00"
+          }
+        }
+      ],
+      "db": {
+        "state": "running",
+        "health": "healthy",
+        "code": 0,
+        "oom": false,
+        "api": true
+      },
+      "drill": "notice-slack-f896ca1789cc",
+      "notice_id": 1,
+      "detail_matches": true,
+      "streaming": true,
+      "detection_to_recovery_s": 10.621,
+      "delivery": "sent",
+      "tries": 1
+    }
+  ],
+  "claims": 1,
+  "cleaned": true,
+  "production_after": {
+    "state": "running",
+    "health": "healthy",
+    "code": 0,
+    "oom": false,
+    "api": true
+  },
+  "production_unchanged": true,
+  "completed": "2026-12-12T12:29:54.507+00:00",
+  "webhook_verified": true
+}

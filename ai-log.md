@@ -163,3 +163,13 @@ python -B -X utf8 -m unittest discover -s scripts -p test_notice_release.py
 python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/s2-festival/61e2e48181259bc1
 python -B -X utf8 scripts/verify_s2_cache.py evidence/notice-service-vm/s2-cache/20261212T080545773588Z
 ```
+
+## 2026-12-12 · 상시 감시가 PostgreSQL 응답을 놓친 사례
+
+VM 내부 감시와 제한된 DB 시작을 구현하도록 요청했다. 첫 구현에서 감시기 제한을 DB 풀의 대기 시간과 같은 2초로 잡았다. VM 로그상 503은 약 2.003초에 반환됐지만 감시기는 시간 초과만 기록했다. 정책은 실행을 보류하고 독립 타이머가 회복했다. 2.01초 지연을 주는 로컬 HTTP 시험을 추가하고 세 경로를 병렬로 조회하며 4초까지 기다리게 했다. 시간 초과는 계속 자동 시작 대상에서 제외했다. [재시험](evidence/notice-service-vm/unattended/README.md)에서 감시기 시작 1회와 타이머 0회를 확인했다.
+
+## 12월 12일 승인 전송 실패와 S2 판정 재검증
+
+- 기존 카드 전송 실패를 주입하자 상태가 pending으로 남았다. 최초 포함 3회, 같은 사건·마감 유지, 실패 시 수동 확인으로 수정했다. 수신기 재시작·결정 경합을 포함해 모의 테스트를 수행했다. 실제 전송 실패는 유발하지 않았다.
+- S2는 신규 세션 400건의 가상 반례도 통과했다. 두 지표의 동시 개선을 판정에 반영해 공개 비교 함수와 10개 입력을 대조했다.
+- 로컬 시험에서 기존 이미지의 축제 파일 누락과 상세 응답을 목록처럼 읽은 오류를 고쳤다. API 재시작 후 임시 포트 문제도 고정 포트로 재검증했다. 공개 S1은 사용자가 허용한 새 격리 제안 1건만 대리 승인했다. [통합 기록](docs/STATUS.md)

@@ -80,3 +80,14 @@ test("the evaluator can use both paths through one origin", async (context) => {
   assert.equal((await get("/fixtures/notices.json")).status, 404);
   assert.equal((await get("/.env.notices")).status, 404);
 });
+
+
+test("public S1 identifies browser approval separately from Slack", async () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const page = (name) => fs.readFileSync(path.join(process.env.REVIEW_BUNDLE,"public","demo",name),"utf8");
+  assert.match(page("approval.html"), /공개 S1 · 브라우저 승인/);
+  assert.match(page("approval.html"), /85초/);
+  assert.match(page("approval.html"), /90초/);
+  assert.match(page("index.html"), /Slack 시험은 별도로 기록/);
+});

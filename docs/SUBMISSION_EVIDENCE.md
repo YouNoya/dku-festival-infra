@@ -97,3 +97,10 @@
 [VM 원본](../evidence/notice-service-vm/s2-cache/20261212T080545773588Z/measurement.json) · [검산 결과](../evidence/notice-service-vm/s2-cache/20261212T080545773588Z/verification.json) · [비교 화면](../evidence/notice-service-vm/s2-cache/20261212T080545773588Z/comparison.png) · [측정 코드](../scripts/measure_s2_cache.py) · [재현 절차](../scenarios/S2-growth.md)
 
 두 조건에서 각각 3,600건을 모두 처리했다. 캐시를 켜자 목록 SQL은 3,600회에서 90회로 97.50% 줄었다. 적중은 3,510건(97.50%)이었다. 요청 ID 7,200개를 API 로그와 대조했고, PostgreSQL의 pg_stat_statements 집계가 각 구간의 캐시 미적중 또는 우회 횟수와 일치했다. 비교 화면은 실측 원본에서 만든 요약이다. 캐시 실험은 기존 공개 연결 풀 시험과 구분한다.
+
+## 12월 12일 공개 통합 시험 · 22:59~23:03 KST
+
+- [공개 S1](../evidence/notice-service-vm/integration-20261212/4d92c52c1d8e1466/observed.json)에서 새 제안 1건만 대리 승인하도록 허용받아 같은 HTTP 세션으로 처리했다. 격리 DB 종료와 별도 타이머 대기를 확인했다. 첫 503부터 검증까지 12.552초, DB 시작 기록부터는 4.513초다. DB 시작 1회, 중복 재개 추가 시작 0회, 상태·목록·상세 200이다. Slack 휴대폰 승인 기록과 구분한다.
+- [공개 S2](../evidence/notice-service-vm/integration-20261212/ad30887d7572c379/verification.json)는 [VM 측정](../evidence/notice-service-vm/integration-20261212/ad30887d7572c379/measurement.json)과 [공개 표본](../evidence/notice-service-vm/integration-20261212/ad30887d7572c379/evidence.json) 1,770건 모두 성공·로그 일치. 20 RPS에서 앱 p95 23.813 → 4.813ms, 신규 세션 313 → 8건. 두 시험의 격리 자원 정리를 VM에서 재확인했다. 종료 직후 잔여 횟수는 S1 4회, S2 3회다.
+
+[운영자 Slack 승인 실험](../evidence/notice-service-vm/guardian-slack-approval/notice-approve-22c56cebc44e/README.md) · [승인 카드 오류 처리와 배포 확인](../evidence/notice-service-vm/slack-approval/20261212T133735Z-retry/verification.json) · [로컬 복귀 비교](../scenarios/S1-outage.md#연결-풀-재접속-지연-조사--로컬-비교)

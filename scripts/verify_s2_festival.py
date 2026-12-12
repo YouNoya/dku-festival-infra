@@ -19,6 +19,21 @@ def p95(data):
     return sorted(data)[ceil(len(data) * .95) - 1] if data else None
 
 
+def comparison(a, b):
+    """Mirror growth.js compareRows for the completed 20 RPS pair only."""
+    valid = all(not r["stop"] and r["visitors"] == 100 and r["actual"] >= 19
+                and r["sent"] > 0 and r["ok"] / r["sent"] >= .99
+                and r["ok"] == r["matched"] and r["db_sessions"] is not None
+                and r["vm_p95"] is not None for r in (a, b))
+    if not valid:
+        return dict(target_met=False, p95_drop_pct=None, session_drop_pct=None)
+    before = a["db_sessions"] / a["ok"]
+    after = b["db_sessions"] / b["ok"]
+    return dict(target_met=b["vm_p95"] < a["vm_p95"] and after < before,
+                p95_drop_pct=round(100 * (1 - b["vm_p95"] / a["vm_p95"]), 2) if a["vm_p95"] else None,
+                session_drop_pct=round(100 * (1 - after / before), 2) if before else None)
+
+
 def verify(directory):
     def read(name):
         return json.loads((directory / name).read_text(encoding="utf-8"))
@@ -42,6 +57,7 @@ def verify(directory):
             evidence = proof["stages"][i]
             check(all(evidence[key] == value for key,value in public.items()), "public summary")
             check(public["pool_size"] == size and public["target"] == rate == stage["target_rps"], "wrong test")
+            check(public["stop"] == stage["stop_reason"], "stop mismatch")
             visits, vm, client, slots = Counter(), [], [], set()
             for sample, published in zip(stage["samples"], evidence["samples"], strict=True):
                 slot = sample["slot"]
@@ -69,14 +85,12 @@ def verify(directory):
             check(all(public[k] == v for k,v in metrics.items()), "metrics")
             rows.append(dict(public, kst=datetime.fromisoformat(stage["started_at_utc"]).astimezone(KST).isoformat(),
                              full_visits=sum(n==3 for n in visits.values()), missed=15*rate-len(slots),
-                             sessions_per_100=round(100*public["db_sessions"]/len(vm),3)))
+                             sessions_per_100=round(100*public["db_sessions"]/len(vm),3) if vm else None))
     a,b = rows[3], rows[8]
     check(len(sizes)==1,"payload differs")
     return dict(id=api["id"], version=runs[0]["version_before"]["version"], response_bytes=sizes.pop(),
                 unique_matches=len(ids), sent=sum(row["sent"] for row in rows),
-                target_met=all(r["visitors"]==100 and r["actual"]>=19 and r["ok"]/r["sent"]>=.99 for r in (a,b)),
-                p95_drop_pct=round(100*(1-b["vm_p95"]/a["vm_p95"]),2),
-                session_drop_pct=round(100*(1-(b["db_sessions"]/b["ok"])/(a["db_sessions"]/a["ok"])),2),
+                **comparison(a,b),
                 stages=rows)
 
 

@@ -1,0 +1,82 @@
+{
+  "scenario": "approval",
+  "prior": "aa0195ee65875693",
+  "remaining": 5,
+  "observations": [
+    {
+      "utc": "2026-12-12T13:59:25.656167+00:00",
+      "phase": "preparing",
+      "index": null
+    },
+    {
+      "utc": "2026-12-12T13:59:35.202057+00:00",
+      "phase": "observing",
+      "index": null
+    },
+    {
+      "utc": "2026-12-12T13:59:42.451012+00:00",
+      "phase": "awaiting",
+      "index": null
+    },
+    {
+      "utc": "2026-12-12T13:59:46.053029+00:00",
+      "phase": "approved",
+      "index": null
+    },
+    {
+      "utc": "2026-12-12T13:59:51.045980+00:00",
+      "phase": "complete",
+      "index": null
+    }
+  ],
+  "timer_confirmed": true,
+  "approval_requests": 1,
+  "after": 4,
+  "trial": {
+    "id": "4d92c52c1d8e1466",
+    "phase": "complete",
+    "started_at": "2026-12-12T13:59:21.927Z",
+    "evidence": {
+      "proposal_id": "0589fe09b4c44374ab35dde4d5348b26",
+      "at": "2026-12-12T13:59:41.161+00:00",
+      "db": "exited",
+      "routes": {
+        "live": [
+          200
+        ],
+        "ready": [
+          503,
+          503,
+          503
+        ],
+        "list": [
+          503,
+          503,
+          503
+        ]
+      },
+      "matched": [
+        "live",
+        "ready",
+        "list"
+      ],
+      "first_503_at": "2026-12-12T13:59:36.331Z",
+      "proposal_at": "2026-12-12T13:59:41.371Z"
+    },
+    "result": {
+      "cleaned": true,
+      "execution_id": "e18bb085c358492da36f1a4053d5a1d1",
+      "starts": 1,
+      "live": 200,
+      "ready": 200,
+      "list": 200,
+      "detail": 200,
+      "verified_at": "2026-12-12T13:59:48.883Z",
+      "duplicate_starts": 0
+    },
+    "approved_at": "2026-12-12T13:59:43.453Z",
+    "db_started_at": "2026-12-12T13:59:44.370Z",
+    "owned": true,
+    "can_approve": false
+  }
+}

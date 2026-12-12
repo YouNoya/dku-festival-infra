@@ -1,0 +1,285 @@
+{
+  "run": "notice-unattended-0ffa8175fb45",
+  "before": {
+    "at": "2026-12-12T12:00:39.371+00:00",
+    "db": {
+      "state": "running",
+      "health": "healthy",
+      "code": 0,
+      "oom": false,
+      "api": true
+    },
+    "trusted_at": "2026-12-12T12:00:31.073+00:00",
+    "maintenance": false,
+    "incident": null,
+    "slack_configured": false,
+    "sample": {
+      "live": {
+        "status": 200,
+        "request_id": "1d97625d-54ee-475f-92f6-30f134093315",
+        "error": null,
+        "at": "2026-12-12T12:00:30.867+00:00"
+      },
+      "ready": {
+        "status": 200,
+        "request_id": "886cc2c9-f06b-4704-ab3b-773fa82d87c6",
+        "error": null,
+        "at": "2026-12-12T12:00:30.868+00:00"
+      },
+      "list": {
+        "status": 200,
+        "request_id": "edb03f0c-f399-454e-b46c-f7b3ee13e37e",
+        "error": null,
+        "at": "2026-12-12T12:00:30.871+00:00"
+      }
+    },
+    "observed": "2026-12-12T12:00:31.073+00:00",
+    "streaming": true,
+    "active": "active",
+    "boot": "enabled"
+  },
+  "timer_probe": true,
+  "timeout_s": 60,
+  "clock": "VM UTC",
+  "expected_exit": "authorized one-time clean stop (0)",
+  "version": "0.2.0",
+  "pool_size": 4,
+  "verified": true,
+  "timeline": {
+    "fallback_armed": "2026-12-12T12:00:41.963+00:00",
+    "db_stop_requested": "2026-12-12T12:00:41.965+00:00",
+    "db_stopped": "2026-12-12T12:00:42.335+00:00",
+    "authorized_clean_exit": "2026-12-12T12:00:42.537+00:00"
+  },
+  "events": [
+    {
+      "at": "2026-12-12T12:00:51.997+00:00",
+      "incident": "a1848150dd6d41dd9ee595a70f82be03",
+      "kind": "incident",
+      "label": "장애 감지",
+      "samples": [
+        {
+          "live": {
+            "status": 200,
+            "request_id": "ac8a6972-9e68-48aa-9c16-0a483bb2d30e",
+            "error": null,
+            "at": "2026-12-12T12:00:45.901+00:00"
+          },
+          "ready": {
+            "status": 503,
+            "request_id": "66dbeff1-eae6-4bb5-ad24-0dad7dab5ea8",
+            "error": null,
+            "at": "2026-12-12T12:00:47.894+00:00"
+          },
+          "list": {
+            "status": 503,
+            "request_id": "ebd06617-145b-4b06-b9b2-aeee54bd0432",
+            "error": null,
+            "at": "2026-12-12T12:00:47.896+00:00"
+          }
+        },
+        {
+          "live": {
+            "status": 200,
+            "request_id": "3000072b-9673-4bac-9a82-b53b61339807",
+            "error": null,
+            "at": "2026-12-12T12:00:47.936+00:00"
+          },
+          "ready": {
+            "status": 503,
+            "request_id": "49ef0a48-ffc8-4612-8b6d-13ef70ba37a6",
+            "error": null,
+            "at": "2026-12-12T12:00:49.940+00:00"
+          },
+          "list": {
+            "status": 503,
+            "request_id": "e948ec4b-ee0d-4641-ad62-d014e4761370",
+            "error": null,
+            "at": "2026-12-12T12:00:49.941+00:00"
+          }
+        },
+        {
+          "live": {
+            "status": 200,
+            "request_id": "17b8f69f-8d60-4d98-859b-0d101bddf1ef",
+            "error": null,
+            "at": "2026-12-12T12:00:49.979+00:00"
+          },
+          "ready": {
+            "status": 503,
+            "request_id": "1eb3f0d6-ec34-4894-9bd0-e15e43a9beb3",
+            "error": null,
+            "at": "2026-12-12T12:00:51.982+00:00"
+          },
+          "list": {
+            "status": 503,
+            "request_id": "67776129-9670-412d-9a59-feadd887221d",
+            "error": null,
+            "at": "2026-12-12T12:00:51.983+00:00"
+          }
+        }
+      ],
+      "slack": "local"
+    },
+    {
+      "at": "2026-12-12T12:00:54.129+00:00",
+      "incident": "a1848150dd6d41dd9ee595a70f82be03",
+      "kind": "dispatch",
+      "label": "DB 시작 요청",
+      "drill": "notice-unattended-0ffa8175fb45",
+      "evidence": {
+        "live": {
+          "status": 200,
+          "request_id": "84500e67-ea8c-4507-ab1b-639439489798",
+          "error": null,
+          "at": "2026-12-12T12:00:52.051+00:00"
+        },
+        "ready": {
+          "status": 503,
+          "request_id": "7ed9b909-17d2-4ec8-9288-687843353987",
+          "error": null,
+          "at": "2026-12-12T12:00:54.056+00:00"
+        },
+        "list": {
+          "status": 503,
+          "request_id": "80bae5d3-4382-4051-8f29-cb4ed7cbdb7d",
+          "error": null,
+          "at": "2026-12-12T12:00:54.057+00:00"
+        }
+      },
+      "slack": "local"
+    },
+    {
+      "at": "2026-12-12T12:00:54.431+00:00",
+      "incident": "a1848150dd6d41dd9ee595a70f82be03",
+      "kind": "started",
+      "label": "시작 명령 성공",
+      "drill": "notice-unattended-0ffa8175fb45",
+      "slack": "local"
+    },
+    {
+      "at": "2026-12-12T12:01:01.069+00:00",
+      "incident": "a1848150dd6d41dd9ee595a70f82be03",
+      "kind": "recovered",
+      "label": "서비스 회복 확인",
+      "samples": [
+        {
+          "live": {
+            "status": 200,
+            "request_id": "24034949-e9ee-401c-b11e-586c496fa4ee",
+            "error": null,
+            "at": "2026-12-12T12:00:58.607+00:00"
+          },
+          "ready": {
+            "status": 200,
+            "request_id": "97c7e631-0c58-4e1b-beed-684059616a4a",
+            "error": null,
+            "at": "2026-12-12T12:00:59.815+00:00"
+          },
+          "list": {
+            "status": 200,
+            "request_id": "6dab1394-9961-492c-af28-87a788a4c46e",
+            "error": null,
+            "at": "2026-12-12T12:00:59.819+00:00"
+          }
+        },
+        {
+          "live": {
+            "status": 200,
+            "request_id": "a06dec95-677b-42f1-934c-84f3e7f5f689",
+            "error": null,
+            "at": "2026-12-12T12:00:59.863+00:00"
+          },
+          "ready": {
+            "status": 200,
+            "request_id": "a69314bd-49ec-41cc-af14-629d58d22ec1",
+            "error": null,
+            "at": "2026-12-12T12:00:59.867+00:00"
+          },
+          "list": {
+            "status": 200,
+            "request_id": "114ce54b-4d51-408a-8d92-097fad947c5b",
+            "error": null,
+            "at": "2026-12-12T12:00:59.866+00:00"
+          }
+        },
+        {
+          "live": {
+            "status": 200,
+            "request_id": "e23b028a-a34e-429d-8e02-2a3d9f437b47",
+            "error": null,
+            "at": "2026-12-12T12:01:00.860+00:00"
+          },
+          "ready": {
+            "status": 200,
+            "request_id": "d7af7db4-4ac7-410e-8643-06477f5f0c01",
+            "error": null,
+            "at": "2026-12-12T12:01:00.865+00:00"
+          },
+          "list": {
+            "status": 200,
+            "request_id": "ea544e87-abe5-4a7d-a572-390048fc70a5",
+            "error": null,
+            "at": "2026-12-12T12:01:00.867+00:00"
+          }
+        }
+      ],
+      "db": {
+        "state": "running",
+        "health": "healthy",
+        "code": 0,
+        "oom": false,
+        "api": true
+      },
+      "drill": "notice-unattended-0ffa8175fb45",
+      "notice_id": 1,
+      "detail_matches": true,
+      "streaming": true,
+      "slack": "local"
+    }
+  ],
+  "after": {
+    "at": "2026-12-12T12:01:03.069+00:00",
+    "db": {
+      "state": "running",
+      "health": "healthy",
+      "code": 0,
+      "oom": false,
+      "api": true
+    },
+    "trusted_at": "2026-12-12T12:01:02.164+00:00",
+    "maintenance": false,
+    "incident": null,
+    "slack_configured": false,
+    "sample": {
+      "live": {
+        "status": 200,
+        "request_id": "d418a9ae-80d0-4dff-89a4-86ec767a1406",
+        "error": null,
+        "at": "2026-12-12T12:01:01.874+00:00"
+      },
+      "ready": {
+        "status": 200,
+        "request_id": "32f161f3-c2a6-4602-a44c-8a4e834de07d",
+        "error": null,
+        "at": "2026-12-12T12:01:01.883+00:00"
+      },
+      "list": {
+        "status": 200,
+        "request_id": "10be04eb-ec9c-4683-a62f-5ab7807f1eff",
+        "error": null,
+        "at": "2026-12-12T12:01:01.890+00:00"
+      }
+    },
+    "observed": "2026-12-12T12:01:02.164+00:00",
+    "streaming": true,
+    "active": "active",
+    "boot": "enabled"
+  },
+  "same_containers": true,
+  "fallback_state": "disarmed",
+  "fallback_calls": 0,
+  "fallback_returns": 0,
+  "guardian_calls": 1,
+  "journal_dispatches": 1
+}

@@ -1,0 +1,251 @@
+{
+  "20261212T115748159875Z": {
+    "docker_counts": {
+      "stop": 0,
+      "die": 0,
+      "start": 0
+    },
+    "request_ids": 12,
+    "matched": [
+      {
+        "request_id": "666b9aba-913f-429f-91d5-3595fcb59c6d",
+        "status": 200,
+        "vm_ms": 1.04
+      },
+      {
+        "request_id": "78f304ec-78a8-4b3f-a063-296ccb752553",
+        "status": 200,
+        "vm_ms": 1.432
+      },
+      {
+        "request_id": "a9953a07-b292-4d1b-a0ca-431fad591f8b",
+        "status": 200,
+        "vm_ms": 1.924
+      },
+      {
+        "request_id": "c8e2f0f3-633e-4943-9c25-b11f5cdae8ab",
+        "status": 200,
+        "vm_ms": 2.891
+      },
+      {
+        "request_id": "698023bc-d7c1-4572-859a-b21d017f2afb",
+        "status": 200,
+        "vm_ms": 7.441
+      },
+      {
+        "request_id": "cd0d1dd5-cac9-449a-bc36-2990e9c3285f",
+        "status": 200,
+        "vm_ms": 6.446
+      },
+      {
+        "request_id": "cd82923c-6fb5-463a-a561-7edba37b3e4a",
+        "status": 200,
+        "vm_ms": 1.357
+      },
+      {
+        "request_id": "9f8b9dfa-a784-4651-87af-b00fe61b640c",
+        "status": 200,
+        "vm_ms": 15.352
+      },
+      {
+        "request_id": "85ce1078-832c-4cd8-a43c-7086675cb2ea",
+        "status": 200,
+        "vm_ms": 4.531
+      },
+      {
+        "request_id": "5c16e91f-f03e-44bb-9c4a-c2a2b18be58c",
+        "status": 200,
+        "vm_ms": 1.557
+      },
+      {
+        "request_id": "0426a39a-443f-459f-8dc3-0490b3ee913d",
+        "status": 200,
+        "vm_ms": 1.916
+      },
+      {
+        "request_id": "b2696af0-ef31-41bf-bd3e-f446e2696931",
+        "status": 200,
+        "vm_ms": 2.17
+      }
+    ],
+    "all_api_503_durations_ms_in_window": [
+      2003.91,
+      2001.662,
+      2002.985,
+      2002.594,
+      2002.403,
+      2002.405,
+      2003.474,
+      2002.912,
+      2004.169,
+      2002.59,
+      2003.154,
+      2001.947,
+      2002.983,
+      2003.256,
+      2003.286,
+      2003.402,
+      2003.497,
+      2004.598,
+      2001.362,
+      2005.864,
+      2006.291,
+      2004.078,
+      2004.827,
+      2005.958
+    ]
+  },
+  "20261212T120041026152Z": {
+    "docker_counts": {
+      "stop": 1,
+      "die": 1,
+      "start": 1
+    },
+    "request_ids": 18,
+    "matched": [
+      {
+        "request_id": "ac8a6972-9e68-48aa-9c16-0a483bb2d30e",
+        "status": 200,
+        "vm_ms": 21.411
+      },
+      {
+        "request_id": "66dbeff1-eae6-4bb5-ad24-0dad7dab5ea8",
+        "status": 503,
+        "vm_ms": 2009.544
+      },
+      {
+        "request_id": "ebd06617-145b-4b06-b9b2-aeee54bd0432",
+        "status": 503,
+        "vm_ms": 2006.535
+      },
+      {
+        "request_id": "3000072b-9673-4bac-9a82-b53b61339807",
+        "status": 200,
+        "vm_ms": 2.207
+      },
+      {
+        "request_id": "e948ec4b-ee0d-4641-ad62-d014e4761370",
+        "status": 503,
+        "vm_ms": 2002.716
+      },
+      {
+        "request_id": "49ef0a48-ffc8-4612-8b6d-13ef70ba37a6",
+        "status": 503,
+        "vm_ms": 2002.72
+      },
+      {
+        "request_id": "17b8f69f-8d60-4d98-859b-0d101bddf1ef",
+        "status": 200,
+        "vm_ms": 1.82
+      },
+      {
+        "request_id": "1eb3f0d6-ec34-4894-9bd0-e15e43a9beb3",
+        "status": 503,
+        "vm_ms": 2003.624
+      },
+      {
+        "request_id": "67776129-9670-412d-9a59-feadd887221d",
+        "status": 503,
+        "vm_ms": 2004.801
+      },
+      {
+        "request_id": "24034949-e9ee-401c-b11e-586c496fa4ee",
+        "status": 200,
+        "vm_ms": 2.422
+      },
+      {
+        "request_id": "97c7e631-0c58-4e1b-beed-684059616a4a",
+        "status": 200,
+        "vm_ms": 1209.569
+      },
+      {
+        "request_id": "6dab1394-9961-492c-af28-87a788a4c46e",
+        "status": 200,
+        "vm_ms": 1213.942
+      },
+      {
+        "request_id": "a06dec95-677b-42f1-934c-84f3e7f5f689",
+        "status": 200,
+        "vm_ms": 3.009
+      },
+      {
+        "request_id": "114ce54b-4d51-408a-8d92-097fad947c5b",
+        "status": 200,
+        "vm_ms": 6.556
+      },
+      {
+        "request_id": "a69314bd-49ec-41cc-af14-629d58d22ec1",
+        "status": 200,
+        "vm_ms": 5.714
+      },
+      {
+        "request_id": "e23b028a-a34e-429d-8e02-2a3d9f437b47",
+        "status": 200,
+        "vm_ms": 4.007
+      },
+      {
+        "request_id": "d7af7db4-4ac7-410e-8643-06477f5f0c01",
+        "status": 200,
+        "vm_ms": 5.444
+      },
+      {
+        "request_id": "ea544e87-abe5-4a7d-a572-390048fc70a5",
+        "status": 200,
+        "vm_ms": 7.114
+      }
+    ],
+    "all_api_503_durations_ms_in_window": [
+      2009.544,
+      2006.535,
+      2002.716,
+      2002.72,
+      2003.624,
+      2004.801,
+      2004.927,
+      2003.89,
+      2007.48,
+      2007.755,
+      2006.266,
+      2008.142
+    ]
+  },
+  "monitor": {
+    "at": "2026-12-12T12:02:13.222+00:00",
+    "db": {
+      "state": "running",
+      "health": "healthy",
+      "code": 0,
+      "oom": false,
+      "api": true
+    },
+    "trusted_at": "2026-12-12T12:02:02.060+00:00",
+    "maintenance": false,
+    "incident": null,
+    "slack_configured": false,
+    "sample": {
+      "live": {
+        "status": 200,
+        "request_id": "9253602d-f661-46b5-9ae2-534422515c1d",
+        "error": null,
+        "at": "2026-12-12T12:02:01.864+00:00"
+      },
+      "ready": {
+        "status": 200,
+        "request_id": "490b5657-c456-449b-892a-b04fdeb5d9cc",
+        "error": null,
+        "at": "2026-12-12T12:02:01.868+00:00"
+      },
+      "list": {
+        "status": 200,
+        "request_id": "82dae708-a544-4f88-8265-049758d889a2",
+        "error": null,
+        "at": "2026-12-12T12:02:01.871+00:00"
+      }
+    },
+    "observed": "2026-12-12T12:02:02.060+00:00",
+    "streaming": true,
+    "active": "active",
+    "boot": "enabled"
+  },
+  "pc_inbox_count": 7
+}

@@ -1,0 +1,38 @@
+{
+  "trial_worker": {
+    "name": "infra-notices-fo-gateway",
+    "image": "notice-s1-evaluator-api:local",
+    "updated_utc": [
+      "2026-12-12T13:41:52.20297202Z",
+      "2026-12-12T13:53:52.009034796Z"
+    ],
+    "sources_equal": 19,
+    "compose_with_trial_image_checked": true,
+    "files_in_image_equal": 6,
+    "slots_before_after": {
+      "approval": 5,
+      "growth": 4
+    }
+  },
+  "website": {
+    "node_tests": 23,
+    "vercel_exit": 0,
+    "pages_200_and_matched": [
+      "/",
+      "/demo/index.html",
+      "/demo/approval.html",
+      "/demo/growth.html",
+      "/festival"
+    ]
+  },
+  "local_api_integration": 7,
+  "local_cache": 5,
+  "sha256": {
+    "compose.yaml": "f44f8be939eba728038fbd48705d2492970eb11983bb31eb1cc710fd640144b7",
+    "notice-api/app.py": "46f556be5439f7553f0fa7409a1078d5624ceabde13e369cf289271cd07002a3",
+    "notice-api/festival/assets/campus-stage.webp": "b75a2d5b7312c0202d859f54979ffbdb8b13531117e3d2cefd062f4af588e9fc",
+    "review-site/public/index.html": "ab11cc380b13ba8b0f37888552179b03ba388c38ffb0b85463c3dcfc8c5f8b12",
+    "review-site/public/demo/index.html": "a7ab42e56ee47f8feb8ea0cd8e0a7ce4aeeb6d6706151fb6b89f820454bd2b2e",
+    "review-site/public/demo/approval.html": "f2862d1862583fb8e23174db5dcad70c0c5f25a0a9f9408a5dd14ed4a348e5b9"
+  }
+}

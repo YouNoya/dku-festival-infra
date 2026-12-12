@@ -200,3 +200,15 @@ python -B -X utf8 scripts/measure_s2_cache.py --solid-cloud
 SSH가 끊기면 실행 시 표시한 --collect 인자로 같은 회차를 수집한다. 검산 시 새 결과 폴더를 지정한다. 원본에는 본문 대신 응답 일치 여부와 크기만 남긴다.
 
 [VM 원본](../evidence/notice-service-vm/s2-cache/20261212T080545773588Z/measurement.json) · [검산 결과](../evidence/notice-service-vm/s2-cache/20261212T080545773588Z/verification.json) · [비교 화면](../evidence/notice-service-vm/s2-cache/20261212T080545773588Z/comparison.png) · [측정 코드](../scripts/measure_s2_cache.py) · [재현 절차](../scenarios/S2-growth.md)
+
+### 평가자 검산 기준 점검
+
+20 RPS 전후 구간이 모두 중단 없이 가상 관람객 100명, 실제 19 RPS 이상, 성공률 99% 이상, 성공 로그 전수 대조를 충족해야 한다. 앱 p95와 성공당 새 세션이 **모두** 감소할 때만 목표 달성이다. 기존 검산기는 개선 여부를 판정에 반영하지 않아 고쳤다. 실측은 그대로 통과했고, 개선 후 세션 수를 400으로 설정한 가상 반례는 미달로 판정했다. [공개 화면과 검산기 10건 대조](../evidence/notice-service-vm/s2-verdict/20261212/verification.json)
+
+### 공개 재검증 · 23:00~23:03 KST
+
+격리 이미지의 연결 풀 재접속 설정 변경 후 [같은 조건으로 다시 실행](../evidence/notice-service-vm/integration-20261212/ad30887d7572c379/verification.json)했다. 두 20 RPS 구간 모두 300/300 성공, 앱 p95 23.813 → 4.813ms, 시험 VM 내부 클라이언트 p95 25.419 → 6.631ms, 새 세션 313 → 8건. 변경 후 39.997 RPS에서 600/600 성공. 연결 풀 사용 여부 비교이며 재접속 설정만의 효과는 로컬 DB 중단 시험에서 따로 비교했다.
+
+```powershell
+python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/integration-20261212/ad30887d7572c379
+```

@@ -1,0 +1,51 @@
+{
+  "scope": "Local mocked delivery and service deployment checks, no live Slack card or DB drill",
+  "local": {
+    "command": "python -B -X utf8 -m unittest discover -s scripts -p test_<module>.py",
+    "passed_by_module": {
+      "festival_notice_write": 1,
+      "festival_public": 2,
+      "festival_transfer": 3,
+      "notice_approvals": 14,
+      "notice_diagnosis": 10,
+      "notice_growth_demo": 4,
+      "notice_guardian": 15,
+      "notice_ha_entry": 3,
+      "notice_recovery_graph": 14,
+      "notice_recovery": 10,
+      "notice_release": 3,
+      "notice_review_publish": 3,
+      "notice_s1_live": 2,
+      "notice_slack": 25,
+      "notice_watch": 16
+    },
+    "passed": 125,
+    "failed": 0,
+    "excluded": [
+      "test_notice_api.py",
+      "test_s2_pair.py"
+    ]
+  },
+  "deployed": {
+    "target": "infra-notices-vm",
+    "source_matches": true,
+    "source_sha256_utf8_lf": {
+      "notice_slack_gate": "4d4b6cbff9ec0fab6b5e090fb7094e9cbe59e3e5815020356cc3310131e2312c",
+      "notice_guardian": "7395b60c7490aabb13796688379d18172b0d4647a44ac09a5830cba0467fcdc5",
+      "notice_guardian_slack": "76dc4d1b423922840f1f6df63ea84b8bf28b0032ae40b585f58f1d6d69fae96d"
+    },
+    "prior_history_preserved": 2,
+    "service_container_start_times_unchanged": true,
+    "slack_connected": true,
+    "receiver_auto_restarts": 0,
+    "observed_utc": "2026-12-12T13:37:35.997+00:00",
+    "http": {
+      "live": 200,
+      "ready": 200,
+      "list": 200
+    },
+    "db": "healthy",
+    "streaming": true,
+    "open_incident": false
+  }
+}

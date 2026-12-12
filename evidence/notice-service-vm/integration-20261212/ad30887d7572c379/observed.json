@@ -1,0 +1,284 @@
+{
+  "scenario": "growth",
+  "prior": "61e2e48181259bc1",
+  "remaining": 4,
+  "observations": [
+    {
+      "utc": "2026-12-12T14:00:22.786973+00:00",
+      "phase": "preparing",
+      "index": -1
+    },
+    {
+      "utc": "2026-12-12T14:00:35.807348+00:00",
+      "phase": "measuring",
+      "index": 0
+    },
+    {
+      "utc": "2026-12-12T14:00:48.604003+00:00",
+      "phase": "measuring",
+      "index": 1
+    },
+    {
+      "utc": "2026-12-12T14:01:07.844302+00:00",
+      "phase": "measuring",
+      "index": 2
+    },
+    {
+      "utc": "2026-12-12T14:01:20.853937+00:00",
+      "phase": "measuring",
+      "index": 3
+    },
+    {
+      "utc": "2026-12-12T14:01:33.658994+00:00",
+      "phase": "measuring",
+      "index": 4
+    },
+    {
+      "utc": "2026-12-12T14:01:59.568189+00:00",
+      "phase": "measuring",
+      "index": 5
+    },
+    {
+      "utc": "2026-12-12T14:02:19.830682+00:00",
+      "phase": "measuring",
+      "index": 6
+    },
+    {
+      "utc": "2026-12-12T14:02:32.543877+00:00",
+      "phase": "measuring",
+      "index": 7
+    },
+    {
+      "utc": "2026-12-12T14:02:51.881852+00:00",
+      "phase": "measuring",
+      "index": 8
+    },
+    {
+      "utc": "2026-12-12T14:03:04.695004+00:00",
+      "phase": "measuring",
+      "index": 9
+    },
+    {
+      "utc": "2026-12-12T14:03:23.971477+00:00",
+      "phase": "measuring",
+      "index": 10
+    },
+    {
+      "utc": "2026-12-12T14:03:43.646646+00:00",
+      "phase": "complete",
+      "index": 10
+    }
+  ],
+  "after": 3,
+  "trial": {
+    "id": "ad30887d7572c379",
+    "phase": "complete",
+    "started_at": "2026-12-12T14:00:14.778Z",
+    "index": 10,
+    "profile": "festival-pair",
+    "stages": [
+      {
+        "index": 0,
+        "target": 2,
+        "sent": 30,
+        "ok": 30,
+        "matched": 30,
+        "stop": null,
+        "actual": 2,
+        "pc_p95": 28.817,
+        "vm_p95": 24.35,
+        "db_sessions": 44,
+        "cpu_peak": 39.316,
+        "mem_min": 1291.727,
+        "visitors": 10,
+        "pool_size": 0,
+        "notice_count": 6
+      },
+      {
+        "index": 1,
+        "target": 5,
+        "sent": 75,
+        "ok": 75,
+        "matched": 75,
+        "stop": null,
+        "actual": 5,
+        "pc_p95": 27.976,
+        "vm_p95": 23.152,
+        "db_sessions": 88,
+        "cpu_peak": 39.901,
+        "mem_min": 1279.715,
+        "visitors": 25,
+        "pool_size": 0,
+        "notice_count": 6
+      },
+      {
+        "index": 2,
+        "target": 10,
+        "sent": 150,
+        "ok": 150,
+        "matched": 150,
+        "stop": null,
+        "actual": 10,
+        "pc_p95": 23.952,
+        "vm_p95": 21.882,
+        "db_sessions": 163,
+        "cpu_peak": 28.293,
+        "mem_min": 1293.004,
+        "visitors": 50,
+        "pool_size": 0,
+        "notice_count": 6
+      },
+      {
+        "index": 3,
+        "target": 20,
+        "sent": 300,
+        "ok": 300,
+        "matched": 300,
+        "stop": null,
+        "actual": 20,
+        "pc_p95": 25.419,
+        "vm_p95": 23.813,
+        "db_sessions": 313,
+        "cpu_peak": 40.488,
+        "mem_min": 1291.453,
+        "visitors": 100,
+        "pool_size": 0,
+        "notice_count": 6
+      },
+      {
+        "index": 4,
+        "target": 2,
+        "sent": 30,
+        "ok": 30,
+        "matched": 30,
+        "stop": null,
+        "actual": 2,
+        "pc_p95": 46.085,
+        "vm_p95": 40.805,
+        "db_sessions": 43,
+        "cpu_peak": 19.118,
+        "mem_min": 1290.5,
+        "visitors": 10,
+        "pool_size": 0,
+        "notice_count": 6
+      },
+      {
+        "index": 5,
+        "target": 2,
+        "sent": 30,
+        "ok": 30,
+        "matched": 30,
+        "stop": null,
+        "actual": 2,
+        "pc_p95": 9.301,
+        "vm_p95": 5.678,
+        "db_sessions": 9,
+        "cpu_peak": 20.611,
+        "mem_min": 1285.738,
+        "visitors": 10,
+        "pool_size": 4,
+        "notice_count": 6
+      },
+      {
+        "index": 6,
+        "target": 5,
+        "sent": 75,
+        "ok": 75,
+        "matched": 75,
+        "stop": null,
+        "actual": 5,
+        "pc_p95": 9.178,
+        "vm_p95": 5.884,
+        "db_sessions": 9,
+        "cpu_peak": 18.719,
+        "mem_min": 1285.5,
+        "visitors": 25,
+        "pool_size": 4,
+        "notice_count": 6
+      },
+      {
+        "index": 7,
+        "target": 10,
+        "sent": 150,
+        "ok": 150,
+        "matched": 150,
+        "stop": null,
+        "actual": 10,
+        "pc_p95": 7.513,
+        "vm_p95": 5.053,
+        "db_sessions": 8,
+        "cpu_peak": 18.227,
+        "mem_min": 1285.246,
+        "visitors": 50,
+        "pool_size": 4,
+        "notice_count": 6
+      },
+      {
+        "index": 8,
+        "target": 20,
+        "sent": 300,
+        "ok": 300,
+        "matched": 300,
+        "stop": null,
+        "actual": 20,
+        "pc_p95": 6.631,
+        "vm_p95": 4.813,
+        "db_sessions": 8,
+        "cpu_peak": 22.167,
+        "mem_min": 1281.855,
+        "visitors": 100,
+        "pool_size": 4,
+        "notice_count": 6
+      },
+      {
+        "index": 9,
+        "target": 40,
+        "sent": 600,
+        "ok": 600,
+        "matched": 600,
+        "stop": null,
+        "actual": 39.997,
+        "pc_p95": 6.755,
+        "vm_p95": 4.587,
+        "db_sessions": 8,
+        "cpu_peak": 31.034,
+        "mem_min": 1275.777,
+        "visitors": 200,
+        "pool_size": 4,
+        "notice_count": 6
+      },
+      {
+        "index": 10,
+        "target": 2,
+        "sent": 30,
+        "ok": 30,
+        "matched": 30,
+        "stop": null,
+        "actual": 2,
+        "pc_p95": 8.939,
+        "vm_p95": 5.963,
+        "db_sessions": 9,
+        "cpu_peak": 33.171,
+        "mem_min": 1283.871,
+        "visitors": 10,
+        "pool_size": 4,
+        "notice_count": 6
+      }
+    ],
+    "cleaned": true,
+    "has_evidence": true,
+    "targets": [
+      2,
+      5,
+      10,
+      20,
+      2,
+      2,
+      5,
+      10,
+      20,
+      40,
+      2
+    ]
+  }
+}

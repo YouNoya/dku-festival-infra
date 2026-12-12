@@ -2,7 +2,7 @@
 
 2026년 12월 12일 KST 갱신 · 과제 안내서 6쪽의 라이선스·출처 항목
 
-이 문서는 공지 API, Solid Cloud 배포, 장애 대응, 평가자용 웹과 CI에 사용한 외부 소프트웨어 **42개 항목**과 관리형 서비스를 기록한다. 애플리케이션과 공식 컨테이너 이미지를 한 행에 기술한 경우 소프트웨어 한 항목으로 셌다. **고정**은 소스나 lock 파일의 명시, **실측**은 프로젝트 실행 기록, **이번 로컬 조회**는 12월 11일 목록 작성 시 로컬에서 실행한 버전 명령, **태그**는 이미지·CDN 참조의 식별값을 뜻한다.
+이 문서는 공지 API, Solid Cloud 배포, 장애 대응, 평가자용 웹과 CI에 사용한 외부 소프트웨어 **43개 항목**과 관리형 서비스를 기록한다. 애플리케이션과 공식 컨테이너 이미지를 한 행에 기술한 경우 소프트웨어 한 항목으로 셌다. **고정**은 소스나 lock 파일의 명시, **실측**은 프로젝트 실행 기록, **이번 로컬 조회**는 12월 11일 목록 작성 시 로컬에서 실행한 버전 명령, **태그**는 이미지·CDN 참조의 식별값을 뜻한다.
 
 제출 범위는 프로젝트 소스·설정·의존성 선언, 보고서와 마스킹한 증빙을 기준으로 삼았다. 표의 **목록·출처 고지**는 이 문서와 의존성 선언을 제출물에 포함하는 조치다. 코드에서 설치 경로나 패키지 버전을 참조하는 구성요소의 바이너리·wheel·컨테이너 이미지·가상환경, Provider 캐시와 npm 설치 결과는 제출 ZIP에서 제외한다. 평가자 사이트의 정적 HTML·CSS·JavaScript를 점검한 결과 외부 브라우저 라이브러리 참조와 동봉 폰트는 확인되지 않았다. 사이트의 서버 패키지 설치에는 잠금 파일을 사용한다. [제출 제외 기준](README.md#인증정보와-제출-제외)
 
@@ -16,6 +16,7 @@
 | psycopg-binary | DB 드라이버의 바이너리 확장 | 3.3.3 · CPython용 `binary` extra 고정 | [API 의존성](notice-api/requirements.txt), [PyPI 3.3.3](https://pypi.org/project/psycopg/3.3.3/)의 extra 메타데이터 | LGPL-3.0-only, wheel 내부 번들은 별도 고지 | [PyPI 3.3.3](https://pypi.org/project/psycopg-binary/3.3.3/) | 목록·출처 고지. wheel·이미지 미동봉 |
 | psycopg-pool | PostgreSQL 연결 풀 | 3.3.0 · 고정 | [API 의존성](notice-api/requirements.txt) | LGPL v3 · 해당 wheel의 `LICENSE.txt` | [PyPI 3.3.0](https://pypi.org/project/psycopg-pool/3.3.0/) · [LICENSE가 든 공식 wheel](https://files.pythonhosted.org/packages/e7/c3/26b8a0908a9db249de3b4169692e1c7c19048a9bc41a4d3209cee7dbb758/psycopg_pool-3.3.0-py3-none-any.whl) | 목록·출처 고지. wheel·이미지 미동봉 |
 | Pydantic | 요청 검증·응답 모델 | 2.14.4 · 기본 API 컨테이너 실측 | [앱의 직접 import](notice-api/app.py), [버전 조회](evidence/submission/captures/20261211/runtime-versions.json) | MIT | [PyPI 2.14.4 메타데이터](https://pypi.org/project/pydantic/2.14.4/) · [상류 LICENSE](https://raw.githubusercontent.com/pydantic/pydantic/main/LICENSE) | 목록·출처 고지 |
+| websockets | Slack 승인용 Socket Mode 연결 | 15.0.1 · 고정·실측 | [준비 파일](deploy/prepare_notice_slack.py) · [VM 기록](evidence/notice-service-vm/slack-approval/20261212-2d69722a/status.json) | BSD-3-Clause | [PyPI 15.0.1](https://pypi.org/project/websockets/15.0.1/) | 출처 고지, 패키지 미동봉 |
 | LangGraph | 승인 대기·재개 흐름 | 1.2.25 · 고정·실측 | [그래프 의존성](scripts/requirements-langgraph.txt), [로컬 그래프 검증](evidence/submission/masked/notice-local/langgraph-recovery/20261203T115034828061Z/verification.json) | MIT | [PyPI 1.2.25](https://pypi.org/project/langgraph/1.2.25/) | 목록·출처 고지 |
 | langgraph-checkpoint | 그래프 상태와 직렬화 | 4.3.2 · 로컬 실측 | [로컬 그래프 검증](evidence/submission/masked/notice-local/langgraph-recovery/20261203T115034828061Z/verification.json), [복구 그래프 코드](scripts/notice_recovery_graph.py) | MIT | [PyPI 4.3.2](https://pypi.org/project/langgraph-checkpoint/4.3.2/) | 목록·출처 고지 |
 | langgraph-checkpoint-sqlite | SQLite 체크포인트 어댑터 | 3.1.3 · 고정·실측 | [그래프 의존성](scripts/requirements-langgraph.txt), [로컬 그래프 검증](evidence/submission/masked/notice-local/langgraph-recovery/20261203T115034828061Z/verification.json) | MIT | [PyPI 3.1.3](https://pypi.org/project/langgraph-checkpoint-sqlite/3.1.3/) | 목록·출처 고지 |
@@ -85,6 +86,7 @@ PostgreSQL에 포함된 모듈이므로 위 PostgreSQL 항목에 함께 집계�
 |---|---|---|
 | Vercel 플랫폼 및 Vercel Blob | 평가자 웹과 함수 호스팅, 공지 스냅샷 관리형 저장 | [사이트 배포 설정](review-site/vercel.json) · [스토리지 사용 코드](review-site/lib/notice-storage.js) · [Vercel 서비스 약관](https://vercel.com/legal/terms) · [Blob 서비스 문서](https://vercel.com/docs/vercel-blob) |
 | localhost.run | 기본 VM과 시연용 격리 환경의 읽기 전용 API를 SSH로 연결하고 HTTPS 주소 제공 | [연결 사용 기록](docs/STATUS.md) · [공식 서비스 설명](https://localhost.run/docs) · [무료 서비스 운영 조건](https://localhost.run/docs/free-tier). 공개 서비스 약관 문서는 확인되지 않았다. |
+| Slack | 비공개 알림과 승인 수신 | [승인 절차](docs/SLACK_APPROVAL.md) · [Socket Mode](https://docs.slack.dev/apis/events-api/using-socket-mode/) |
 | GitHub Actions | Terraform CI의 호스팅 실행 환경 | [Terraform CI 워크플로](.github/workflows/terraform-ci.yml) · [GitHub 추가 제품 및 기능 약관](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#actions) |
 
 `@vercel/blob` SDK, Vercel CLI, SSH 클라이언트와 CI 액션의 라이선스는 소프트웨어 표에 기재했다.
@@ -99,7 +101,7 @@ PostgreSQL에 포함된 모듈이므로 위 PostgreSQL 항목에 함께 집계�
 | [S1 시연 이미지](demo/assets/s1-recovery.png) | [제출용 요약 캡처](evidence/submission/captures/s1-recovery.png)와 같은 파일이다. [12월 4일 승인 복구 실측](evidence/notice-service-vm/s1-langgraph/20261204T062902849772Z/summary.json)을 요약했다. |
 | [README 연결 풀 그래프](docs/assets/s2-connection-pool.png) | [S2 기본 VM 실험](scenarios/S2-growth.md)의 12월 2일 20 RPS 전후 각 2회를 그렸다. 12월 12일 축제 공지 실험 수치와 구분한다. |
 
-이미지 제작·확인 도구는 위 소프트웨어 42개 항목과 별도로 관리한다. 변환 확인에는 Pillow 12.1.1을 사용했다([MIT-CMU 메타데이터](https://pypi.org/project/pillow/12.1.1/) · [라이선스 원문](https://raw.githubusercontent.com/python-pillow/Pillow/12.1.1/LICENSE)). 구성도는 draw.io 형식이며 편집기 버전은 미확인이다([공식 저장소의 Apache-2.0](https://github.com/jgraph/drawio/blob/dev/LICENSE)). 제출 대상은 사이트에서 읽는 WebP와 보고서·시연용 도표 및 구성도 원본이다. 생성 원본 PNG, 변환 라이브러리와 편집기 실행 파일은 제외한다.
+이미지 제작·확인 도구는 위 소프트웨어 43개 항목과 별도로 관리한다. 변환 확인에는 Pillow 12.1.1을 사용했다([MIT-CMU 메타데이터](https://pypi.org/project/pillow/12.1.1/) · [라이선스 원문](https://raw.githubusercontent.com/python-pillow/Pillow/12.1.1/LICENSE)). 구성도는 draw.io 형식이며 편집기 버전은 미확인이다([공식 저장소의 Apache-2.0](https://github.com/jgraph/drawio/blob/dev/LICENSE)). 제출 대상은 사이트에서 읽는 WebP와 보고서·시연용 도표 및 구성도 원본이다. 생성 원본 PNG, 변환 라이브러리와 편집기 실행 파일은 제외한다.
 
 ## 버전이 남은 범위
 

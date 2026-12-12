@@ -1,0 +1,32 @@
+[Unit]
+Description=Notice API health checks and bounded PostgreSQL recovery
+After=docker.service network-online.target
+Wants=docker.service network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=12
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I -B -u /opt/notice-guardian/notice_guardian.py monitor
+Restart=always
+RestartSec=5
+StateDirectory=notice-guardian
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/run/lock
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+MemoryMax=192M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

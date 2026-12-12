@@ -35,7 +35,7 @@ async def lifespan(application):
         return
     with ConnectionPool(
         kwargs=DB_OPTIONS, min_size=1, max_size=DB_POOL_SIZE, timeout=2,
-        check=ConnectionPool.check_connection, open=False,
+        reconnect_timeout=5, check=ConnectionPool.check_connection, open=False,
     ) as pool:
         application.state.db_pool = pool
         yield

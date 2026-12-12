@@ -28,6 +28,36 @@
 - **등록**은 관리자 인증을 거쳐 기본 DB에만 기록합니다. 대기 DB에는 변경 내역이 비동기로 복제되므로 최근 공지가 늦게 보일 수 있습니다. 기본 DB 장애 시 관리자 쓰기 전환은 지원하지 않습니다.
 - **배포**는 Terraform으로 Solid Cloud VM을 만들고 Docker Compose로 API와 DB를 실행합니다. [Terraform 관리 범위](docs/DEPLOYMENT_SCOPE.md)에서 기존 네트워크, VM 내부 설정, Vercel 구성을 구분했습니다.
 
+## 최신 통합 확인 · 12월 12일 22:59~23:03 KST
+
+| 시험 | 확인 결과 |
+|---|---|
+| [공개 S1](evidence/notice-service-vm/integration-20261212/4d92c52c1d8e1466/observed.json) | 같은 웹 세션에서 새 제안 1건 대리 승인. 첫 503부터 회복 검증까지 12.552초. 시작 1회, 중복 0회 |
+| [공개 S2](evidence/notice-service-vm/integration-20261212/ad30887d7572c379/verification.json) | 1,770건 성공 및 로그 대조. 20 RPS에서 앱 p95 23.813 → 4.813ms, 신규 세션 313 → 8건 |
+
+공개 S1은 시작한 브라우저에서 85초 안에 승인합니다. 관리자 Slack 승인은 별도 사건에 90초 동안 열립니다. 시험용 API의 연결 풀 변경과 측정 기준은 [보고서 부록 C](docs/REPORT.md#부록-c-공개-시험에서-다시-확인한-장애-대응과-성장-대응)에 정리했습니다. 아래 이전 회차와 구분해 읽어 주세요.
+
+```powershell
+python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/integration-20261212/ad30887d7572c379
+```
+
+## 기본 VM 상시 감시와 무인 복구
+
+VM의 감시기가 로컬 API와 DB를 확인하고, 허용된 종료 상태에만 한 번 시작을 시도합니다. 정비·반복 장애·원인 불명 상태에서는 운영자에게 확인을 요청합니다. 공개 S1의 수동 승인 시험과 별도입니다.
+
+정상 종료 한 건을 사전 허용한 두 번째 시험에서 중단 확인 후 **9.662초에 감지**, **18.734초에 회복 확인**을 마쳤습니다. 감시기 시작 1회, 보조 타이머 시작 0회입니다. 첫 시험에서는 타임아웃으로 보류해 타이머가 시작했습니다.
+
+```powershell
+python -B -X utf8 scripts/notice_guardian_ops.py status
+python -B -X utf8 scripts/notice_guardian_ops.py alerts
+```
+
+별도 [Slack 통합 시험](evidence/notice-service-vm/guardian-slack/notice-slack-f896ca1789cc/README.md)에서는 격리 DB의 중단 확인 후 16.717초에 조회·복제 회복을 확인했습니다. Slack 채널에서 같은 사건의 감지, 시작 요청, 명령 성공, 회복 알림 4건을 대조했습니다.
+
+[휴대폰 승인과 실제 시험 DB 복구](evidence/notice-service-vm/guardian-slack-approval/notice-approve-22c56cebc44e/README.md)에서 Slack 승인 수신부터 회복 확인까지 **30.233초**가 걸렸습니다. 감지부터는 승인 대기를 포함해 **57.288초**였습니다. 시험 DB 시작 1회, 보조 타이머 개입 0회입니다.
+
+[Slack 본인 승인과 버튼 시험](docs/SLACK_APPROVAL.md) · [알림함·Slack 연결과 점검 절차](docs/NOTICE_GUARDIAN.md) · [실험 근거](evidence/notice-service-vm/unattended/README.md)
+
 ## S1 · DB 장애를 감지하고 승인 후 복구하기
 
 앱은 응답하지만(`live` 200) DB 준비 상태와 공지 목록에서 각각 세 번 연속 503이 관측되면 감시기가 DB 상태를 확인합니다. PostgreSQL 컨테이너의 종료를 확인해야 시작을 제안합니다. LangGraph는 승인 대기 지점을 저장하고, 실행기는 SQLite의 승인 이력과 실제 DB 상태를 다시 확인합니다.

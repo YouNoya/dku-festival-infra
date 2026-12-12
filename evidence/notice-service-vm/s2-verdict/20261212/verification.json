@@ -1,0 +1,81 @@
+{
+  "source": "evidence/notice-service-vm/s2-festival/61e2e48181259bc1",
+  "exact_recalculation": true,
+  "synthetic_overrides_except_real": {
+    "real": {},
+    "more_sessions": {
+      "db_sessions": 400
+    },
+    "higher_p95": {
+      "vm_p95": 33
+    },
+    "equal_p95": {
+      "vm_p95": 32.383
+    },
+    "stop": {
+      "stop": "timeout"
+    },
+    "missing_log": {
+      "matched": 299
+    },
+    "low_rate": {
+      "actual": 18.98
+    },
+    "fewer_successes": {
+      "ok": 296,
+      "matched": 296
+    },
+    "minimum": {
+      "actual": 19,
+      "ok": 297,
+      "matched": 297
+    },
+    "worse_normalized": {
+      "db_sessions": 312,
+      "ok": 297,
+      "matched": 297
+    }
+  },
+  "comparison": {
+    "real": {
+      "python": true,
+      "web": true
+    },
+    "more_sessions": {
+      "python": false,
+      "web": false
+    },
+    "higher_p95": {
+      "python": false,
+      "web": false
+    },
+    "equal_p95": {
+      "python": false,
+      "web": false
+    },
+    "stop": {
+      "python": false,
+      "web": false
+    },
+    "missing_log": {
+      "python": false,
+      "web": false
+    },
+    "low_rate": {
+      "python": false,
+      "web": false
+    },
+    "fewer_successes": {
+      "python": false,
+      "web": false
+    },
+    "minimum": {
+      "python": true,
+      "web": true
+    },
+    "worse_normalized": {
+      "python": false,
+      "web": false
+    }
+  }
+}

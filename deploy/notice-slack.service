@@ -1,0 +1,39 @@
+[Unit]
+Description=Notice approval receiver for Slack Socket Mode
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/notice-slack/venv/bin/python -I -B /opt/notice-slack/notice_slack_gate.py
+DynamicUser=yes
+User=notice-slack
+LoadCredential=socket.json:/etc/notice-guardian/socket.json
+LoadCredential=webhook:/etc/notice-guardian/slack
+StateDirectory=notice-slack
+StateDirectoryMode=0700
+RuntimeDirectory=notice-slack
+RuntimeDirectoryMode=0700
+WorkingDirectory=/var/lib/notice-slack
+UMask=0077
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+InaccessiblePaths=-/run/docker.sock -/var/lib/notice-guardian -/etc/notice-guardian
+MemoryMax=224M
+TasksMax=32
+LimitCORE=0
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target
