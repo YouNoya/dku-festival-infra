@@ -1,86 +1,124 @@
 # 단국대학교 축제 공지 인프라
 
-축제 관람객이 공연 장소 변경과 셔틀 안내를 빠르게 확인하는 공지 서비스입니다. **가용성**을 우선으로 두고, 장애 감지·운영자 승인·복구를 연결했습니다. 요청이 몰리는 상황에서는 PostgreSQL 연결 풀의 효과를 실측했습니다. 공지는 기말과제 시연용 데이터입니다.
+공연 장소가 갑자기 바뀌면 관람객이 한꺼번에 공지를 엽니다. 이때 **DB가 멈춰도 공지를 읽을 수 있는지**, **조회 요청이 10배 늘어도 빠르게 응답하는지**를 Solid Cloud에서 검증했습니다. 설계 우선순위는 가용성, 성능과 확장 순입니다.
 
-[축제 공지 보기](https://dku-festival-review-2026.vercel.app/festival) · [S1 승인 복구](https://dku-festival-review-2026.vercel.app/demo/approval.html) · [S2 부하 시험](https://dku-festival-review-2026.vercel.app/demo/growth.html) · [자동 장애 전환](https://dku-festival-review-2026.vercel.app/demo/live.html)
+**[축제 공지 보기](https://dku-festival-review-2026.vercel.app/festival)** · [시연 홈](https://dku-festival-review-2026.vercel.app/) · [설계 보고서](docs/REPORT.md) · [실측 증빙 목록](docs/SUBMISSION_EVIDENCE.md) · [Terraform CI](https://github.com/YouNoya/dku-festival-infra/actions/workflows/terraform-ci.yml)
 
-[공개 조회 지연 개선과 실측](evidence/notice-service-vm/public-latency/20261212/README.md) · [최신 응답만 확인하기](https://dku-festival-review-2026.vercel.app/festival?observe=1)
+> 단국대학교 축제를 가정한 기말과제입니다. 공지 내용은 가상이며, 아래 결과는 실제 시험에서 측정했습니다. 공개 페이지는 학교 VPN 없이 열립니다. 관람객은 조회만 할 수 있고 공지 등록은 관리자에게만 허용됩니다.
+
+## 직접 확인하기
+
+| 궁금한 점 | 시연 방법 | 확인할 결과 |
+| --- | --- | --- |
+| DB가 멈추면 어떻게 복구하나요? | [S1 승인 복구](https://dku-festival-review-2026.vercel.app/demo/approval.html)에서 **S1 시험 시작** → 승인 대기가 뜨면 같은 브라우저에서 85초 안에 **복구 승인** | 장애 때의 HTTP 503, 승인 후 DB 시작 횟수, 공지 상세 조회 회복 |
+| 관람객이 10배 늘면 어떻게 되나요? | [S2 부하 시험](https://dku-festival-review-2026.vercel.app/demo/growth.html)에서 **S2 부하 시험 시작** → 약 4분 후 **이번 회차 증빙 보기** | 같은 요청률에서 연결 풀 적용 전후의 처리시간, 신규 DB 세션, 요청 ID와 서버 로그 |
+| 승인 없이 다른 DB가 이어받을 수 있나요? | [자동 장애 전환](https://dku-festival-review-2026.vercel.app/demo/live.html)을 시작하고 [관람객 화면](https://dku-festival-review-2026.vercel.app/festival?observe=1)을 함께 열기 | 시험 공지 조회 실패와 회복, 응답한 API의 변화 |
+
+**시험을 시작하지 않고도** [최근 공개 S1 타임라인](https://dku-festival-review-2026.vercel.app/demo/index.html)을 재생하거나 아래 명령으로 S2 기록을 검산할 수 있습니다. 실시간 시험은 한 번에 한 회차만 실행하며, 남은 회차가 있어야 시작할 수 있습니다.
+
+공개 S1과 S2는 매회 별도 API와 DB를 사용합니다. **자동 장애 전환 시험 중에는 공개 공지 화면도 일시적으로 시험 API를 조회**합니다. 시험이 끝나면 기본 서비스로 돌아옵니다.
 
 ## 아키텍처
 
-```mermaid
-flowchart TB
-  subgraph live["평시 공지 조회"]
-    visitor["관람객"] --> festival["Vercel · 축제 공지 화면"]
-    festival -->|HTTPS 중계| api["Solid Cloud 기본 VM · FastAPI"]
-    api --> db[("PostgreSQL · Compose 볼륨")]
-    festival -->|"직접 조회 실패 시"| reader["별도 VM · 읽기 전용 API"]
-    reader --> replica[("대기 PostgreSQL")]
-    db -. "비동기 WAL 복제" .-> replica
-    festival -->|"대기 경로 장애 시"| saved[("Vercel Blob · 저장된 공개 공지")]
-  end
-  subgraph lab["평가용 격리 시험"]
-    evaluator["평가자"] --> control["Vercel · 시험 시작과 결과"]
-    control --> worker["Solid Cloud · 시험 실행기"]
-    worker --> s1["S1 · DB 중단과 LangGraph 승인 복구"]
-    worker --> s2["S2 · 공지 API 부하 측정"]
-    worker --> ha["자동 전환 · HAProxy와 Patroni"]
-  end
-```
+![관람객의 공지 조회와 관리자 등록 경로를 구분한 구성도](docs/assets/architecture-01.png)
 
-Terraform으로 Solid Cloud VM을 구성하고 Docker Compose로 API와 DB를 실행합니다. 공개 S1·S2는 회차별로 별도 API와 DB를 띄웁니다. 자동 전환 시연 중에는 공개 조회 경로가 잠시 시험용 HA 구성을 거치고, 시연 종료 후 기본 서비스로 돌아옵니다. [기본 서비스 구성](docs/NOTICE_VM.md) · [API 이중화](docs/NOTICE_FAILOVER.md) · [DB 자동 승격](docs/NOTICE_AUTO_FAILOVER.md)
+[구성도 확대](docs/assets/architecture-01.png) · [VM 6대의 역할](docs/assets/architecture-02.png) · [S1·S2 시험 흐름](docs/assets/architecture-03.png) · [draw.io 원본](docs/DKU-Festival-Architecture.xml)
 
-## 실측 결과
+- **조회**는 Vercel에서 Solid Cloud의 기본 FastAPI로 전달합니다. 기본 경로가 실패하면 읽기 전용 대기 PostgreSQL을 조회하고, 그 경로까지 실패하면 Vercel Blob의 마지막 공개 저장본을 사용합니다.
+- **등록**은 관리자 인증을 거쳐 기본 DB에만 기록합니다. 대기 DB에는 변경 내역이 비동기로 복제되므로 최근 공지가 늦게 보일 수 있습니다. 기본 DB 장애 시 관리자 쓰기 전환은 지원하지 않습니다.
+- **배포**는 Terraform으로 Solid Cloud VM을 만들고 Docker Compose로 API와 DB를 실행합니다. [Terraform 관리 범위](docs/DEPLOYMENT_SCOPE.md)에서 기존 네트워크, VM 내부 설정, Vercel 구성을 구분했습니다.
 
-| 검증 | 관측 결과 | 근거 |
-| --- | --- | --- |
-| S1 · 승인 복구 | 첫 `503`부터 연속 정상 응답과 기존 공지 조회 확인까지 **15.540초**. DB 시작 **1회**, 중복 재개로 인한 추가 호출 **0회** | [공개 회차 기록](docs/STATUS.md#vercel-최신-공개-s1-타임라인) · [S1 시나리오](scenarios/S1-outage.md) |
-| S2 · 40건/초 조회 | 격리 VM에서 15초간 **600/600건** HTTP 200. VM 앱 p95 **4.712ms**. 전체 **1,185건**을 서버 로그와 대조 | [회차별 요청 증빙](evidence/notice-service-vm/s2-public-extended/20261211T074626078352Z/public-evidence.json) |
-| API VM 장애 전환 | 중단 요청부터 두 조회 경로의 연속 정상 확인까지 **6.112초**. 전환 중 `503` **2건**, A가 꺼진 구간은 B가 **101/101건** 처리 | [API 장애 전환 기록](docs/NOTICE_FAILOVER.md) |
-| 공개 접속 경로 우회 | 기본 외부 연결만 정지한 동안에도 같은 공개 주소의 목록·상세가 모두 HTTP 200. 기존 공개 공지 6건이 원본과 일치 | [공개 접속 실측](evidence/notice-service-vm/public-read-fallback/20261211T123610922981Z/verification.json) |
-| 운영 DB 중단 중 공개 조회 | 기본 PostgreSQL 중단 중 같은 공개 주소에서 대기 DB로 목록·상세 **4/4건 HTTP 200**. 공개 공지 6건 일치, 복구 후 원본 조회 및 WAL 스트리밍 재개 | [운영 회차 실측](evidence/notice-service-vm/operational-db-read-failover/20261211T125233987140Z/verification.json) |
-| 조회 가용성 | 30분 동안 목록·상세 각각 **360/360건** 성공. 각 경로의 **99.0%** 목표 충족 | [가용성 측정 요약](evidence/notice-service-vm/read-availability/20261203T090202354533Z/summary.json) |
-| DB 백업·복원 | 격리 로컬 실험에서 관측 RPO **약 0.951초**, DB 복원 RTO **6.820초**. 백업 이후의 공지 한 건은 복원되지 않음 | [복원 원시 기록](evidence/notice-local/rpo-rto/20261203T073259991766Z/measurement.json) |
+## S1 · DB 장애를 감지하고 승인 후 복구하기
 
-### S2 공개 시험 · 12월 12일
+앱은 응답하지만(`live` 200) DB 준비 상태와 공지 목록에서 각각 세 번 연속 503이 관측되면 감시기가 DB 상태를 확인합니다. PostgreSQL 컨테이너의 종료를 확인해야 시작을 제안합니다. LangGraph는 승인 대기 지점을 저장하고, 실행기는 SQLite의 승인 이력과 실제 DB 상태를 다시 확인합니다.
 
-[시험 페이지](https://dku-festival-review-2026.vercel.app/demo/growth.html)에서 **S2 부하 시험 시작**을 누르면 축제 공지 6건과 같은 DB로 연결 풀 적용 전후를 비교합니다. 가상 관람객 10 → 100명, 초당 2 → 20회가 기준입니다. 약 4분 뒤 결과와 회차 증빙을 확인합니다. 이번에는 1,770건 모두 성공했고 100명 구간 앱 p95는 32.383 → 5.625 ms, 신규 DB 세션은 313 → 8건으로 줄었습니다. [실측과 비용](scenarios/S2-growth.md) · [오프라인 검산](evidence/notice-service-vm/s2-festival/61e2e48181259bc1/verification.json)
+| 시험 | 확인한 결과 |
+| --- | --- |
+| [12월 10일 공개 승인 복구](evidence/notice-service-vm/latest-s1-timeline/20261210T113553117757Z/verification.json) | 첫 503부터 연속 정상 응답과 상세 조회 확인까지 **15.540초**. DB 시작 **1회**, 중복 재개로 추가된 시작 **0회** |
+| [12월 4일 기본 VM](evidence/notice-service-vm/s1-langgraph/20261204T062902849772Z/summary.json) | 승인 대기 중 프로세스를 종료한 뒤 새 프로세스에서 같은 제안을 재개했습니다. 첫 503부터 준비 상태와 목록이 각각 세 번 연속 200이 될 때까지 **28.063초** |
 
-    python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/s2-festival/61e2e48181259bc1
+두 회차는 환경과 측정 종료 조건이 달라 복구 속도를 직접 비교하지 않습니다. [S1 타임라인과 제안 누락 원인](scenarios/S1-outage.md) · [승인 복구와 보조 타이머 대조](evidence/submission/captures/20261211/s1-approval.png)
 
-### S2 추가 검증 · 공지 목록 캐시
+## S2 · 공지 조회 요청이 10배 늘었을 때
 
-두 조건에서 각각 3,600건을 모두 처리했다. 캐시를 켜자 목록 SQL은 3,600회에서 90회로 97.50% 줄었다. 적중은 3,510건(97.50%)이었다. 요청 ID 7,200개를 API 로그와 대조했고, PostgreSQL의 pg_stat_statements 집계가 각 구간의 캐시 미적중 또는 우회 횟수와 일치했다. VM과 디스크를 추가하지 않았다. 응답 크기는 5,911바이트로 같았고 조건별 전송 본문은 21.28 MB였다. DB 조회 작업은 줄었지만 부록 A의 CDN 요청량과 월 예산 가정은 그대로다. 실제 청구액 절감이나 증설을 피할 수 있는 기간은 측정하지 않았다.
+12월 12일에는 가상 관람객 한 명이 5초에 한 번씩 목록을 조회하도록 요청 시각을 나눴습니다. **10명은 초당 2건, 100명은 초당 20건**에 해당합니다. 같은 시험 DB와 축제 공지 6건을 유지하고 PostgreSQL 연결 풀 크기를 0에서 4로 바꿨습니다.
 
-캐시는 기본값 0(끔)이며 S2 격리 비교에서만 2초로 설정했다. 기존 공개 S2 버튼은 연결 풀을 비교한다. 아래 명령은 저장된 결과만 읽는다.
+| 100명 구간 · 각 15초 | 연결 풀 끔 | 최대 4개 | 변화 |
+| --- | ---: | ---: | ---: |
+| 실제 요청률 | 19.999건/초 | 20.000건/초 | 목표 20건/초 |
+| HTTP 200 | 300/300 | 300/300 | 성공률 100% 유지 |
+| VM 앱 처리시간 p95 | 32.383 ms | 5.625 ms | **82.63% 단축** |
+| 신규 DB 세션 | 313개 | 8개 | **305개 감소** |
 
-```powershell
-python -B -X utf8 scripts/verify_s2_cache.py evidence/notice-service-vm/s2-cache/20261212T080545773588Z
-```
+풀 적용 후에는 20건/초 구간 요청의 95%가 5.625 ms 이내에 처리됐습니다. 측정기는 시험 VM 내부에서 요청을 보냈고, 앱 처리시간은 서버 로그에서 확인했습니다. 전체 1,770건이 성공했고 요청 ID도 모두 일치했습니다. 풀 적용 후에만 추가한 초당 40건 구간은 600/600건이 성공했습니다. 최대 처리량은 확인하지 않았습니다.
 
-[VM 원본](evidence/notice-service-vm/s2-cache/20261212T080545773588Z/measurement.json) · [검산 결과](evidence/notice-service-vm/s2-cache/20261212T080545773588Z/verification.json) · [비교 화면](evidence/notice-service-vm/s2-cache/20261212T080545773588Z/comparison.png) · [측정 코드](scripts/measure_s2_cache.py) · [재현 절차](scenarios/S2-growth.md)
+[12월 12일 측정 데이터](evidence/notice-service-vm/s2-festival/61e2e48181259bc1/measurement.json) · [검산 결과](evidence/notice-service-vm/s2-festival/61e2e48181259bc1/verification.json) · [조건·비용·포스트모템](scenarios/S2-growth.md)
 
-### S2 기본 VM 연결 풀 적용 전후 · 12월 2일
+### 별도 실험 · 같은 목록을 반복해서 읽을 때
 
-![초당 20건 목표. 연결 풀 적용 전후 VM 앱 p95 51.843–61.504ms에서 7.395–8.616ms, DB 신규 세션 313–316건에서 9–11건](docs/assets/s2-connection-pool.png)
+목록 캐시를 2초로 설정하자 같은 3,600건을 처리하는 동안 목록 SQL 실행이 **3,600회에서 90회로 감소**했습니다. 캐시 적중률은 **97.50%**였습니다. API 기본값은 캐시 끔입니다. 공개 S2 버튼은 연결 풀의 효과를 비교하며, 캐시 실험은 따로 수행했습니다. 실제 요금 절감액은 측정하지 않았습니다.
 
-위 그래프는 **목표 20건/초에서 전후 각 2회** 측정한 결과입니다. 40건/초는 연결 풀 적용 상태에서 격리 VM 내부로 보낸 별도 실험입니다. 장시간 처리량과 Vercel을 포함한 외부 접속 경로의 처리량은 별도 측정이 필요합니다. [S2 측정 조건과 전후 수치](scenarios/S2-growth.md)
+![목록 캐시 적용 전후 요청 수와 DB 조회 비교](evidence/notice-service-vm/s2-cache/20261212T080545773588Z/comparison.png)
+
+[캐시 측정 데이터](evidence/notice-service-vm/s2-cache/20261212T080545773588Z/measurement.json) · [검산 결과](evidence/notice-service-vm/s2-cache/20261212T080545773588Z/verification.json) · [12월 2일 기본 VM 연결 풀 비교 그래프](docs/assets/s2-connection-pool.png) · [12월 11일 40건/초 별도 시험](evidence/notice-service-vm/s2-public-extended/20261211T074626078352Z/public-evidence.json)
+
+## 관람객이 실제로 기다린 시간
+
+12월 12일 공개 사이트에서 Chrome으로 첫 목록 → 상세 → 목록 복귀를 각 5회 측정했습니다. 전송 압축과 목록 변경 확인을 적용한 뒤 **첫 목록이 보이기까지 걸린 시간의 중앙값은 2.682초에서 1.097초로 줄었습니다.**
+
+| 동작 | 변경 전 화면 표시 | 개선 후 화면 표시 | 개선 후 최신 API 응답 |
+| --- | ---: | ---: | ---: |
+| 첫 목록 | 2.682초 | 1.097초 | 1.029초 |
+| 상세 열기 | 1.298초 | 0.006초 | 1.135초 |
+| 목록 복귀 | 2.394초 | 0.006초 | 1.027초 |
+
+상세와 복귀의 **0.006초는 미리보기 시간**입니다. 같은 탭에서 15초 이내에 받은 정상 목록을 먼저 보여 주고, 매번 서버에 최신 내용을 확인합니다. 최종 15건 모두 기본 Solid Cloud 경로에서 HTTP 200을 받았습니다. [미리보기 없이 조회](https://dku-festival-review-2026.vercel.app/festival?observe=1) · [측정 방법과 한계](evidence/notice-service-vm/public-latency/20261212/README.md) · [브라우저 표본](evidence/notice-service-vm/public-latency/20261212/measurement.json)
+
+## 가용성과 데이터 복구
+
+| 시험 범위 | 관측 결과 |
+| --- | --- |
+| [기본 DB 정지 중 공개 조회](evidence/notice-service-vm/operational-db-read-failover/20261211T125233987140Z/verification.json) | 대기 DB에서 목록·상세 **4/4건 HTTP 200**. 공지 6건 일치, 원본 복구 후 복제 재개 |
+| [외부 중계 중단](evidence/notice-service-vm/public-read-fallback/20261211T123610922981Z/verification.json) | 같은 공개 주소에서 저장본으로 목록·상세 조회 성공 |
+| [API VM 한 대 중단](docs/NOTICE_FAILOVER.md) | 전환 중 503 두 건. 중단 요청부터 연속 정상 확인까지 **6.112초**. A가 꺼진 동안 B가 **101/101건** 처리 |
+| [격리 DB 자동 승격](docs/NOTICE_AUTO_FAILOVER.md) | Patroni가 대기 DB를 승격하고 기존 주 DB가 대기 노드로 재합류. 운영 환경에서는 조회만 전환 |
+| [VPN·SSH 경로의 30분 가용성](evidence/notice-service-vm/read-availability/20261203T090202354533Z/summary.json) | 목록·상세 각각 **360/360건** 성공으로 경로별 목표 99.0% 충족. 공개 사이트의 월간 가용성은 미측정 |
+| [격리 로컬 백업 복원](evidence/notice-local/rpo-rto/20261203T073259991766Z/measurement.json) | 백업 기준부터 모의 장애까지 약 **0.951초**, 장애 선언부터 복원 검증까지 **6.820초**. 백업 이후 공지 1건은 미복원 |
 
 ## 실행과 재현
 
-| 할 일 | 문서 |
-| --- | --- |
-| 로컬에서 축제 공지와 API 실행 | [Docker Compose 시작·종료](docs/RUNBOOK.md#로컬-공지-api-v020) |
-| 저장된 실험 기록으로 진단 테스트 10개 실행 | [오프라인 진단과 제출용 증빙 경로](docs/RUNBOOK.md#저장된-실험-증빙-진단) |
-| 현재 배포와 Terraform 재현 범위 | [관리 자원·배포·실측 대조](docs/DEPLOYMENT_SCOPE.md) |
-| Solid Cloud 배포와 SSH 접속 | [기본 VM 운영](docs/NOTICE_VM.md) · [Terraform 삭제 후 재생성](docs/RUNBOOK.md#서비스용-terraform-삭제-후-재생성) |
-| 평가자 화면에서 시험 시작 | [S1 승인 복구](docs/RUNBOOK.md#vercel-s1-장애-감지와-승인-복구) · [S2 부하 시험](docs/RUNBOOK.md#vercel-s2-요청량-증가) |
-| 코드 검사 | [Terraform CI 워크플로](.github/workflows/terraform-ci.yml) · [12월 11일 실행 결과 · 제출 사본](evidence/submission/captures/20261211/ci-verification.json) |
-| 비용과 외부 구성요소 확인 | [월 비용·사용자당 비용](docs/COST_ESTIMATE.md) · [라이선스·출처](THIRD_PARTY.md) |
-| 설계·제출 자료 확인 | [보고서](docs/REPORT.md) · [증빙 목록](docs/SUBMISSION_EVIDENCE.md) · [상태 문서](docs/STATUS.md) |
+### 저장된 결과 검산
 
-전체 실행·검증 명령은 [운영 및 재현 안내](docs/RUNBOOK.md)에 있습니다. 공개 시연 주소는 VPN 없이 열 수 있으며, Solid Cloud VM에 직접 접속하려면 학교 VPN이 필요합니다.
+프로젝트 루트에서 Python으로 실행합니다. 아래 명령은 저장된 표본을 읽으며, VPN 연결이나 새 부하 시험이 필요 없습니다.
+
+```powershell
+python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/s2-festival/61e2e48181259bc1
+python -B -X utf8 scripts/verify_s2_cache.py evidence/notice-service-vm/s2-cache/20261212T080545773588Z
+```
+
+### 로컬 화면 미리보기
+
+Python과 Node.js가 설치된 환경에서 다음 명령을 실행한 뒤 [로컬 체험 홈](http://127.0.0.1:18766/)을 엽니다. 예시 공지와 저장된 기록으로 화면을 확인할 수 있습니다. 종료하려면 `Ctrl+C`를 누릅니다.
+
+```powershell
+$reviewBundle = python -B -X utf8 scripts/build_review_site.py
+node scripts/preview_review_site.cjs $reviewBundle 18766
+```
+
+실제 API와 PostgreSQL은 [로컬 Docker Compose 실행 안내](docs/RUNBOOK.md#로컬-공지-api-v020)를 따릅니다. Solid Cloud VM에 직접 접속할 때는 학교 VPN이 필요합니다.
+
+### 테스트와 CI
+
+12월 12일 제출 후보([`c929733`](https://github.com/YouNoya/dku-festival-infra/commit/c9297331b37126b10544d72bf6752d6b4250e525))에서 로컬 테스트 **121개**가 통과했습니다. 감시·승인·복구 등 Python 85개, Linux S2 2개, Docker API 7개, 캐시 5개, Node.js 22개입니다.
+
+GitHub Actions는 push와 pull request에서 **Terraform 네 구성**의 형식, 초기화, 유효성, TFLint를 검사합니다. 앱 테스트는 로컬에서 실행하며, GitHub에 푸시해도 클라우드 배포는 실행되지 않습니다. [워크플로](.github/workflows/terraform-ci.yml) · [12월 12일 CI 통과 기록](https://github.com/YouNoya/dku-festival-infra/actions/runs/48967459244)
+
+| 목적 | 문서 |
+| --- | --- |
+| 운영·재현 | [전체 실행 안내](docs/RUNBOOK.md) · [저장된 증빙 진단](docs/RUNBOOK.md#저장된-실험-증빙-진단) · [기본 VM 접속](docs/NOTICE_VM.md) |
+| 구축·재생성 | [배포 범위](docs/DEPLOYMENT_SCOPE.md) · [서비스 VM 삭제 후 재생성](docs/RUNBOOK.md#서비스용-terraform-삭제-후-재생성) |
+| 설계·비용 | [보고서](docs/REPORT.md) · [월 비용과 사용자당 비용](docs/COST_ESTIMATE.md) · [프로젝트 진행 기록](docs/STATUS.md) |
 
 ## 인증정보와 제출 제외
 
-실제 인증정보, `.local/`, `.terraform/`, `.env`, 실제 `tfvars`·`tfstate`·`tfplan`, SSH 개인키와 원시 DB 백업은 제출과 Git에서 제외합니다. [제출용 증빙 기준](docs/SUBMISSION_EVIDENCE.md) · [외부 라이선스](THIRD_PARTY.md) · [AI 활용 기록](ai-log.md)
+API 키, 비밀번호, SSH 개인키, 실제 `tfvars`·`tfstate`·`tfplan`, `.local/`, `.terraform/`, `.env`, DB 백업 원본은 Git과 제출물에서 제외합니다. [제출용 증빙 기준](docs/SUBMISSION_EVIDENCE.md) · [라이선스·출처](THIRD_PARTY.md) · [AI 활용 기록](ai-log.md)
