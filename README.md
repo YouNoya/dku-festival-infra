@@ -2,7 +2,7 @@
 
 공연 장소가 갑자기 바뀌면 관람객이 한꺼번에 공지를 엽니다. 이때 **DB가 멈춰도 공지를 읽을 수 있는지**, **조회 요청이 10배 늘어도 빠르게 응답하는지**를 Solid Cloud에서 검증했습니다. 설계 우선순위는 가용성, 성능과 확장 순입니다.
 
-**[YouTube 시연 영상 보기](https://youtu.be/rbYHlRBRXxk)** · [축제 공지 보기](https://dku-festival-review-2026.vercel.app/festival) · [시연 홈](https://dku-festival-review-2026.vercel.app/) · [보고서 PDF](docs/REPORT.pdf) · [Markdown](docs/REPORT.md) · [실측 증빙 목록](docs/SUBMISSION_EVIDENCE.md) · [Terraform CI](https://github.com/YouNoya/dku-festival-infra/actions/workflows/terraform-ci.yml)
+**[YouTube 시연 영상 보기](https://youtu.be/rbYHlRBRXxk)** · [축제 공지 보기](https://dku-festival-review-2026.vercel.app/festival) · [시연 홈](https://dku-festival-review-2026.vercel.app/) · [보고서 PDF](docs/REPORT.pdf) · [Markdown](docs/REPORT.md) · [실측 증빙 목록](docs/SUBMISSION_EVIDENCE.md) · [GitHub 소스](https://github.com/YouNoya/dku-festival-infra) · [Terraform CI](https://github.com/YouNoya/dku-festival-infra/actions/workflows/terraform-ci.yml)
 
 > 단국대학교 축제를 가정한 기말과제입니다. 공지 내용은 가상이며, 아래 결과는 실제 시험에서 측정했습니다. 공개 페이지는 학교 VPN 없이 열립니다. 관람객은 조회만 할 수 있고 공지 등록은 관리자에게만 허용됩니다.
 
@@ -149,11 +149,20 @@ python -B -X utf8 scripts/notice_guardian_ops.py alerts
 
 ## 실행과 재현
 
+제출본의 압축을 푼 상위 폴더에서 PowerShell을 열고 학번을 실제 숫자로 바꾸세요. 대괄호까지 실제 폴더 이름이므로 아래 한 줄로 이동합니다. 이미 프로젝트 루트라면 생략하세요.
+
+```powershell
+Set-Location -LiteralPath '.\[학번]'
+```
+
 ### 저장된 결과 검산
 
 프로젝트 루트에서 Python으로 실행합니다. 아래 명령은 저장된 표본을 읽으며, VPN 연결이나 새 부하 시험이 필요 없습니다.
 
 ```powershell
+# 12월 13일 공개 회차 → 이전 자동 전환 회차 → 초기 전후 비교
+python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/public-review-20261213
+python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/s2-festival-auto/57f911c03c5d4ae7
 python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/s2-festival/61e2e48181259bc1
 python -B -X utf8 scripts/verify_s2_cache.py evidence/notice-service-vm/s2-cache/20261212T080545773588Z
 ```
@@ -171,7 +180,23 @@ node scripts/preview_review_site.cjs $reviewBundle 18766
 
 ### 테스트와 CI
 
-12월 13일 제출 후보에서 로컬 Python **143개**와 웹 Node.js **29개**를 통과했습니다. 웹 테스트는 제출 후보에서 새로 빌드한 파일 38개를 사용했습니다. Docker 통합 시험과 실제 VM 실험은 각 증빙의 실행 시점을 기준으로 구분합니다.
+12월 13일 제출 후보에서 로컬 Python **156개**와 웹 Node.js **29개**를 통과했습니다. 웹 테스트는 제출 후보에서 새로 빌드한 파일 38개를 사용했습니다. Docker 통합 시험과 실제 VM 실험은 각 증빙의 실행 시점을 기준으로 구분합니다.
+
+Python 가상 환경을 활성화하고 Node.js와 npm이 설치된 상태에서 실행합니다. Node가 대괄호를 패턴으로 처리하지 않도록 테스트 파일은 아래 상대 경로로 지정합니다. 종료 코드와 함께 실행 건수를 확인하세요.
+
+```powershell
+python -m pip install -r scripts/requirements-langgraph.txt
+npm ci --prefix review-site --ignore-scripts
+Push-Location -LiteralPath .\scripts
+try {
+    python -B -X utf8 -m unittest test_notice_slack test_notice_guardian test_notice_approvals test_notice_recovery_graph test_notice_recovery test_notice_watch test_notice_diagnosis test_notice_s1_live test_notice_growth_demo test_verify_s2_festival test_festival_public test_festival_transfer test_notice_release test_s2_pair test_notice_ha_entry test_festival_notice_write test_notice_review_publish
+} finally { Pop-Location }
+$env:REVIEW_BUNDLE = python -B -X utf8 scripts/build_review_site.py
+node --test "scripts/test_*.cjs"
+Remove-Item Env:REVIEW_BUNDLE
+```
+
+[12월 13일 결과 요약](docs/SUBMISSION_EVIDENCE.md) · [CI 7회차 기록](evidence/github-actions/20261213-terraform-ci/verification.json)
 
 GitHub Actions는 push와 pull request에서 **Terraform 네 구성**의 형식, 초기화, 유효성, TFLint를 검사합니다. 앱 테스트는 로컬에서 실행하며, GitHub에 푸시해도 클라우드 배포는 실행되지 않습니다. [워크플로](.github/workflows/terraform-ci.yml) · [GitHub Actions 실행 목록](https://github.com/YouNoya/dku-festival-infra/actions/workflows/terraform-ci.yml)
 

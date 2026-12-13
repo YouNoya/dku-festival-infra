@@ -1,0 +1,182 @@
+{
+  "head_sha": "07fa7b641732c6bc582634a49f7e8aec57b98e17",
+  "name": "Terraform CI",
+  "html_url": "https://github.com/YouNoya/dku-festival-infra/actions/runs/49098066929",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "push",
+  "run_number": 7,
+  "head_branch": "main",
+  "created_at": "2026-12-13T10:24:53Z",
+  "updated_at": "2026-12-13T10:25:10Z",
+  "checks": [
+    {
+      "name": "Check terraform/smoke-vm",
+      "result": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check formatting and validate configuration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run TFLint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Check terraform/notice-failover",
+      "result": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check formatting and validate configuration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run TFLint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Check terraform/notice-service",
+      "result": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check formatting and validate configuration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run TFLint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Check terraform/notice-ha",
+      "result": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check formatting and validate configuration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run TFLint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

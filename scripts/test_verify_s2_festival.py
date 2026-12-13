@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from verify_s2_festival import comparison, verify
+from verify_s2_festival import comparison, verify, verify_public
 
 
 class S2VerdictTests(unittest.TestCase):
@@ -49,3 +49,45 @@ class S2VerdictTests(unittest.TestCase):
             result = verify(root)
             self.assertEqual(result["session_drop_pct"],-27.8)
             self.assertFalse(result["target_met"])
+
+
+class PublicReviewTests(unittest.TestCase):
+    directory = Path(__file__).resolve().parents[1] / "evidence/notice-service-vm/public-review-20261213"
+
+    def setUp(self):
+        self.api, self.proof = [
+            json.loads((self.directory / filename).read_text(encoding="utf8"))
+            for filename in ("s2.json", "proof.json")
+        ]
+
+    def test_reported_run(self):
+        result = verify(self.directory)
+        self.assertEqual(result["unique_matches"], 1770)
+        self.assertEqual(result["decision_to_switch_s"], 7.999)
+        self.assertEqual((result["p95_drop_pct"], result["session_drop_pct"]), (62.79, 97.44))
+        self.assertTrue(result["target_met"])
+
+    def test_replayed_request(self):
+        first, second = self.proof["stages"][0]["samples"][:2]
+        second["vm_log"]["request_id"] = second["request_id"] = first["request_id"]
+        with self.assertRaisesRegex(ValueError, "log mismatch"):
+            verify_public(self.api, self.proof)
+
+    def test_modified_summary(self):
+        self.api["stages"][8]["vm_p95"] = self.proof["stages"][8]["vm_p95"] = 0
+        with self.assertRaisesRegex(ValueError, "metrics"):
+            verify_public(self.api, self.proof)
+
+    def test_missing_samples(self):
+        self.proof["stages"][9]["samples"].pop()
+        with self.assertRaisesRegex(ValueError, "missing slots"):
+            verify_public(self.api, self.proof)
+
+    def test_session_regression(self):
+        self.api["stages"][8]["db_sessions"] = self.proof["stages"][8]["db_sessions"] = 400
+        self.assertFalse(verify_public(self.api, self.proof)["target_met"])
+
+    def test_switch_out_of_order(self):
+        self.api["switched_at"] = self.proof["switched_at"] = self.api["started_at"]
+        with self.assertRaisesRegex(ValueError, "decision order"):
+            verify_public(self.api, self.proof)

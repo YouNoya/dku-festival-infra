@@ -158,7 +158,7 @@ flowchart TB
 
 재생성 검증에서는 별도 시험 데이터로 기능을 확인했다. 기본 서비스 DB의 복원 범위는 7장의 별도 백업·복원 결과를 따른다. 이중화의 `nodes` 출력은 이름·구조·민감 설정을 그대로 유지해 `outputs.tf`로 옮겼다. `terraform.tfvars.example`에 다섯 변수의 예시 값을 분리했다. [이중화 출력](../terraform/notice-failover/outputs.tf) · [예시 입력](../terraform/notice-failover/terraform.tfvars.example) [기본 VM 정리 시 데이터 영향](NOTICE_VM.md#서비스-중지와-terraform-정리)
 
-12월 11일 비공개 GitHub 저장소의 CI에서 **Terraform 구성 4개**가 포맷 검사, 읽기 전용 초기화, 구성 검증, TFLint를 통과했다. 첫 실행의 CloudStack Provider Linux 체크섬 누락은 같은 버전의 Linux 체크섬을 잠금 파일에 추가해 해결했다. CI 작업은 소스 검사로 구성했으며 VPN을 통한 배포는 기존 PowerShell·SSH 절차로 수행한다. [CI 워크플로](../.github/workflows/terraform-ci.yml) · [실행 및 Gitleaks 검증](../evidence/submission/captures/20261211/ci-verification.json)
+12월 13일 CI 7회차에서 **Terraform 네 구성**의 포맷, 읽기 전용 초기화, 유효성, TFLint 검사가 통과했다. 첫 실행의 Linux 체크섬 누락은 동일 버전의 잠금 파일을 보완해 해결했다. 배포는 VPN에서 별도로 수행한다. [워크플로](../.github/workflows/terraform-ci.yml) · [7회차](../evidence/github-actions/20261213-terraform-ci/verification.json) · [최신 CI](https://github.com/YouNoya/dku-festival-infra/actions/workflows/terraform-ci.yml)
 
 ![그림 2. Terraform 배포 범위와 Solid Cloud VM 6대의 역할](assets/architecture-02.png)
 
@@ -478,9 +478,9 @@ S2 검산기가 앱 처리시간과 신규 세션 중 하나만 개선돼도 성
 | 항목 | 현재 사용과 비용 확인 범위 |
 |---|---|
 | Solid Cloud | 학교가 배정한 교육용 쿼터에서 Small VM **6대**를 사용했다. 총 6 vCPU·12 GiB 메모리·120 GiB 루트 디스크를 할당받았다. 교육용 할당량 내 학생 개인 부담은 **0원**이다. 학교 부담액은 미확인이다. [자원 조사](DEPLOYMENT_SCOPE.md#현재-배포) · [학교 제공 안내](https://cms.dankook.ac.kr/web/swcup/solid-cloud-2.0) |
-| Vercel 웹·함수·Blob | 12월 11일에는 Hobby 납부액 $0.00이었다. 13일 Pro로 전환하며 **미화 20달러(US$20)를 결제**했다. 결제액은 프로젝트 운영자 확인 기준이다. 관리 도구로 Pro 활성 상태와 Blob 사용 가능 상태를 확인했다. 영수증·세금·추가 사용료는 별도 대조하지 않았다. [요금제](https://vercel.com/docs/plans/pro-plan) |
+| Vercel 웹·함수·Blob | 12월 11일에는 Hobby 납부액 $0.00이었다. 13일 Pro로 전환하며 **미화 20달러(US$20)를 결제**했다. 결제액은 프로젝트 운영자 확인 기준이다. 12월 13일 Pro 활성, 미납 $0과 다음 청구 예상 $20을 확인했다. 영수증·세금·추가 사용료는 별도 대조하지 않았다. [요금제](https://vercel.com/docs/plans/pro-plan) |
 | localhost.run | 주소가 바뀔 수 있는 무료 임시 HTTPS 중계를 사용한다. 유료 고정 주소는 예산 옵션이다. [중계 실행 코드](../scripts/notice_festival_relay.py) · [무료 이용 조건](https://localhost.run/docs/free-tier) |
-| GitHub Actions | 비공개 저장소에서 기본 Ubuntu 러너로 Terraform CI를 실행했다. 포함량 이내면 추가 요금이 없으며 실제 사용량과 청구는 미확인이다. [CI 결과](../evidence/submission/captures/20261211/ci-verification.json) · [GitHub 과금 기준](https://docs.github.com/en/billing/concepts/product-billing/github-actions) |
+| GitHub Actions | 7회차까지 비공개 상태에서 실행했다. 공개 저장소의 표준 Ubuntu 러너는 무료다. 과거 청구액은 미확인이다. [CI 결과](../evidence/github-actions/20261213-terraform-ci/verification.json) · [GitHub 과금 기준](https://docs.github.com/en/billing/concepts/product-billing/github-actions) |
 
 **확인한 개인 지출은 Vercel US$20**이다. 월간 활성 사용자 100명을 가정해 결제분만 나누면 1인당 $0.20이다. 실제 활성 사용자 수와 모든 서비스의 청구 합계는 미확인이다. 운영 조회 대기에는 기존 시험 VM을 재사용했고 S2의 풀 전환으로 추가한 VM·디스크는 없다.
 
@@ -518,7 +518,7 @@ AWS Lightsail 서울의 공인 IPv4 포함 Linux Small-2GB 번들을 **월 $12/�
 | 설계 20점 | 공개 조회 및 운영 구성도, 요청·배포·승인 흐름, HAProxy·DB 복제·게시본·접근 통제 | 원본 장애 시 읽기 우회 확인. 운영 쓰기와 Blob 중단 시 전환 미검증 |
 | 구축·재현성 12점 | Terraform으로 만든 운영·시험 VM, 기본 구성 삭제·재생성·API 재검증, 변수 예시와 잠금 파일. [재생성 원본](../evidence/notice-service-vm/terraform-rebuild/20261204T100516244416Z/verification.json) | 기본 구성에 삭제·재생성 실측 적용. 외부 설정은 별도 배포 |
 | 검증·수치 15점 | S2 부하, API VM 전환, 30분 SLO, 백업과 로컬 RPO·RTO, 공개 DB 우회 | 측정 시점·부하·접속 경로별 판정. 월간 SLO와 최대 처리량 미측정 |
-| 보안·DevSecOps 10점 | 접근 분리, 고정 복구 대상, TFLint·GitHub Actions CI, 마스킹, 라이선스 목록. [CI 결과](../evidence/submission/captures/20261211/ci-verification.json) · [라이선스 고지](../THIRD_PARTY.md) | CI는 네 구성의 소스 검사. 최종 ZIP의 포함·제외는 패키징 시 확인 |
+| 보안·DevSecOps 10점 | 접근 분리, 고정 복구 대상, TFLint·GitHub Actions CI, 마스킹, 라이선스 목록. [CI 결과](../evidence/github-actions/20261213-terraform-ci/verification.json) · [라이선스 고지](../THIRD_PARTY.md) | CI는 네 구성의 소스 검사. ZIP 내부 경로·파일 해시와 제출 제외 항목 검사 |
 | AI 활용 8점 | 실제 오류 사례와 확인 절차, 수정 후 재검증. [AI 활용 기록](../ai-log.md) | 실시간 복구는 측정 규칙과 승인으로 실행 |
 | 창의·상용화 7점 | 승인 재개·중복 방지, 교육용 자원, Vercel 실결제 20달러와 이전 월·사용자당 예산 | 실제 활성 사용자 수와 전체 청구 합계는 미확인 |
 | 시나리오 대응 20점 | S1 Slack·웹 승인과 타이머 복구, S2 10배 자동 풀 전환 및 40 RPS 추가 실험, 타임라인과 포스트모템. [원본·캡처 대조](../evidence/submission/captures/20261211/cross-check.json) | S1과 S2의 원시 증빙·제출용 요약 연결 |
@@ -628,3 +628,25 @@ VM과 디스크를 추가하지 않았다. 응답 크기는 5,911바이트로 �
 앱 p95가 79.79%, 성공당 신규 세션이 97.44% 줄어 두 개선 목표를 달성했다. 변경 후에만 추가로 측정한 39.997 RPS에서도 600건이 모두 성공했다. 부록 A의 이전 회차와 부록 B의 캐시 실험은 별도다.
 
 [S1 기록](../evidence/notice-service-vm/integration-20261212/4d92c52c1d8e1466/observed.json) · [Slack 승인](../evidence/notice-service-vm/guardian-slack-approval/notice-approve-22c56cebc44e/README.md) · [재접속 비교](../scenarios/S1-outage.md) · [S2 원본](../evidence/notice-service-vm/integration-20261212/ad30887d7572c379/measurement.json) · [S2 검산](../evidence/notice-service-vm/integration-20261212/ad30887d7572c379/verification.json) · [배포 점검](../evidence/notice-service-vm/pool-reconnect/deployment-check.json)
+
+## 부록 D. 공개 시험 증빙과 정적 검사
+
+12월 13일 S1은 격리 DB를 다시 시작했다. S2에서는 같은 요청량에서 연결 방식을 비교했다. 두 기록은 각각 독립된 시험이다.
+
+![S1 승인 복구 요약](../evidence/notice-service-vm/public-review-20261213/s1-summary.png)
+
+![S2 부하 비교 요약](../evidence/notice-service-vm/public-review-20261213/s2-summary.png)
+
+[S1 감지와 승인](../evidence/notice-service-vm/public-review-20261213/s1.json) · [S2 구간 집계](../evidence/notice-service-vm/public-review-20261213/s2.json) · [요청별 표본](../evidence/notice-service-vm/public-review-20261213/proof.json) · [검산 방법](../README.md#테스트와-ci)
+
+### 자동 전환과 Terraform 정적 검사
+
+아래 시험은 주 노드의 격리 컨테이너를 중단했다. DB 재시작을 승인하는 S1과 달리 자동으로 대기 노드가 응답했다. [이벤트 원본](../evidence/notice-service-vm/public-review-20261213/failover.json)
+
+![자동 전환 요약](../evidence/notice-service-vm/public-review-20261213/failover-summary.png)
+
+12월 4일 정적 분석은 기본 서비스와 API 이중화 두 구성에 적용했다. 네 구성으로 확대한 검사는 [GitHub Actions](https://github.com/YouNoya/dku-festival-infra/actions/workflows/terraform-ci.yml)에서 확인할 수 있다.
+
+![Terraform 정적 분석 결과](../evidence/terraform-static-analysis/20261204T102550386337Z/capture.png)
+
+[정적 검사 결과](../evidence/terraform-static-analysis/20261204T102550386337Z/verification.json) · [12월 13일 CI 7회차](../evidence/github-actions/20261213-terraform-ci/verification.json)

@@ -34,9 +34,66 @@ def comparison(a, b):
                 session_drop_pct=round(100 * (1 - after / before), 2) if before else None)
 
 
+def verify_public(api, proof):
+    """Check the public export without pretending to have VM counter snapshots."""
+    check(api["phase"] == proof["phase"] == "complete" and api["cleaned"], "incomplete")
+    check(api["id"] == proof["run_id"] and api["targets"] == TARGETS, "run or profile")
+    check(proof["percentile_method"] == "nearest-rank" and proof["method"] == "GET"
+          and proof["path"] == "/notices?page=1&page_size=20", "measurement method")
+    check(len(api["stages"]) == len(proof["stages"]) == len(TARGETS), "missing stage")
+    check(api["notice_count"] == 6, "fixture")
+    rows, ids, sizes = [], set(), set()
+    for i, (rate, row, stage) in enumerate(zip(TARGETS, api["stages"], proof["stages"], strict=True)):
+        check(all(stage.get(k) == v for k, v in row.items()), "public summary")
+        check(row["index"] == i and row["target"] == rate and not row["stop"]
+              and row["pool_size"] == (0 if i < 5 else 4)
+              and row["notice_count"] == api["notice_count"], "wrong stage")
+        check(15 <= stage["window_s"] < 16, "window")
+        check(type(row["db_sessions"]) is int and row["db_sessions"] >= 0, "session count")
+        slots, vm, client = set(), [], []
+        for sample in stage["samples"]:
+            slot = sample["slot"]
+            check(0 <= slot < 15 * rate and slot not in slots
+                  and sample["visitor"] == 1 + slot % (5 * rate), "visitor")
+            slots.add(slot)
+            rid, log = sample["request_id"], sample["vm_log"]
+            check(sample["status"] == 200 and sample["error"] is None
+                  and rid and rid not in ids and log and log["request_id"] == rid
+                  and log["status_code"] == 200 and log["path"] == "/notices", "log mismatch")
+            check(sample["client_ms"] >= 0 and log["duration_ms"] >= 0
+                  and sample["response_bytes"] > 0, "invalid sample")
+            ids.add(rid)
+            sizes.add(sample["response_bytes"])
+            vm.append(log["duration_ms"])
+            client.append(sample["client_ms"])
+        n = len(slots)
+        check(n == 15 * rate, "missing slots")
+        metrics = dict(visitors=5 * rate, sent=n, ok=n, matched=n,
+                       actual=round(n / stage["window_s"], 3), vm_p95=p95(vm), pc_p95=p95(client))
+        check(all(row[k] == v for k, v in metrics.items()), "metrics")
+        rows.append(dict(row, **metrics))
+    check(len(sizes) == 1, "payload differs")
+    a, b = rows[3], rows[8]
+    policy = api["policy"]
+    check(policy == proof["policy"] and policy["observed"] == api["stages"][3], "policy evidence")
+    check(policy["triggered"] is True and a["actual"] >= 19 and a["sent"] >= 285
+          and a["db_sessions"] >= .8 * a["ok"], "policy conditions")
+    check(api["switched_at"] == proof["switched_at"], "switch time")
+    elapsed = (datetime.fromisoformat(api["switched_at"].replace("Z", "+00:00"))
+               - datetime.fromisoformat(policy["decided_at"].replace("Z", "+00:00"))).total_seconds()
+    check(elapsed >= 0, "decision order")
+    return dict(id=api["id"], format="public export", response_bytes=sizes.pop(),
+                unique_matches=len(ids), sent=sum(r["sent"] for r in rows),
+                server_aggregates_only=["db_sessions", "cpu_peak", "mem_min"],
+                decision_to_switch_s=elapsed, **comparison(a, b), stages=rows)
+
+
 def verify(directory):
     def read(name):
         return json.loads((directory / name).read_text(encoding="utf-8"))
+
+    if (directory / "s2.json").is_file():
+        return verify_public(read("s2.json"), read("proof.json"))
 
     api = read("public-result.json")
     proof = read("evidence.json")

@@ -1,5 +1,27 @@
 # S2 요청량 10배 증가
 
+## 12월 13일 대표 공개 시험 · 2b0b31258aa2bf1e
+
+평시 10명에서 100명으로 가상 관람객을 늘렸다. 5초당 1회씩 조회해 2 → 20 RPS를 재현했다. 비교 목표는 양쪽 모두 실제 19 RPS 이상, 성공률 99% 이상을 유지하면서 앱 p95와 성공당 신규 DB 세션을 함께 줄이는 것이다.
+
+| 시각(KST) | 관측과 대응 |
+|---|---|
+| 17:44 | 공개 시험 접수. 시험 VM에서 동일한 6건의 공지를 15초씩 측정했다. |
+| 17:45:28 | 19.997 RPS, 300/300 성공, 앱 p95 31.145 ms, 세션 313건. 평시 부하로 복귀했다. |
+| 17:46:05~17:46:13 | 정책 충족을 확인하고 같은 시험 DB의 풀 4개 API로 전환했다. 제어 시각 차이 7.999초. |
+| 17:47:06 | 20.000 RPS, 300/300 성공, 앱 p95 11.589 ms, 세션 8건. |
+| 17:47:24~17:47:42 | 추가 40 RPS 600/600건 성공, 이어서 2 RPS 복귀. |
+
+앱 p95는 **62.79%**, 세션은 **97.44%** 감소했다. 반복 연결 비용을 줄였지만 CPU 최고치는 65.877%에서 68.473%로 높아졌다. 풀 사용 전후의 VM과 디스크는 같고 Terraform 변경은 없었다. 연결이 줄어도 요청량 자체는 유지되므로 요금 감소를 단정할 수 없다. 평시 경로로 돌아갈 때는 중계 응답과 시험 종료를 구분한다.
+
+[정책](../evidence/notice-service-vm/public-review-20261213/s2.json) · [원시 표본](../evidence/notice-service-vm/public-review-20261213/proof.json) · [요약](../evidence/notice-service-vm/public-review-20261213/s2-summary.png) · [검산](../evidence/notice-service-vm/public-review-20261213/verification.json)
+
+프로젝트 최상위 폴더에서 다음 명령으로 11구간과 1,770개 요청을 검산한다. 공개 회차의 세션·CPU는 서버 집계값이다. 아래 이전 회차에는 별도 VM 측정 파일도 있다.
+
+```powershell
+python -B -X utf8 scripts/verify_s2_festival.py evidence/notice-service-vm/public-review-20261213
+```
+
 ## 공개 S2 · 축제 공지와 부하 대응
 
 [축제 공지](https://dku-festival-review-2026.vercel.app/festival)를 열고 [S2 부하 시험](https://dku-festival-review-2026.vercel.app/demo/growth.html)을 별도 창에서 시작한다. 화면이 보이는 상태에서 같은 회차 번호, 목표 요청률, DB 연결 방식과 목록·상세의 응답을 확인한다. 공개 시험 횟수를 1회 사용하며 약 4분 동안 **모든 방문자**가 해당 시험 API에 연결된다. 운영 DB는 유지하고 시험 중 관리자 등록 제한도 유지한다.

@@ -1,5 +1,11 @@
 # PostgreSQL 무승인 자동 전환 검증
 
+## 12월 13일 공개 자동 전환 · 1024c196e09dfeca
+
+17:55:29.089(KST)에 주 노드의 격리 API·DB·etcd 한 멤버 중단을 요청했다. 17:55:30.142에 502가 나타나고 대기 노드 B가 조회를 이어받았다. 측정기 경과 시간 기준 첫 200은 30.632초, 연속 세 번 200은 31.854초였다. 이벤트가 발행되는 시각에는 확인 작업이 포함되므로 원본의 elapsed_s를 사용했다. VM 전원 중단 실험과 운영 읽기 전용 우회는 별개다.
+
+[원본](../evidence/notice-service-vm/public-review-20261213/failover.json) · [요약](../evidence/notice-service-vm/public-review-20261213/failover-summary.png) · [검산](../evidence/notice-service-vm/public-review-20261213/verification.json)
+
 ## 검증 범위
 
 Patroni 4.1.5가 PostgreSQL 17.11 두 노드의 쓰기 리더를 관리한다. etcd 3.5.24 멤버 세 개가 참여하며 한 멤버가 중단돼도 과반수 두 개를 유지한다. HAProxy 3.2.12는 공지 API의 준비 상태를 확인한다. 두 API 모두 자기 DB에 연결하며 libpq의 `PGTARGETSESSIONATTRS=read-write`로 쓰기 가능한 주 DB만 요청을 처리할 수 있게 했다.

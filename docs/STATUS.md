@@ -1,5 +1,21 @@
 # 현재 진행 상태
 
+## 12월 13일 대표 공개 시험 · 한국 표준시
+
+| 시험 | 확인한 결과 | 기록과 요약 |
+|---|---|---|
+| S1 · 05072dad2e438d40 | Slack 승인 후 같은 격리 DB를 한 번 시작했다. 추가 호출 0건, 첫 503부터 연속 정상 확인까지 **31.246초** | [실행](../evidence/notice-service-vm/public-review-20261213/s1.json) · [요약](../evidence/notice-service-vm/public-review-20261213/s1-summary.png) |
+| S2 · 2b0b31258aa2bf1e | 20 RPS에서 앱 p95 **31.145 → 11.589 ms**, 신규 세션 **313 → 8건**. 전체 1,770건 대조 | [정책](../evidence/notice-service-vm/public-review-20261213/s2.json) · [표본](../evidence/notice-service-vm/public-review-20261213/proof.json) · [요약](../evidence/notice-service-vm/public-review-20261213/s2-summary.png) |
+| 자동 전환 · 1024c196e09dfeca | 중단 요청부터 B의 첫 200까지 **30.632초**, 3회 연속 정상까지 **31.854초** | [이벤트](../evidence/notice-service-vm/public-review-20261213/failover.json) · [요약](../evidence/notice-service-vm/public-review-20261213/failover-summary.png) |
+
+[검산 결과](../evidence/notice-service-vm/public-review-20261213/verification.json)와 위 세 그림은 저장된 공개 응답을 바탕으로 만들었다. 그림은 원본에서 재구성한 요약이다. 아래에 남긴 과거 실험은 날짜와 회차별로 구분한다. 당시 잔여 횟수는 현재 이용 가능 횟수를 뜻하지 않는다.
+
+12월 13일 확인한 시험 게이트웨이의 장기 실행기는 가동 및 부팅 시 시작 상태였다. 종료 설정은 2026년 12월 31일 23시 59분 59초(KST)다. 평가 기간은 12월 24일까지로 잡았다. [공개 시험 운영 절차](RUNBOOK.md#평가자용-온라인-체험)에서 재확인한다. Pro 실제 결제액은 미화 20달러이며 [비용 기록](COST_ESTIMATE.md)에 별도로 구분했다.
+
+제출 사본에서 공개 S2 1,770건을 검산했다. [로컬 회귀 검사](../evidence/submission/20261213-local/verification.json)는 Python 156개와 Node.js 29개가 통과했다. Docker 수명주기와 실제 장애 주입은 기존 실측을 사용했다.
+
+## 이전 구현 및 점검 일지
+
 ## 프로젝트 방향
 
 제한된 웹서비스 환경에서 로그·지표·배포 이력을 바탕으로 원인 후보를 조사하고, 승인된 운영 절차를 실행·검증하는 에이전트.

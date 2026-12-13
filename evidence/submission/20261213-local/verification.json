@@ -1,0 +1,23 @@
+{
+  "date_kst": "2026-12-13",
+  "scope": "isolated local regression in an extracted directory with literal brackets",
+  "web_bundle_files": 38,
+  "python": {
+    "cwd": "scripts",
+    "command": "python -B -X utf8 -m unittest test_notice_slack test_notice_guardian test_notice_approvals test_notice_recovery_graph test_notice_recovery test_notice_watch test_notice_diagnosis test_notice_s1_live test_notice_growth_demo test_verify_s2_festival test_festival_public test_festival_transfer test_notice_release test_s2_pair test_notice_ha_entry test_festival_notice_write test_notice_review_publish",
+    "passed": 156,
+    "seconds": 67.511,
+    "exit_code": 0
+  },
+  "node": {
+    "cwd": ".",
+    "command": "node --test \"scripts/test_*.cjs\"",
+    "passed": 29,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "excluded": [
+    "Docker lifecycle integration",
+    "new live VM trials"
+  ]
+}

@@ -1,5 +1,19 @@
 # 제출용 증빙 점검과 포장 목록
 
+## 12월 13일 대표 공개 시험 · 한국 표준시
+
+| 시험 | 확인한 결과 | 기록과 요약 |
+|---|---|---|
+| S1 · 05072dad2e438d40 | Slack 승인 후 같은 격리 DB를 한 번 시작했다. 추가 호출 0건, 첫 503부터 연속 정상 확인까지 **31.246초** | [실행](../evidence/notice-service-vm/public-review-20261213/s1.json) · [요약](../evidence/notice-service-vm/public-review-20261213/s1-summary.png) |
+| S2 · 2b0b31258aa2bf1e | 20 RPS에서 앱 p95 **31.145 → 11.589 ms**, 신규 세션 **313 → 8건**. 전체 1,770건 대조 | [정책](../evidence/notice-service-vm/public-review-20261213/s2.json) · [표본](../evidence/notice-service-vm/public-review-20261213/proof.json) · [요약](../evidence/notice-service-vm/public-review-20261213/s2-summary.png) |
+| 자동 전환 · 1024c196e09dfeca | 중단 요청부터 B의 첫 200까지 **30.632초**, 3회 연속 정상까지 **31.854초** | [이벤트](../evidence/notice-service-vm/public-review-20261213/failover.json) · [요약](../evidence/notice-service-vm/public-review-20261213/failover-summary.png) |
+
+[검산 결과](../evidence/notice-service-vm/public-review-20261213/verification.json)와 위 세 그림은 저장된 공개 응답을 바탕으로 만들었다. 그림은 원본에서 재구성한 요약이다. 아래에 남긴 과거 실험은 날짜와 회차별로 구분한다. 당시 잔여 횟수는 현재 이용 가능 횟수를 뜻하지 않는다.
+
+[12월 13일 CI 7회차](../evidence/github-actions/20261213-terraform-ci/verification.json)는 당시 커밋의 네 Terraform 구성 검사다. 최신 실행은 [CI 실행 목록](https://github.com/YouNoya/dku-festival-infra/actions/workflows/terraform-ci.yml)에서 커밋과 결과를 대조한다. 아래 수량은 당시 점검 대상만 센 값이다.
+
+## 이전 제출 준비 기록
+
 2026년 12월 4일 KST · 과제 안내서 4~7쪽 기준
 
 기존 증빙 **69개**를 점검했다. JSON·JSONL·텍스트·Markdown 66개는 경로·계정·접근 정보와 식별자를 검사했고, 이미지 3개는 화면 전체를 확인했다. 관련 Markdown 11개를 대조했다. 민감 필드가 있는 원본 10개는 별도 사본으로 교체해 제출하고, 원본은 실습 폴더에 보존한다. 기존 3개 이미지에서 추가 마스킹 대상은 확인되지 않았다.

@@ -19,7 +19,7 @@
 
 ## 평가자용 온라인 체험
 
-[평가자용 공개 체험](https://dku-festival-review-2026.vercel.app/)에서 축제 공지 보기와 S1 장애 대응 실측 재생, 실시간 자동 전환 관측을 선택한다. 축제 공지 화면은 Vercel 주소에서 열고, 평시 목록과 상세는 기본 Solid Cloud 공지 API를 직접 조회한다. 공개 표시가 붙은 공지만 반환한다. 축제 안내 내용은 기말과제용 가상 공지다. 공개 S1 타임라인은 새 시험의 감지·승인·복구 기록을 자동으로 갱신한다. 공개 체험은 VPN 없이 접근한다.
+[평가자용 공개 체험](https://dku-festival-review-2026.vercel.app/)은 VPN 없이 이용한다. [축제 공지](https://dku-festival-review-2026.vercel.app/festival?observe=1)를 다른 탭에 열고 S1·S2·자동 전환 중 하나만 실행한다. **시험 중에는 모든 방문자의 조회가 해당 격리 API로 연결된다.** 운영 DB와 등록 경로는 유지한다. 세 시험의 한도는 각각 10회이며 화면에 표시된 잔여 횟수가 실제 이용 가능 횟수다. 종료 후에는 평시 조회 경로로 복귀한다. 시험 없이 확인하려면 [영상](https://youtu.be/rbYHlRBRXxk)이나 [저장된 결과](SUBMISSION_EVIDENCE.md)를 연다.
 
 프로젝트 루트의 PowerShell에서 평가용 파일만 모아 빌드하고 로컬에서 확인한다.
 
@@ -42,17 +42,17 @@ vercel.cmd deploy --cwd $reviewBundle --scope infra-assignment --prod --yes
 
 [최신 공개 S1 타임라인](https://dku-festival-review-2026.vercel.app/demo/index.html)은 공개 S1을 시작한 뒤 새로고침 없이 새 회차를 받아온다. **최신 회차 재생**은 현재까지 관측된 단계를 순서대로 재생한다. [12월 4일 실측 보관본](https://dku-festival-review-2026.vercel.app/demo/archive.html)은 그 회차의 원본을 보존한다.
 
-[공개 S1 시연](https://dku-festival-review-2026.vercel.app/demo/approval.html)에서 **S1 시험 시작**을 누른다. 승인 대기와 실제 요청 상태가 보이면 같은 브라우저에서 85초 안에 **복구 승인**을 누른다. LangGraph가 같은 제안을 재개하고, DB 시작 건수와 공지 상세 회복 상태를 표시한다. 평가자는 VPN 없이 사용한다.
+[공개 S1](https://dku-festival-review-2026.vercel.app/demo/approval.html)에서 시험을 시작한다. 제안 후 85초 이내에 시작한 브라우저에서 복구를 승인하거나, 등록된 운영자가 Slack에서 승인·거절한다. 먼저 저장한 결정만 유효하다. 승인한 경우 LangGraph가 재개되고 같은 격리 DB의 시작 횟수와 상세 회복을 검증한다. 회복하지 못하면 독립 보조 타이머가 작동한다.
 
-격리 게이트웨이 VM의 회차별 Compose 프로젝트, 새 DB 볼륨, 별도 SQLite를 사용한다. DB 중단 전에 VM의 보조 타이머가 대기 중인지 확인한다. 기본 공지 서비스는 기존 API와 DB를 계속 읽는다. 회차는 실제 중단 요청 전 준비가 끝났을 때 차감하며 한 번에 시험을 한 건만 실행한다. 운영자는 VPN 연결 후 프로젝트 루트 PowerShell에서 `python -B -X utf8 scripts/host_notice_s1.py refill approval`로 공개 S1의 남은 횟수를 10회로 설정한다. S2와 자동 전환도 각각 같은 명령의 마지막 인자를 `growth`, `failover`로 바꾸면 해당 시험만 10회로 설정된다. 다른 시험 횟수와 이전 제안의 결정은 유지된다. Slack의 이전 승인 카드가 남아 있어도 대기 중이고 기한이 유효한 해당 회차의 제안에만 결정 권한이 있다.
+격리 게이트웨이 VM의 회차별 Compose 프로젝트, 새 DB 볼륨, 별도 SQLite를 사용한다. DB 중단 전에 VM의 보조 타이머가 대기 중인지 확인한다. 시험 중 방문자는 실제 격리 DB 종료에 따른 503을 볼 수 있다. 회차는 실제 중단 요청 전 준비가 끝났을 때 차감하며 한 번에 시험을 한 건만 실행한다. 운영자는 VPN 연결 후 프로젝트 루트 PowerShell에서 `python -B -X utf8 scripts/host_notice_s1.py refill approval`로 공개 S1의 남은 횟수를 10회로 설정한다. S2와 자동 전환도 각각 같은 명령의 마지막 인자를 `growth`, `failover`로 바꾸면 해당 시험만 10회로 설정된다. 다른 시험 횟수와 이전 제안의 결정은 유지된다. Slack의 이전 승인 카드가 남아 있어도 대기 중이고 기한이 유효한 해당 회차의 제안에만 결정 권한이 있다.
 
 [공개 브라우저의 실제 시작·승인·회복 증빙](../evidence/notice-service-vm/hosted-approval/20261210T105058057488Z/browser.json)
 
 ## Vercel S2 요청량 증가
 
-[공개 S2 시연](https://dku-festival-review-2026.vercel.app/demo/growth.html)에서 **S2 부하 시험 시작**을 한 번 누른다. 축제 공지 6건을 대상으로 풀 크기 0에서 2 → 5 → 10 → 20 → 2 RPS, 크기 4에서 2 → 5 → 10 → 20 → 40 → 2 RPS를 실행한다. 15초씩 부하 발송 165초, 준비·전환·정리 포함 약 4분이다. 5초마다 한 번씩 순서를 나눠 요청하는 가상 사용자 10명과 100명을 비교한다. 동시 목록 요청 상한 8개, 타임아웃 3초, 구간별 5xx·타임아웃 누적 3건 또는 연속 준비 실패 2건에서 증량을 중지한다. 100명 구간의 앱 p95와 신규 세션, 요청 성공률을 확인한다. [12월 12일 검산](../scenarios/S2-growth.md#재현-및-검산)
+[공개 S2 시연](https://dku-festival-review-2026.vercel.app/demo/growth.html)에서 **S2 부하 시험 시작**을 한 번 누른다. 축제 공지 6건을 대상으로 풀 크기 0에서 2 → 5 → 10 → 20 → 2 RPS, 평시 복귀 후 정책과 데이터 일치 검증을 통과하면 크기 4에서 2 → 5 → 10 → 20 → 40 → 2 RPS를 실행한다. 15초씩 부하 발송 165초, 준비·전환·정리 포함 약 4분이다. 5초마다 한 번씩 순서를 나눠 요청하는 가상 사용자 10명과 100명을 비교한다. 동시 목록 요청 상한 8개, 타임아웃 3초, 구간별 5xx·타임아웃 누적 3건 또는 연속 준비 실패 2건에서 증량을 중지한다. 100명 구간의 앱 p95와 신규 세션, 요청 성공률을 확인한다. [12월 12일 검산](../scenarios/S2-growth.md#재현-및-검산)
 
-측정 요청은 시험 VM 루프백에서 보낸다. API 앱 p95는 요청 ID로 대조한 서버 로그 기준이다. 기존 공식 S2의 PC 측 VPN·SSH 구간 응답시간과는 조건이 다르다. 운영자는 VPN에서 `python -B -X utf8 scripts/host_notice_s1.py refill growth`로 공개 회차를 보충한다. [공개 브라우저 검증](../evidence/notice-service-vm/hosted-growth/20261210T110425932827Z/browser.json) · [서버 원시 측정](../evidence/notice-service-vm/hosted-growth/20261210T110425932827Z/measurement.json)
+20 RPS에서 실제 19 RPS 이상, 285건 이상 발송, 성공률 99% 이상, 전체 성공 로그 일치, 앱 p95 확보, 성공당 세션 0.8개 이상, 중단 사유 없음이 적용 조건이다. S2 중계에 연결할 수 없으면 평시 경로로 임시 우회한다. 측정 요청은 시험 VM 루프백에서 보낸다. API 앱 p95는 요청 ID로 대조한 서버 로그 기준이다. 기존 공식 S2의 PC 측 VPN·SSH 구간 응답시간과는 조건이 다르다. 운영자는 VPN에서 `python -B -X utf8 scripts/host_notice_s1.py refill growth`로 공개 회차를 보충한다. [공개 브라우저 검증](../evidence/notice-service-vm/hosted-growth/20261210T110425932827Z/browser.json) · [서버 원시 측정](../evidence/notice-service-vm/hosted-growth/20261210T110425932827Z/measurement.json)
 
 S2가 끝나면 **이번 회차 증빙 보기**를 열어 회차와 최고 요청률 구간의 원시 집계를 확인한다. **대표 요청 ID 대조**에는 시험 VM 내 측정기가 받은 HTTP 응답과 같은 VM의 앱 로그가 나란히 표시된다. **마스킹된 전체 표본 JSON 내려받기**는 해당 회차에서 수집한 구간별 요청 상태·시각·처리시간과 대응 로그를 보존한다. 공개 증빙은 VPN 없이 열 수 있고, 요청은 격리 VM 루프백에서 관측했다. 기존 회차는 공개 증빙이 없는 것으로 표시된다. [모바일 검증 결과](../evidence/notice-service-vm/s2-public-evidence/20261211T065024364076Z/verification.json)
 
@@ -60,7 +60,7 @@ S2가 끝나면 **이번 회차 증빙 보기**를 열어 회차와 최고 요�
 
 ## Vercel에서 버튼으로 실시간 장애 전환 시연
 
-[실시간 시연 화면](https://dku-festival-review-2026.vercel.app/demo/live.html)에서 **시험 시작하기**를 누르면 실제 시험이 시작된다. 공개 주소에서 준비 기간 중 최대 다섯 회차를 순차적으로 시작할 수 있다. 시험 준비가 끝나면 **시험 공지 직접 열기**로 같은 공지 상세를 연다. 강사와 교수는 학교 VPN 없이 실제 공지 화면의 조회 실패와 자동 회복을 확인한다.
+[실시간 시연 화면](https://dku-festival-review-2026.vercel.app/demo/live.html)에서 **시험 시작하기**를 누르면 실제 시험이 시작된다. 공개 주소에서 준비 기간 중 최대 10회를 순차적으로 시작할 수 있다. 시험 준비가 끝나면 **시험 공지 직접 열기**로 같은 공지 상세를 연다. 강사와 교수는 학교 VPN 없이 실제 공지 화면의 조회 실패와 자동 회복을 확인한다.
 
 시연 담당자는 학교 VPN에 연결하고 프로젝트 루트 PowerShell에서 시험을 준비한다.
 
@@ -68,9 +68,9 @@ S2가 끝나면 **이번 회차 증빙 보기**를 열어 회차와 최고 요�
 python -B -X utf8 scripts/host_notice_s1.py arm --minutes 90
 ```
 
-실행기가 꺼져 있으면 90분 동안 가동한다. 실행기가 대기 중이면 현재 종료 시각까지 공개 회차를 다섯 번으로 다시 채운다. 각 시점에 한 시험만 실행된다.
+단기 실행과 장기 평가 실행을 구분한다. 이미 가동 중이면 종료 시각을 바꾸지 않고 선택한 시험의 잔여 횟수만 10회로 채운다. 한 번에 한 시험만 가능하다.
 
-채점자의 접속 시간이 정해져 있지 않을 때는 날짜와 시간대를 명시해 격리 VM의 장기 대기 서비스를 시작한다. 평가자는 같은 Vercel 화면에서 VPN 없이 다섯 회차를 시작할 수 있다. 프로그램은 종료 시각이 지나면 새 실행을 받지 않는다.
+채점자의 접속 시간이 정해져 있지 않을 때는 날짜와 시간대를 명시해 격리 VM의 장기 대기 서비스를 시작한다. 평가자는 같은 Vercel 화면에서 VPN 없이 최대 10회씩 시험를 시작할 수 있다. 프로그램은 종료 시각이 지나면 새 실행을 받지 않는다. 장기 실행기가 이미 가동 중이면 아래 시작 명령을 다시 실행하지 않는다.
 
 ```powershell
 python -B -X utf8 scripts/host_notice_s1.py assessment --until '2026-12-31T23:59:59+09:00'
