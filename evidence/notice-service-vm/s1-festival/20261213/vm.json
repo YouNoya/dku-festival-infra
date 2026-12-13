@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-13T07:11:01.927017+00:00",
+  "run": "e20c4bb40d2730cb",
+  "vm_result": {
+    "phase": "complete",
+    "execution_id": "f0cd55f5937c4e34bd1fd2d8d04390c2",
+    "starts": 1,
+    "consecutive": 3,
+    "db_started_at": "2026-12-13T07:08:37.865+00:00",
+    "verified_at": "2026-12-13T07:08:41.847+00:00",
+    "duplicate_starts": 0,
+    "live": 200,
+    "ready": 200,
+    "list": 200,
+    "detail": 200,
+    "visitor_verified": true,
+    "cleaned": true,
+    "db_requested_at": "2026-12-13T07:08:37.524+00:00"
+  },
+  "objects_after": 0,
+  "base": {
+    "healthy": true,
+    "streaming": true,
+    "incident_free": true,
+    "live": 200,
+    "ready": 200,
+    "list": 200
+  },
+  "slack": {
+    "recent": [
+      {
+        "incident": "648628e4",
+        "state": "public_complete",
+        "decision": "approved",
+        "delivery": "sent",
+        "card_edit": "updated"
+      }
+    ],
+    "public_alerts": [
+      {
+        "incident": "648628e4",
+        "kind": "verified",
+        "delivery": "sent"
+      },
+      {
+        "incident": "648628e4",
+        "kind": "started",
+        "delivery": "sent"
+      },
+      {
+        "incident": "648628e4",
+        "kind": "requested",
+        "delivery": "sent"
+      },
+      {
+        "incident": "648628e4",
+        "kind": "approved",
+        "delivery": "sent"
+      },
+      {
+        "incident": "648628e4",
+        "kind": "detected",
+        "delivery": "sent"
+      }
+    ]
+  }
+}

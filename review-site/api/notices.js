@@ -67,14 +67,35 @@ function createNoticesApi({
       const liveRoutePending = timed("route", findLiveRoute).catch(() => null);
       const trial = await timed("control", findRelay);
       if (trial) {
+        const approval = trial.kind === "approval";
+        const growth = trial.kind === "growth";
         try {
           const actual = await timed("trial", () => fetchTrial(trial, path));
+          if (approval) response.setHeader("X-Notice-S1", trial.id);
+          if (growth) {
+            if (!["s2-0", "s2-4"].includes(actual.backend)) throw new Error("Unexpected growth source");
+            response.setHeader("X-Notice-S2", trial.id);
+            response.setHeader("X-Notice-Pool", actual.backend.slice(-1));
+            if (actual.transfer) response.setHeader("X-Notice-Transfer", actual.transfer);
+            if (Number.isFinite(actual.vmMs)) response.setHeader("X-Notice-VM-Ms", String(actual.vmMs));
+            if (trial.target) response.setHeader("X-Notice-Target", String(trial.target));
+          }
           response.setHeader("X-Notice-Source", "solid-cloud-trial");
           if (actual.backend) response.setHeader("X-Notice-Backend", actual.backend);
           return reply(actual.status, actual.body);
         } catch {
-          response.setHeader("X-Notice-Source", "trial-transport-error");
-          return reply(502, { detail: "Solid Cloud 시험 API 연결 경로에서 응답을 받지 못했습니다." });
+          // An in-flight request can straddle the worker closing its tunnel.
+          // S2 transport loss permits ordinary reads. Verified application errors returned above never retry.
+          const detached = (approval || growth) && (await timed("recheck", findRelay).catch(() => trial)) === null;
+          if (!detached && growth) {
+            response.setHeader("X-Notice-S2", trial.id);
+            response.setHeader("X-Notice-S2-Route", "fallback");
+            fallback = true;
+          } else if (!detached) {
+            if (approval) response.setHeader("X-Notice-S1", trial.id);
+            response.setHeader("X-Notice-Source", "trial-transport-error");
+            return reply(502, { detail: "Solid Cloud 시험 API 연결 경로에서 응답을 받지 못했습니다." });
+          }
         }
       }
 

@@ -18,12 +18,12 @@ class TransferTests(unittest.TestCase):
         self.status = 200
         self.raw = b'{"items":["' + b'a' * 1500 + b'"]}'
 
-    def start(self, purpose="festival-live-read:"):
+    def start(self, purpose="festival-live-read:", backend=None):
         self.auth = hmac.new(self.secret.encode(), (purpose + self.run_id).encode(), sha256).hexdigest()
 
         def reader(path):
             self.calls += 1
-            return self.status, self.raw, None
+            return self.status, self.raw, backend
 
         self.server = read_server(self.secret, self.run_id, 0, purpose=purpose, reader=reader)
         Thread(target=self.server.serve_forever, daemon=True).start()
@@ -61,6 +61,16 @@ class TransferTests(unittest.TestCase):
         self.status = 503
         self.assertEqual(self.get(digest)[0], 503)
         self.assertEqual(self.calls, 1)
+
+    def test_growth_gzip_always_reads_and_transfers_the_current_response(self):
+        self.start("notice-trial-read:", backend="s2-4")
+        for _ in range(2):
+            status, headers, raw = self.get(sha256(self.raw).hexdigest())
+            self.assertEqual((status, headers.get("X-Notice-Backend")), (200, "s2-4"))
+            self.assertEqual(gzip.decompress(raw), self.raw)
+        self.assertEqual(self.calls, 2)
+        self.status = 503
+        self.assertEqual(self.get()[0], 503)
 
     def test_trial_does_not_use_digest(self):
         self.start("notice-trial-read:")

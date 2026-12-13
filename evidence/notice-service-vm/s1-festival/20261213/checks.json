@@ -1,0 +1,19 @@
+{
+  "python": {
+    "cmd": "$env:PYTHONPATH=\"$PWD/scripts\"; python -B -X utf8 -m unittest test_notice_slack test_notice_guardian test_notice_approvals test_notice_recovery_graph test_notice_recovery test_notice_watch test_notice_diagnosis test_notice_s1_live test_notice_growth_demo test_verify_s2_festival test_festival_public test_festival_transfer test_notice_release test_s2_pair",
+    "passed": 139
+  },
+  "web": {
+    "cmd": "$env:REVIEW_BUNDLE=(python -B -X utf8 scripts/build_review_site.py --output (Join-Path $env:TEMP ([guid]::NewGuid().ToString('N')))).Trim(); $tests=Get-ChildItem scripts/test_*.cjs | ForEach-Object {$_.FullName}; node --test --test-reporter=tap @tests",
+    "passed": 26,
+    "skipped": 0
+  },
+  "local": {
+    "edge": "list/detail synthetic 200->503->200->live, 390px and 1250px",
+    "runner": "rejected wrong run and live source before stop, detach on failed preflight"
+  },
+  "final": {
+    "edge": "deployed public list and detail HTTP 200, solid-cloud-live, 6 public notices",
+    "production_fault_repeated_after_detach_fix": false
+  }
+}

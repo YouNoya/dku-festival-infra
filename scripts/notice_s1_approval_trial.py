@@ -1,5 +1,7 @@
 """Run the approval workflow against a dedicated, disposable Compose project."""
+from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
@@ -16,7 +18,8 @@ import execute_notice_recovery as recovery
 from measure_notice_baseline import get
 from notice_approvals import ApprovalStore
 from notice_recovery_graph import APPROVALS, run_checkpoint
-from notice_s1_worker import call
+from notice_festival_relay import trial_tunnel
+from notice_s1_worker import ORIGIN as PUBLIC, call, published_notices
 from watch_notice import TARGETS, evaluate, now
 
 TARGET = "infra-notices-fo-gateway"
@@ -46,6 +49,7 @@ class Trial:
         self.api = None
         self.notice = None
         self.start_calls = 0
+        self.db_requested_at = None
         self.db_started_at = None
         self.on_start = None
         self.base = ["sudo", "-n", "docker", "compose", "--project-name", self.project,
@@ -54,7 +58,32 @@ class Trial:
         self.cleanup = self.project + "-clean"
         self.lock = f"/run/lock/{self.project}.lock"
 
-    def prepare(self, *, festival=None):
+    def seed_public(self, items):
+        # Only a new, empty trial database may receive this public snapshot.
+        if (not re.fullmatch(r"s[12]e[0-9a-f]{16}", self.project)
+                or not 1 <= len(items) <= 100 or self.inspect()["state"] != "running"
+                or self.container != self.service_id("db")):
+            raise ValueError("Unexpected visitor trial DB.")
+        encoded = b64encode(json.dumps(items, ensure_ascii=False).encode()).decode("ascii")
+        sql = f"""
+BEGIN;
+LOCK TABLE notices IN ACCESS EXCLUSIVE MODE;
+DO $$ BEGIN IF EXISTS (SELECT FROM notices) THEN RAISE EXCEPTION 'not empty'; END IF; END $$;
+INSERT INTO notices (id, title, body, created_at) OVERRIDING SYSTEM VALUE
+SELECT id, title, body, created_at
+FROM jsonb_to_recordset(convert_from(decode('{encoded}', 'base64'), 'UTF8')::jsonb)
+AS records(id bigint, title text, body text, created_at timestamptz);
+COMMIT;
+"""
+        subprocess.run(["sudo", "-n", "docker", "exec", "-i", self.container, "psql",
+                        "-Xq", "-U", "notices", "-d", "notices", "-v", "ON_ERROR_STOP=1"],
+                       input=sql.encode(), capture_output=True, check=True, timeout=12)
+        code, _, page = request(ORIGIN, "/notices?page=1&page_size=100")
+        if code != 200 or page["has_next"] or page["items"] != items:
+            raise RuntimeError("Trial copy differs from published notices.")
+        self.notice = items[0]
+
+    def prepare(self, *, festival=None, published=None):
         # Both timers and every Docker operation name only this per-run project.
         self.schedule(self.cleanup, 350, ["/usr/bin/docker", *self.base[3:], "down", "--volumes"])
         for service in ("db", "api"):
@@ -63,13 +92,16 @@ class Trial:
         self.api = self.service_id("api")
         if festival is not None and (not self.growth or len(festival) != 6):
             raise ValueError("Wrong dataset for trial.")
-        for notice in festival or [{
-            "title": "S1 검증 공지", "body": "격리 시험의 조회 결과를 확인하기 위한 시연 공지입니다.",
-        }]:
-            code, _, self.notice = request(ORIGIN, "/notices", notice)
-            if code != 201 or any(self.notice.get(k) != notice[k] for k in ("title", "body")):
-                raise RuntimeError("Trial fixture mismatch.")
-        if code != 201 or any(get(PORT, route)["status"] != 200 for route, _ in TARGETS.values()):
+        if published is not None:
+            self.seed_public(published)
+        elif festival:
+            for notice in festival:
+                code, _, self.notice = request(ORIGIN, "/notices", notice)
+                if code != 201 or any(self.notice.get(k) != notice[k] for k in ("title", "body")):
+                    raise RuntimeError("Trial fixture mismatch.")
+        else:
+            raise ValueError("Missing trial dataset.")
+        if any(get(PORT, route)["status"] != 200 for route, _ in TARGETS.values()):
             raise RuntimeError("Trial is not ready.")
         status, _, prior = request(ORIGIN, f"/notices/{self.notice['id']}")
         if status != 200 or prior != self.notice:
@@ -117,7 +149,9 @@ class Trial:
     def start(self, before, execution_id):
         if before["id"] != self.container:
             raise ValueError("Cannot start a different DB.")
-        result = run(["sudo", "-n", *self.start_command(before["finished_at"])])
+        command = self.start_command(before["finished_at"])
+        self.db_requested_at = utc(now())
+        result = run(["sudo", "-n", *command])
         if result == "started":
             self.start_calls += 1
             self.db_started_at = utc(now())
@@ -184,7 +218,7 @@ class Trial:
             return {"verified": False}
         code, _, detail = request(ORIGIN, f"/notices/{self.notice['id']}")
         db = self.inspect()
-        return {**last, "detail": code, "verified": code == 200 and detail == self.notice
+        return {**last, "consecutive": consecutive, "detail": code, "verified": code == 200 and detail == self.notice
                 and db["id"] == before["id"] and db["state"] == "running" and db["health"] == "healthy"}
 
     def clean(self):
@@ -202,17 +236,43 @@ class Trial:
         return True
 
 
+def check_public(run_id, items):
+    for path, expected in [("/notices?page=1&page_size=20", items[:20]),
+                           (f"/notices/{items[0]['id']}", items[0])]:
+        status, headers, payload = request(PUBLIC, path)
+        if (status != 200 or headers.get("X-Notice-S1") != run_id
+                or headers.get("X-Notice-Source") != "solid-cloud-trial"
+                or payload.get("items", payload) != expected):
+            raise RuntimeError("Unconfirmed public S1 read path.")
+
+
 def run_trial(root, run_id):
     token = (root / "token").read_text(encoding="ascii").strip()
     def control(op, **fields):
         return call(token, "/api/s1-control", "POST", {"op": op, "id": run_id, **fields})
 
     trial = None
+    tunnel = ExitStack()
+    switching = False
     result = {"phase": "failed"}
     try:
         trial = Trial(root, run_id)
-        trial.on_start = lambda key, at: control("approval-progress", execution_id=key, db_started_at=at)
-        trial.prepare()
+        trial.on_start = lambda key, at: control("approval-progress", execution_id=key,
+                                                db_requested_at=trial.db_requested_at, db_started_at=at)
+        items = published_notices()
+        trial.prepare(published=items)
+        host = tunnel.enter_context(trial_tunnel(root / "localhost-run.known_hosts", token, run_id, PORT))
+        switching = True
+        for attempt in range(4):
+            try:
+                control("approval-on", host=host, notice_id=trial.notice["id"])
+                check_public(run_id, items)
+                break
+            except (OSError, RuntimeError):
+                if attempt == 3:
+                    raise
+                sleep(2)
+        sleep(5)
         trial.arm_backup()
         control("approval-fault")
         trial.stop_db()
@@ -240,13 +300,18 @@ def run_trial(root, run_id):
         control("approval-evidence", evidence=evidence)
         while monotonic() < approval_deadline:
             decision = control("approval-state")
+            if decision.get("rejected") and decision["proposal_id"] == proposal_id:
+                store.decide(proposal_id, "rejected", "Slack 관리자 (격리 시험)")
+                result = {"phase": "rejected"}
+                return
             if decision["approved"] and decision["proposal_id"] == proposal_id:
                 break
             sleep(1.5)
         else:
             result = {"phase": "expired"}
             return
-        store.decide(proposal_id, "approved", "평가자 (격리 시험)")
+        operator = "Slack 관리자" if decision.get("channel") == "slack" else "웹 평가자"
+        store.decide(proposal_id, "approved", operator + " (격리 시험)")
         resumed = run_checkpoint(store, trial.directory, "resume", proposal_id, dispatch)
         execution = resumed["execution"]
         repeated = run_checkpoint(store, trial.directory, "resume", proposal_id, dispatch)
@@ -256,16 +321,38 @@ def run_trial(root, run_id):
             raise RuntimeError("The graph did not verify exactly one approved recovery.")
         checks = execution["verification"]
         result = {"phase": "complete", "execution_id": execution["execution_id"], "starts": trial.start_calls,
-                  "db_started_at": trial.db_started_at, "verified_at": execution["verified_at"], "duplicate_starts": 0,
+                  "consecutive": checks["consecutive"], "db_started_at": trial.db_started_at,
+                  "verified_at": execution["verified_at"], "duplicate_starts": 0,
                   **{name: checks[name] for name in ("live", "ready", "list", "detail")}}
+        # Keep serving the recovered DB long enough for visible tabs to observe it.
+        result["visitor_verified"] = False
+        try:
+            check_public(run_id, items)
+            result["visitor_verified"] = True
+            sleep(7)
+        except (OSError, RuntimeError, ValueError):
+            print("Public recovery read could not be confirmed.", flush=True)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(f"Isolated approval trial issue: {type(error).__name__}: {str(error) if type(error) is RuntimeError else 'trial operation failed'}", flush=True)
     finally:
+        if switching:
+            for attempt in range(3):
+                try:
+                    control("approval-off")
+                    break
+                except (OSError, RuntimeError, ValueError):
+                    sleep(0.5)
+        try:
+            tunnel.close()
+        except (OSError, subprocess.SubprocessError):
+            print("Trial connection cleanup incomplete.", flush=True)
         try:
             result["cleaned"] = trial.clean() if trial else True
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
             result["cleaned"] = False
         if trial:
+            if trial.db_requested_at:
+                result["db_requested_at"] = trial.db_requested_at
             (trial.directory / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         control("approval-finish", result=result)
 

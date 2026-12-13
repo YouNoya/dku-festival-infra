@@ -1,0 +1,391 @@
+{
+  "before_remaining": 5,
+  "published_count": 6,
+  "events": [
+    {
+      "at": "2026-12-13T16:07:42.975+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-live",
+      "s1": null
+    },
+    {
+      "at": "2026-12-13T16:07:44.478+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-live",
+      "s1": null
+    },
+    {
+      "at": "2026-12-13T16:08:05.930+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:09.052+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:11.101+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:12.228+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:16.188+09:00",
+      "view": "list",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:17.292+09:00",
+      "view": "detail",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:21.220+09:00",
+      "view": "list",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:22.367+09:00",
+      "view": "detail",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:26.255+09:00",
+      "view": "list",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:27.410+09:00",
+      "view": "detail",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:31.378+09:00",
+      "view": "list",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:32.499+09:00",
+      "view": "detail",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:36.433+09:00",
+      "view": "list",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:37.582+09:00",
+      "view": "detail",
+      "status": 503,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:39.474+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:40.808+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:42.538+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:44.055+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:45.614+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:47.098+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:48.783+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:50.222+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:51.777+09:00",
+      "view": "list",
+      "status": 502,
+      "source": "trial-transport-error",
+      "s1": "e20c4bb40d2730cb"
+    },
+    {
+      "at": "2026-12-13T16:08:53.306+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-live",
+      "s1": null
+    },
+    {
+      "at": "2026-12-13T16:08:54.856+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-live",
+      "s1": null
+    }
+  ],
+  "views": [
+    {
+      "at": "2026-12-13T16:07:46.110+09:00",
+      "view": "list",
+      "display": true,
+      "error503": false,
+      "s1": false,
+      "recovered": false
+    },
+    {
+      "at": "2026-12-13T16:07:46.127+09:00",
+      "view": "detail",
+      "display": true,
+      "error503": false,
+      "s1": false,
+      "recovered": false
+    },
+    {
+      "at": "2026-12-13T16:08:06.812+09:00",
+      "view": "detail",
+      "display": true,
+      "error503": false,
+      "s1": true,
+      "recovered": false
+    },
+    {
+      "at": "2026-12-13T16:08:11.114+09:00",
+      "view": "list",
+      "display": true,
+      "error503": false,
+      "s1": true,
+      "recovered": false
+    },
+    {
+      "at": "2026-12-13T16:08:16.943+09:00",
+      "view": "list",
+      "display": false,
+      "error503": true,
+      "s1": true,
+      "recovered": false
+    },
+    {
+      "at": "2026-12-13T16:08:18.685+09:00",
+      "view": "detail",
+      "display": false,
+      "error503": true,
+      "s1": true,
+      "recovered": false
+    },
+    {
+      "at": "2026-12-13T16:08:40.849+09:00",
+      "view": "list",
+      "display": true,
+      "error503": false,
+      "s1": true,
+      "recovered": true
+    },
+    {
+      "at": "2026-12-13T16:08:40.864+09:00",
+      "view": "detail",
+      "display": true,
+      "error503": false,
+      "s1": true,
+      "recovered": true
+    },
+    {
+      "at": "2026-12-13T16:08:52.689+09:00",
+      "view": "list",
+      "display": false,
+      "error503": false,
+      "s1": true,
+      "recovered": false
+    },
+    {
+      "at": "2026-12-13T16:08:54.349+09:00",
+      "view": "detail",
+      "display": true,
+      "error503": false,
+      "s1": false,
+      "recovered": false
+    }
+  ],
+  "decisions": [
+    {
+      "at": "2026-12-13T16:07:46.110+09:00",
+      "phase": "preparing",
+      "visitor_route": false,
+      "channel": null
+    },
+    {
+      "at": "2026-12-13T16:08:05.265+09:00",
+      "phase": "preparing",
+      "visitor_route": true,
+      "channel": null
+    },
+    {
+      "at": "2026-12-13T16:08:12.585+09:00",
+      "phase": "observing",
+      "visitor_route": true,
+      "channel": null
+    },
+    {
+      "at": "2026-12-13T16:08:21.648+09:00",
+      "phase": "awaiting",
+      "visitor_route": true,
+      "channel": null
+    },
+    {
+      "at": "2026-12-13T16:08:37.823+09:00",
+      "phase": "approved",
+      "visitor_route": true,
+      "channel": "slack"
+    },
+    {
+      "at": "2026-12-13T16:08:39.388+09:00",
+      "phase": "approved",
+      "visitor_route": true,
+      "channel": "slack"
+    },
+    {
+      "at": "2026-12-13T16:08:52.677+09:00",
+      "phase": "approved",
+      "visitor_route": false,
+      "channel": "slack"
+    },
+    {
+      "at": "2026-12-13T16:08:54.334+09:00",
+      "phase": "complete",
+      "visitor_route": false,
+      "channel": "slack"
+    }
+  ],
+  "id": "e20c4bb40d2730cb",
+  "noticed": true,
+  "after_remaining": 4,
+  "trial": {
+    "phase": "complete",
+    "approved_at": "2026-12-13T07:08:35.845Z",
+    "decision_channel": "slack",
+    "db_started_at": "2026-12-13T07:08:37.865Z",
+    "db_requested_at": "2026-12-13T07:08:37.524Z",
+    "result": {
+      "cleaned": true,
+      "execution_id": "f0cd55f5937c4e34bd1fd2d8d04390c2",
+      "starts": 1,
+      "live": 200,
+      "ready": 200,
+      "list": 200,
+      "detail": 200,
+      "visitor_verified": true,
+      "consecutive": 3,
+      "verified_at": "2026-12-13T07:08:41.847Z",
+      "duplicate_starts": 0
+    },
+    "evidence": {
+      "proposal_id": "648628e492284b6eb0b22f5cafb11987",
+      "at": "2026-12-13T07:08:18.357+00:00",
+      "db": "exited",
+      "routes": {
+        "live": [
+          200
+        ],
+        "ready": [
+          503,
+          503,
+          503
+        ],
+        "list": [
+          503,
+          503,
+          503
+        ]
+      },
+      "matched": [
+        "live",
+        "ready",
+        "list"
+      ],
+      "first_503_at": "2026-12-13T07:08:13.460Z",
+      "proposal_at": "2026-12-13T07:08:18.749Z"
+    }
+  },
+  "final": {
+    "list": {
+      "status": 200,
+      "source": "solid-cloud-live",
+      "same": true,
+      "visible": true
+    },
+    "detail": {
+      "status": 200,
+      "source": "solid-cloud-live",
+      "same": true,
+      "visible": true
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "57f911c03c5d4ae7",
+  "browser_summary": {
+    "list": {
+      "total": 52,
+      "ok": 52,
+      "http_502": 0,
+      "request_failed": 0,
+      "bypassed": 0,
+      "pool_0": 23,
+      "pool_4": 27,
+      "trial_gzip": 50,
+      "auto_visible": true
+    },
+    "detail": {
+      "total": 58,
+      "ok": 58,
+      "http_502": 0,
+      "request_failed": 0,
+      "bypassed": 0,
+      "pool_0": 25,
+      "pool_4": 31,
+      "trial_gzip": 56,
+      "auto_visible": true
+    }
+  },
+  "preflight": {
+    "id": "47af56e3b0eacefd",
+    "bypassed": 3,
+    "charged": false,
+    "measurement_started": false
+  },
+  "local_tests": {
+    "python": 143,
+    "node": 29,
+    "python_modules": "test_notice_slack test_notice_guardian test_notice_approvals test_notice_recovery_graph test_notice_recovery test_notice_watch test_notice_diagnosis test_notice_s1_live test_notice_growth_demo test_verify_s2_festival test_festival_public test_festival_transfer test_notice_release test_s2_pair",
+    "node_files": "scripts/test_*.cjs",
+    "node_bundle_files": 38
+  },
+  "ui_fields": [
+    "at_kst",
+    "view",
+    "visible",
+    "s2_visible",
+    "switch_visible",
+    "browser_ms_visible",
+    "fits_width"
+  ],
+  "changes_fields": [
+    "at_kst",
+    "phase",
+    "index",
+    "trial_route",
+    "policy_triggered",
+    "switched_at_utc",
+    "reconnects"
+  ],
+  "vm_runner_sha256": "839ea41eadfbb8ad8a1c5ae73ff57bf88fea0f5bf9603b40b02a00cebe0544c4",
+  "vm_relay_sha256": "3fcb5ce201cb6d4fa09b76856f4e330499797f97373d3703cc6ab0aec53fd43c"
+}

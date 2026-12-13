@@ -23,7 +23,7 @@ async function readViaRelay(relay, path, secret, scope, allowedHost, fetcher = f
   const key = relay.host + "/" + relay.id;
   const prior = firstPage && lastList?.key === key && lastList.until > Date.now() ? lastList : null;
   const headers = { Authorization: "Bearer " + relayCredential(secret, scope, relay.id), Accept: "application/json" };
-  if (live) {
+  if (live || relay.kind === "growth") {
     headers["X-Notice-Transfer"] = "gzip-v1";
     headers["Accept-Encoding"] = "gzip";
     if (prior) headers["X-Notice-Digest"] = prior.digest;
@@ -61,7 +61,9 @@ async function readViaRelay(relay, path, secret, scope, allowedHost, fetcher = f
     status: response.status,
     body,
     transfer: response.headers.get("content-encoding") === "gzip" ? "gzip" : "full",
-    backend: backend === "a" || backend === "b" ? backend : null,
+    backend: ["a", "b", "s2-0", "s2-4"].includes(backend) ? backend : null,
+    ...(/^\d{1,6}\.\d{3}$/.test(response.headers.get("x-notice-vm-ms") ?? "")
+      ? { vmMs: Number(response.headers.get("x-notice-vm-ms")) } : {}),
   };
 }
 

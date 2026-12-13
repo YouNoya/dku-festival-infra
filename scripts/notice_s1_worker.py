@@ -5,7 +5,6 @@ from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hmac
 from pathlib import Path
-import fcntl
 import ipaddress
 import json
 from queue import Empty, Queue
@@ -170,6 +169,8 @@ def execute(token, run_id, channel, root):
 
 
 def serve(root, minutes):
+    import fcntl
+
     token = (root / "token").read_text(encoding="ascii").strip()
     with (root / "worker.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -191,6 +192,8 @@ def serve(root, minutes):
 
 
 def serve_assessment(root, until):
+    import fcntl
+
     if time() >= until:
         return
     token = (root / "token").read_text(encoding="ascii").strip()

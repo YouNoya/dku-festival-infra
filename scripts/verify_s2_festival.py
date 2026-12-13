@@ -46,7 +46,7 @@ def verify(directory):
     check(len(runs) == 2 and len(api["stages"]) == len(proof["stages"]) == 11, "missing stage")
     rows, ids, sizes = [], set(), set()
     for size, run, profile in zip([0,4], runs, [TARGETS[:5], TARGETS[5:]], strict=True):
-        check(run["conditions"]["notice_count"] == 6 and run["conditions"]["visitor_period_s"] == 5, "fixture")
+        check(1 <= api.get("notice_count", 6) <= 100 and run["conditions"]["notice_count"] == api.get("notice_count", 6) and run["conditions"]["visitor_period_s"] == 5, "fixture")
         for key in ("version_before", "version_after"):
             check(run[key]["db_pool_size"] == size and run[key]["version"] == runs[0]["version_before"]["version"], key)
         for response in [*run["final_health"].values(), run["final_list"]]:

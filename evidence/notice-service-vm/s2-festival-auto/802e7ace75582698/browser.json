@@ -1,0 +1,2258 @@
+{
+  "before_remaining": 9,
+  "published_count": 6,
+  "events": [
+    {
+      "at": "2026-12-13T16:26:02.201+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-live",
+      "run": null,
+      "pool": null,
+      "target": null,
+      "vm_ms": null
+    },
+    {
+      "at": "2026-12-13T16:26:04.966+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-live",
+      "run": null,
+      "pool": null,
+      "target": null,
+      "vm_ms": null
+    },
+    {
+      "at": "2026-12-13T16:26:27.391+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": null,
+      "vm_ms": "14.138"
+    },
+    {
+      "at": "2026-12-13T16:26:31.688+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": null,
+      "vm_ms": "62.231"
+    },
+    {
+      "at": "2026-12-13T16:26:32.884+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": null,
+      "vm_ms": "23.136"
+    },
+    {
+      "at": "2026-12-13T16:26:35.792+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "22.231"
+    },
+    {
+      "at": "2026-12-13T16:26:39.067+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "15.773"
+    },
+    {
+      "at": "2026-12-13T16:26:40.240+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "12.873"
+    },
+    {
+      "at": "2026-12-13T16:26:44.798+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "14.552"
+    },
+    {
+      "at": "2026-12-13T16:26:46.007+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "13.527"
+    },
+    {
+      "at": "2026-12-13T16:26:49.246+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "13.368"
+    },
+    {
+      "at": "2026-12-13T16:26:52.663+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "26.266"
+    },
+    {
+      "at": "2026-12-13T16:26:53.533+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "5",
+      "vm_ms": "21.8"
+    },
+    {
+      "at": "2026-12-13T16:26:57.913+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "5",
+      "vm_ms": "24.184"
+    },
+    {
+      "at": "2026-12-13T16:26:59.138+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "5",
+      "vm_ms": "12.814"
+    },
+    {
+      "at": "2026-12-13T16:27:02.161+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "5",
+      "vm_ms": "13.246"
+    },
+    {
+      "at": "2026-12-13T16:27:06.191+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "5",
+      "vm_ms": "27.714"
+    },
+    {
+      "at": "2026-12-13T16:27:06.679+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "5",
+      "vm_ms": "12.717"
+    },
+    {
+      "at": "2026-12-13T16:27:11.322+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "10",
+      "vm_ms": "12.909"
+    },
+    {
+      "at": "2026-12-13T16:27:12.853+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "10",
+      "vm_ms": "13.736"
+    },
+    {
+      "at": "2026-12-13T16:27:15.516+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "10",
+      "vm_ms": "22.627"
+    },
+    {
+      "at": "2026-12-13T16:27:19.302+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "10",
+      "vm_ms": "13.998"
+    },
+    {
+      "at": "2026-12-13T16:27:19.727+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "10",
+      "vm_ms": "11.399"
+    },
+    {
+      "at": "2026-12-13T16:27:24.018+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "20",
+      "vm_ms": "14.879"
+    },
+    {
+      "at": "2026-12-13T16:27:25.492+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "20",
+      "vm_ms": "11.53"
+    },
+    {
+      "at": "2026-12-13T16:27:28.215+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "20",
+      "vm_ms": "16.434"
+    },
+    {
+      "at": "2026-12-13T16:27:32.003+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "20",
+      "vm_ms": "11.368"
+    },
+    {
+      "at": "2026-12-13T16:27:33.261+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "20",
+      "vm_ms": "25.943"
+    },
+    {
+      "at": "2026-12-13T16:27:37.546+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "20",
+      "vm_ms": "17.11"
+    },
+    {
+      "at": "2026-12-13T16:27:38.329+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "20",
+      "vm_ms": "11.562"
+    },
+    {
+      "at": "2026-12-13T16:27:42.032+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "13.544"
+    },
+    {
+      "at": "2026-12-13T16:27:44.516+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "13.716"
+    },
+    {
+      "at": "2026-12-13T16:27:46.330+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "14.879"
+    },
+    {
+      "at": "2026-12-13T16:27:50.637+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "14.321"
+    },
+    {
+      "at": "2026-12-13T16:27:50.951+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "13.793"
+    },
+    {
+      "at": "2026-12-13T16:27:54.938+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "63.903"
+    },
+    {
+      "at": "2026-12-13T16:27:56.692+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "0",
+      "target": "2",
+      "vm_ms": "77.001"
+    },
+    {
+      "at": "2026-12-13T16:27:58.984+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": null,
+      "vm_ms": "4.547"
+    },
+    {
+      "at": "2026-12-13T16:28:01.801+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": null,
+      "vm_ms": "14.655"
+    },
+    {
+      "at": "2026-12-13T16:28:03.019+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": null,
+      "vm_ms": "16.439"
+    },
+    {
+      "at": "2026-12-13T16:28:06.927+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": null,
+      "vm_ms": "5.137"
+    },
+    {
+      "at": "2026-12-13T16:28:06.947+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": null,
+      "vm_ms": "16.687"
+    },
+    {
+      "at": "2026-12-13T16:28:10.916+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "5.807"
+    },
+    {
+      "at": "2026-12-13T16:28:13.502+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "7.292"
+    },
+    {
+      "at": "2026-12-13T16:28:15.006+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "4.09"
+    },
+    {
+      "at": "2026-12-13T16:28:19.210+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "3.585"
+    },
+    {
+      "at": "2026-12-13T16:28:19.511+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "6.362"
+    },
+    {
+      "at": "2026-12-13T16:28:23.528+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "29.407"
+    },
+    {
+      "at": "2026-12-13T16:28:25.739+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "5",
+      "vm_ms": "48.033"
+    },
+    {
+      "at": "2026-12-13T16:28:27.786+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "5",
+      "vm_ms": "4.552"
+    },
+    {
+      "at": "2026-12-13T16:28:31.916+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "5",
+      "vm_ms": "6.963"
+    },
+    {
+      "at": "2026-12-13T16:28:31.964+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "5",
+      "vm_ms": "9.791"
+    },
+    {
+      "at": "2026-12-13T16:28:36.526+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "5",
+      "vm_ms": "4.005"
+    },
+    {
+      "at": "2026-12-13T16:28:37.953+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "5",
+      "vm_ms": "4.587"
+    },
+    {
+      "at": "2026-12-13T16:28:40.443+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "10",
+      "vm_ms": "5.208"
+    },
+    {
+      "at": "2026-12-13T16:28:43.579+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "10",
+      "vm_ms": "4.8"
+    },
+    {
+      "at": "2026-12-13T16:28:44.386+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "10",
+      "vm_ms": "10.626"
+    },
+    {
+      "at": "2026-12-13T16:28:48.487+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "10",
+      "vm_ms": "3.584"
+    },
+    {
+      "at": "2026-12-13T16:28:49.176+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "10",
+      "vm_ms": "4.144"
+    },
+    {
+      "at": "2026-12-13T16:28:52.515+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "10",
+      "vm_ms": "3.278"
+    },
+    {
+      "at": "2026-12-13T16:28:54.852+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "10",
+      "vm_ms": "4.092"
+    },
+    {
+      "at": "2026-12-13T16:28:56.401+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "20",
+      "vm_ms": "4.618"
+    },
+    {
+      "at": "2026-12-13T16:28:59.863+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "20",
+      "vm_ms": "4.121"
+    },
+    {
+      "at": "2026-12-13T16:29:00.148+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "20",
+      "vm_ms": "2.913"
+    },
+    {
+      "at": "2026-12-13T16:29:04.195+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "20",
+      "vm_ms": "3.474"
+    },
+    {
+      "at": "2026-12-13T16:29:05.198+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "20",
+      "vm_ms": "3.845"
+    },
+    {
+      "at": "2026-12-13T16:29:07.840+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "20",
+      "vm_ms": "6.24"
+    },
+    {
+      "at": "2026-12-13T16:29:10.509+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "20",
+      "vm_ms": "2.455"
+    },
+    {
+      "at": "2026-12-13T16:29:11.593+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "40",
+      "vm_ms": "2.723"
+    },
+    {
+      "at": "2026-12-13T16:29:15.522+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "40",
+      "vm_ms": "3.482"
+    },
+    {
+      "at": "2026-12-13T16:29:15.824+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "40",
+      "vm_ms": "10.809"
+    },
+    {
+      "at": "2026-12-13T16:29:19.427+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "40",
+      "vm_ms": "4.276"
+    },
+    {
+      "at": "2026-12-13T16:29:20.433+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "40",
+      "vm_ms": "5.337"
+    },
+    {
+      "at": "2026-12-13T16:29:23.108+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "40",
+      "vm_ms": "5.117"
+    },
+    {
+      "at": "2026-12-13T16:29:25.249+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "40",
+      "vm_ms": "3.326"
+    },
+    {
+      "at": "2026-12-13T16:29:26.895+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "40",
+      "vm_ms": "4.745"
+    },
+    {
+      "at": "2026-12-13T16:29:30.164+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "3.66"
+    },
+    {
+      "at": "2026-12-13T16:29:30.573+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "3.221"
+    },
+    {
+      "at": "2026-12-13T16:29:34.469+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "4.552"
+    },
+    {
+      "at": "2026-12-13T16:29:34.874+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "6.04"
+    },
+    {
+      "at": "2026-12-13T16:29:38.150+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "6.205"
+    },
+    {
+      "at": "2026-12-13T16:29:39.745+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "5.764"
+    },
+    {
+      "at": "2026-12-13T16:29:42.123+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "4.245"
+    },
+    {
+      "at": "2026-12-13T16:29:44.704+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-trial",
+      "run": "802e7ace75582698",
+      "pool": "4",
+      "target": "2",
+      "vm_ms": "7.973"
+    },
+    {
+      "at": "2026-12-13T16:29:45.947+09:00",
+      "view": "detail",
+      "status": 200,
+      "source": "solid-cloud-live",
+      "run": null,
+      "pool": null,
+      "target": null,
+      "vm_ms": null
+    },
+    {
+      "at": "2026-12-13T16:29:49.550+09:00",
+      "view": "list",
+      "status": 200,
+      "source": "solid-cloud-live",
+      "run": null,
+      "pool": null,
+      "target": null,
+      "vm_ms": null
+    }
+  ],
+  "ui": [
+    [
+      "2026-12-13T16:26:08.246+09:00",
+      "list",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:08.256+09:00",
+      "detail",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:11.308+09:00",
+      "list",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:11.313+09:00",
+      "detail",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:14.380+09:00",
+      "list",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:14.385+09:00",
+      "detail",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:17.453+09:00",
+      "list",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:17.458+09:00",
+      "detail",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:20.524+09:00",
+      "list",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:20.530+09:00",
+      "detail",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:23.513+09:00",
+      "list",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:23.518+09:00",
+      "detail",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:26.874+09:00",
+      "list",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:26.883+09:00",
+      "detail",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:29.880+09:00",
+      "list",
+      true,
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:26:29.893+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:32.911+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:32.921+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:35.933+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:35.945+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:39.063+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:39.072+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:42.129+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:42.140+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:45.289+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:45.293+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:48.482+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:48.491+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:51.549+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:51.567+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:54.524+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:54.535+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:57.496+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:26:57.507+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:00.564+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:00.571+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:03.558+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:03.565+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:06.606+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:06.615+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:09.600+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:09.607+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:12.602+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:12.605+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:15.561+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:15.570+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:18.580+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:18.589+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:21.661+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:21.666+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:24.666+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:24.672+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:27.706+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:27.717+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:30.765+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:30.773+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:33.795+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:33.795+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:36.915+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:36.923+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:39.968+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:39.968+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:42.920+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:42.924+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:45.869+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:45.879+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:48.887+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:48.894+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:51.969+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:51.969+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:56.571+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:56.578+09:00",
+      "detail",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:59.894+09:00",
+      "list",
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:27:59.903+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:02.923+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:02.926+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:06.021+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:06.028+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:08.985+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:08.985+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:12.037+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:12.042+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:15.014+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:15.019+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:18.070+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:18.078+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:21.307+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:21.313+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:24.240+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:24.242+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:27.295+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:27.297+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:30.263+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:30.265+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:33.340+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:33.342+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:36.508+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:36.516+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    [
+      "2026-12-13T16:28:39.472+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:39.479+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:42.445+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:42.451+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:45.523+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:45.526+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:48.485+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:48.489+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:51.455+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:51.460+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:54.534+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:54.538+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:57.484+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:28:57.498+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:00.568+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:00.575+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:03.535+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:03.541+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:06.602+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:06.610+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:09.585+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:09.585+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:12.558+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:12.565+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:15.523+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:15.524+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:18.597+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:18.599+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:21.567+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:21.571+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:24.635+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:24.640+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:30.575+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:30.583+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:36.620+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:36.625+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:42.656+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:42.661+09:00",
+      "detail",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:48.702+09:00",
+      "list",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "2026-12-13T16:29:48.711+09:00",
+      "detail",
+      true,
+      false,
+      false,
+      false,
+      true
+    ]
+  ],
+  "changes": [
+    [
+      "2026-12-13T16:26:08.246+09:00",
+      "preparing",
+      -1,
+      false,
+      null,
+      null
+    ],
+    [
+      "2026-12-13T16:26:26.874+09:00",
+      "preparing",
+      -1,
+      true,
+      null,
+      null
+    ],
+    [
+      "2026-12-13T16:26:35.933+09:00",
+      "measuring",
+      0,
+      true,
+      null,
+      null
+    ],
+    [
+      "2026-12-13T16:26:51.549+09:00",
+      "measuring",
+      1,
+      true,
+      null,
+      null
+    ],
+    [
+      "2026-12-13T16:27:06.606+09:00",
+      "measuring",
+      2,
+      true,
+      null,
+      null
+    ],
+    [
+      "2026-12-13T16:27:24.666+09:00",
+      "measuring",
+      3,
+      true,
+      null,
+      null
+    ],
+    [
+      "2026-12-13T16:27:39.968+09:00",
+      "measuring",
+      4,
+      true,
+      null,
+      null
+    ],
+    [
+      "2026-12-13T16:27:56.571+09:00",
+      "measuring",
+      4,
+      true,
+      true,
+      null
+    ],
+    [
+      "2026-12-13T16:28:06.021+09:00",
+      "measuring",
+      4,
+      true,
+      true,
+      "2026-12-13T07:28:02.448Z"
+    ],
+    [
+      "2026-12-13T16:28:08.985+09:00",
+      "measuring",
+      5,
+      true,
+      true,
+      "2026-12-13T07:28:02.448Z"
+    ],
+    [
+      "2026-12-13T16:28:24.240+09:00",
+      "measuring",
+      6,
+      true,
+      true,
+      "2026-12-13T07:28:02.448Z"
+    ],
+    [
+      "2026-12-13T16:28:39.472+09:00",
+      "measuring",
+      7,
+      true,
+      true,
+      "2026-12-13T07:28:02.448Z"
+    ],
+    [
+      "2026-12-13T16:28:57.484+09:00",
+      "measuring",
+      8,
+      true,
+      true,
+      "2026-12-13T07:28:02.448Z"
+    ],
+    [
+      "2026-12-13T16:29:12.558+09:00",
+      "measuring",
+      9,
+      true,
+      true,
+      "2026-12-13T07:28:02.448Z"
+    ],
+    [
+      "2026-12-13T16:29:30.575+09:00",
+      "measuring",
+      10,
+      true,
+      true,
+      "2026-12-13T07:28:02.448Z"
+    ],
+    [
+      "2026-12-13T16:29:48.702+09:00",
+      "complete",
+      10,
+      false,
+      true,
+      "2026-12-13T07:28:02.448Z"
+    ]
+  ],
+  "id": "802e7ace75582698",
+  "after_remaining": 8,
+  "final": {
+    "list": {
+      "status": 200,
+      "source": "solid-cloud-live",
+      "same": true,
+      "visible": true
+    },
+    "detail": {
+      "status": 200,
+      "source": "solid-cloud-live",
+      "same": true,
+      "visible": true
+    }
+  },
+  "decision_visible": true,
+  "comparison_visible": true
+}

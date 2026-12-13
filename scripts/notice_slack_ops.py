@@ -87,11 +87,113 @@ for name,text in json.load(sys.stdin).items():
         print("프로그램 설치 완료. configure 실행 대기 중")
 
 
+def configure_bot(conn):
+    """Optional bot credential for editing cards even without a Slack click."""
+    from urllib.request import urlopen
+    if not sys.stdin.isatty():
+        raise SystemExit("대화형 PowerShell에서 실행하세요.")
+    token=getpass.getpass("Bot User OAuth Token (xoxb- 또는 xoxe.xoxb-, 숨김): ").strip()
+    if not re.fullmatch(r"(?:xoxe\.)?xoxb-[A-Za-z0-9_.-]{15,}",token):
+        raise SystemExit("OAuth & Permissions 페이지의 Bot User OAuth Token을 확인하세요.")
+    data={"token":token}
+    if token.startswith("xoxe."):
+        data["refresh"]=getpass.getpass("Bot Refresh Token (숨김): ").strip()
+        if not re.fullmatch(r"xoxe-[A-Za-z0-9_.-]{12,}",data["refresh"]):
+            raise SystemExit("봇 갱신 토큰을 확인하세요.")
+    url="https://dku-festival-review-2026.vercel.app/api/s1-control?scenario=approval"
+    if json.load(urlopen(url,timeout=10))["status"]=="busy":
+        raise SystemExit("공개 시험이 끝난 후 다시 실행하세요.")
+    status=json.loads(call(conn,"sudo -n python3 -I -B -c "+shlex.quote(RPC)+" status"))
+    if any(r["state"] in ("pending","delivering","submitting","decided") or
+           (r["state"]=="released" and r["demo"]!=1) for r in status["recent"]):
+        raise SystemExit("진행 중인 승인이 끝난 후 다시 실행하세요.")
+    program="""
+import http.client,json,sys,os,tempfile,pathlib
+os.umask(0o077)
+root=pathlib.Path('/etc/notice-guardian')
+assert root.resolve()==root and root.stat().st_uid==0
+data=json.load(sys.stdin)
+cfg=json.loads((root/'socket.json').read_text())
+client=http.client.HTTPSConnection('slack.com',timeout=8)
+client.request('POST','/api/auth.test',b'',{'Authorization':'Bearer '+data['token']})
+response=client.getresponse()
+scopes=response.getheader('X-OAuth-Scopes','').replace(' ','').split(',')
+auth=json.loads(response.read(65536))
+client.close()
+if not auth.get('ok') or not auth.get('bot_id') or auth.get('team_id')!=cfg['team']:
+    print('invalid_bot')
+elif 'chat:write' not in scopes:
+    print('missing_scope')
+elif 'refresh' in data and not (cfg.get('client_id') and cfg.get('client_secret')):
+    print('missing_rotation_config')
+else:
+    with tempfile.NamedTemporaryFile('w',dir=root,delete=False) as f:
+        json.dump(data,f)
+    os.replace(f.name,root/'bot.json')
+    print('ok')
+"""
+    check=call(conn,"sudo -n python3 -I -B -c "+shlex.quote(program),json.dumps(data).encode())
+    if check!="ok":
+        raise SystemExit("봇 설정 확인 실패. 워크스페이스, chat:write, 갱신 설정을 확인하세요. "+check)
+    call(conn,"sudo -n install -d -m 755 /etc/systemd/system/notice-slack.service.d && "
+         "sudo -n tee /etc/systemd/system/notice-slack.service.d/bot.conf >/dev/null",
+         b"[Service]\nLoadCredential=bot.json:/etc/notice-guardian/bot.json\n")
+    install(conn)
+    print("봇 연결 설정 완료. status의 bot_cards를 확인하세요.")
+
+
+def link_public(conn):
+    """Transfer only a domain-separated S1 signing key over verified SSH."""
+    import notice_failover as lab
+    from urllib.request import urlopen
+    origin="https://dku-festival-review-2026.vercel.app/api/s1-control?scenario=approval"
+    if json.load(urlopen(origin,timeout=10))["status"]=="busy":
+        raise RuntimeError("Wait for the public trial to finish.")
+    receiver=json.loads(call(conn,"sudo -n python3 -I -B -c "+shlex.quote(RPC)+" status"))
+    if not receiver["connected"] or any(r["state"] in ("pending","decided","delivering","submitting")
+            or (r["state"]=="released" and r["demo"]!=1) for r in receiver["recent"]):
+        raise RuntimeError("Wait for an idle, connected Slack receiver.")
+    derive="""
+from pathlib import Path
+import hmac,json,re,time,subprocess
+unit="notice-s1-assessment.service"
+subprocess.run(["systemctl","is-active","--quiet",unit],check=True)
+cmd=subprocess.check_output(["systemctl","show","-p","ExecStart",unit],text=True)
+until=int(re.search(r"--until ([0-9]+)",cmd)[1])
+assert time.time()<until<time.time()+33*86400
+secret=Path("token").read_bytes().strip()
+assert len(secret)==64
+print(json.dumps(dict(key=hmac.digest(secret,b'public-s1-slack-v1','sha256').hex(),until=until)))
+"""
+    derived=lab.remote("gateway",lab.nodes(),'set -eu; test "$(hostname -s)" = infra-notices-fo-gateway; '
+        'cd "$HOME/.notice-s1-hosted"; python3 -I -B -', payload=derive.encode())
+    store="""
+import json,sys,os,pathlib,tempfile,re
+os.umask(0o077)
+data=json.load(sys.stdin)
+assert re.fullmatch(r"[a-f0-9]{64}",data['key'])
+folder=pathlib.Path('/etc/notice-guardian')
+assert folder.resolve()==folder and folder.stat().st_uid==0
+with tempfile.NamedTemporaryFile('w',dir=folder,delete=False) as f:
+    json.dump(data,f)
+os.replace(f.name,folder/'public-s1')
+"""
+    call(conn,"sudo -n python3 -I -B -c "+shlex.quote(store),derived.encode())
+    call(conn,"sudo -n install -d -m 755 /etc/systemd/system/notice-slack.service.d && "
+         "sudo -n tee /etc/systemd/system/notice-slack.service.d/public-s1.conf >/dev/null",
+         b"[Service]\nLoadCredential=public-s1:/etc/notice-guardian/public-s1\n")
+    install(conn)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=["configure","install","status","test","disable"])
+    p.add_argument("action",choices=["configure-bot","link-public","configure","install","status","test","disable"])
     action=p.parse_args().action
     conn=ssh_args()
+    if action=="configure-bot":
+        return configure_bot(conn)
+    if action=="link-public":
+        return link_public(conn)
     if action=="configure":
         return configure(conn)
     if action=="install":

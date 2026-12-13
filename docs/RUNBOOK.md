@@ -44,7 +44,7 @@ vercel.cmd deploy --cwd $reviewBundle --scope infra-assignment --prod --yes
 
 [공개 S1 시연](https://dku-festival-review-2026.vercel.app/demo/approval.html)에서 **S1 시험 시작**을 누른다. 승인 대기와 실제 요청 상태가 보이면 같은 브라우저에서 85초 안에 **복구 승인**을 누른다. LangGraph가 같은 제안을 재개하고, DB 시작 건수와 공지 상세 회복 상태를 표시한다. 평가자는 VPN 없이 사용한다.
 
-격리 게이트웨이 VM의 회차별 Compose 프로젝트, 새 DB 볼륨, 별도 SQLite를 사용한다. DB 중단 전에 VM의 보조 타이머가 대기 중인지 확인한다. 기본 공지 서비스는 기존 API와 DB를 계속 읽는다. 회차는 실제 중단 요청 전 준비가 끝났을 때 차감하며 한 번에 시험을 한 건만 실행한다. 운영자는 VPN 연결 후 프로젝트 루트 PowerShell에서 `python -B -X utf8 scripts/host_notice_s1.py refill approval`로 승인 시연 회차를 보충할 수 있다.
+격리 게이트웨이 VM의 회차별 Compose 프로젝트, 새 DB 볼륨, 별도 SQLite를 사용한다. DB 중단 전에 VM의 보조 타이머가 대기 중인지 확인한다. 기본 공지 서비스는 기존 API와 DB를 계속 읽는다. 회차는 실제 중단 요청 전 준비가 끝났을 때 차감하며 한 번에 시험을 한 건만 실행한다. 운영자는 VPN 연결 후 프로젝트 루트 PowerShell에서 `python -B -X utf8 scripts/host_notice_s1.py refill approval`로 공개 S1의 남은 횟수를 10회로 설정한다. S2와 자동 전환도 각각 같은 명령의 마지막 인자를 `growth`, `failover`로 바꾸면 해당 시험만 10회로 설정된다. 다른 시험 횟수와 이전 제안의 결정은 유지된다. Slack의 이전 승인 카드가 남아 있어도 대기 중이고 기한이 유효한 해당 회차의 제안에만 결정 권한이 있다.
 
 [공개 브라우저의 실제 시작·승인·회복 증빙](../evidence/notice-service-vm/hosted-approval/20261210T105058057488Z/browser.json)
 

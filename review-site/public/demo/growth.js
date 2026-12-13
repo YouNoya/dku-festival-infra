@@ -171,13 +171,27 @@ function render(data) {
     preparing: "격리 시험 환경 준비 중",
     measuring: (current?.profile === "festival-pair" ? (current.index < 5 ? "매번 연결" : "연결 재사용") + " · " + (current.index + 1) + "/11" : "측정 중") + " · 목표 초당 " + targets[current?.index] + "회",
     complete: "요청량 증가와 평시 복귀 측정 완료",
-    partial: "중단 기준 도달 · 수집한 표본 표시",
+    partial: current?.policy?.triggered === false ? "자동 적용 기준 미충족 · 기준 측정 종료" : "중단 기준 도달 · 수집한 표본 표시",
     failed: "시험 종료 · 완료 조건 미확인",
     expired: "시험 실행기를 확인할 수 없습니다.",
   };
   const phase = get("phase");
   phase.textContent = labels[current?.phase] ?? "대기 중";
   phase.dataset.phase = current?.phase ?? "";
+  const decision = get("decision");
+  decision.hidden = !current?.notice_count;
+  if (!decision.hidden) {
+    const row = current.policy?.observed;
+    const mode = current.switched_at ? "자동 전환 완료 · 연결 풀 최대 4개"
+      : current.policy?.triggered ? (current.phase === "measuring" ? "부하 감지 · 후보 API 확인 중" : "부하 감지 · 전환 미확인")
+      : row ? "조건 미충족 · 자동 전환 보류" : current.visitor_route ? "실측 중 · 요청마다 DB 연결" : "자동 대응 판정 전";
+    const ratio = row?.ok && row.db_sessions != null ? (100 * row.db_sessions / row.ok).toFixed(1) : "—";
+    decision.textContent = mode + " · 공개 공지 " + current.notice_count + "건" +
+      (current.visitor_route ? " · 축제 공지 연결 중" : "") +
+      (current.reconnects ? " · 시험 중계 교체 " + current.reconnects + "회" : "") +
+      (row ? " | 판단 근거 · 초당 " + metric(row.actual, "회", 2) + " · 성공 " + row.ok + "/" + row.sent +
+        "건 · 로그 대조 " + row.matched + "건 · 성공 100건당 신규 세션 " + ratio + "개" : "");
+  }
   const rows = current?.stages ?? [];
   compareRows(current, rows);
   renderLoad(rows, current, targets);

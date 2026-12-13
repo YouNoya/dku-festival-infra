@@ -1,0 +1,49 @@
+{
+  "run_id": "1024c196e09dfeca",
+  "running": false,
+  "phase": "complete",
+  "events": [
+    {
+      "phase": "preparing",
+      "at": "2026-12-13T08:54:43.820+00:00"
+    },
+    {
+      "phase": "ready",
+      "at": "2026-12-13T08:55:10.738+00:00",
+      "http": 200,
+      "backend": "a",
+      "notice_id": 1000008
+    },
+    {
+      "phase": "stopping",
+      "at": "2026-12-13T08:55:29.089+00:00"
+    },
+    {
+      "phase": "outage",
+      "at": "2026-12-13T08:55:30.142+00:00",
+      "http": 502
+    },
+    {
+      "phase": "recovering",
+      "at": "2026-12-13T08:55:59.721+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 30.632
+    },
+    {
+      "phase": "recovered",
+      "at": "2026-12-13T08:56:02.589+00:00",
+      "http": 200,
+      "backend": "b",
+      "elapsed_s": 31.854
+    },
+    {
+      "phase": "rejoining",
+      "at": "2026-12-13T08:56:20.590+00:00"
+    },
+    {
+      "phase": "complete",
+      "at": "2026-12-13T08:56:34.406+00:00"
+    }
+  ]
+}

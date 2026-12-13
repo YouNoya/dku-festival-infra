@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "detected",
+    "text": "🔴 공개 S1 · 장애 감지\n앱 200  |  준비 상태 503 × 3  |  목록 503 × 3\n격리 PostgreSQL exited · 요청 로그 대조 3/3건\n12.13 14:46:48.843 KST · 회차 c0277404 · 제안 e6c070d0",
+    "delivery": "sent",
+    "attempts": 1
+  },
+  {
+    "kind": "approved",
+    "text": "🔵 공개 S1 · 복구 승인 확인\nSlack 관리자 승인 · 추가 승인과 거절은 차단됩니다.\n12.13 14:47:27.082 KST · 회차 c0277404 · 제안 e6c070d0",
+    "delivery": "sent",
+    "attempts": 1
+  },
+  {
+    "kind": "requested",
+    "text": "🟠 공개 S1 · DB 시작 요청\n격리 DB의 상태를 재확인하고 시작 절차를 호출했습니다.\n12.13 14:47:28.155 KST · 회차 c0277404 · 제안 e6c070d0 · 승인 경로 Slack 관리자",
+    "delivery": "sent",
+    "attempts": 1
+  },
+  {
+    "kind": "started",
+    "text": "🔵 공개 S1 · 시작 명령 성공\n격리 DB 시작 명령이 성공했습니다. 조회 회복 판정은 별도입니다.\n12.13 14:47:28.449 KST · 회차 c0277404 · 제안 e6c070d0 · 승인 경로 Slack 관리자",
+    "delivery": "sent",
+    "attempts": 1
+  },
+  {
+    "kind": "verified",
+    "text": "🟢 공개 S1 · 서비스 회복 확인\n앱 200  |  준비 상태 200  |  목록 200\n3회 연속 정상 · 기존 공지 상세 일치 (HTTP 200) · DB healthy\nDB 시작 1회 · 중복 재개 추가 시작 0회\n감지 → 회복 확인 43.449초\n12.13 14:47:32.292 KST · 회차 c0277404 · 제안 e6c070d0 · 승인 경로 Slack 관리자",
+    "delivery": "sent",
+    "attempts": 1
+  }
+]

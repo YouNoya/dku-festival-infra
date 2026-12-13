@@ -18,6 +18,10 @@ const urgentPrefix = /^\[긴급\]\s*/;
 let activeRequest;
 const observationMode = new URLSearchParams(location.search).get("observe") === "1";
 const sourceLabel = document.querySelector(".review-return span");
+let s1Active = false;
+let s2Active = false;
+let failureRun = null;
+let refreshing = false;
 const sourceLabels = {
   "solid-cloud-publication": "Solid Cloud 게시 공지 · 조회 전용",
   "solid-cloud-live": "Solid Cloud 공지 API · 직접 조회",
@@ -100,7 +104,7 @@ let currentList;
 // Never use a preview to answer a request or to judge a failover.
 const previewLifetimeMs = 15000;
 function recentPreview(page, id) {
-  if (observationMode || currentList?.liveAt == null || page !== currentList.page ||
+  if (observationMode || s1Active || s2Active || currentList?.liveAt == null || page !== currentList.page ||
       performance.now() - currentList.liveAt >= previewLifetimeMs) return null;
   return id === null ? currentList.result :
     currentList.result.items.find(item => String(item.id) === id);
@@ -233,6 +237,7 @@ async function render({ focus = false, silent = false, preview = false } = {}) {
     showFeedback("loading", "공지를 불러오는 중");
   }
   if (id !== null && !/^[1-9][0-9]{0,18}$/.test(id)) {
+    activeRequest = null;
     showFeedback("missing", "공지 상세를 찾을 수 없습니다", "목록으로 돌아가 다른 공지를 선택해 주세요.");
     if (focus) moveFocus("board-title");
     return;
@@ -241,22 +246,57 @@ async function render({ focus = false, silent = false, preview = false } = {}) {
   const route = id === null ? "/notices?page=" + page + "&page_size=" + pageSize : "/notices/" + id;
   let focusTarget = "board-title";
   try {
-    const response = await fetch(route, { signal: controller.signal, headers: { Accept: "application/json" } });
+    const started = performance.now();
+    const response = await fetch(route, { cache: "no-store", signal: controller.signal, headers: { Accept: "application/json" } });
     if (controller.signal.aborted) return;
     const source = response.headers.get("X-Notice-Source");
-    const live = source === "solid-cloud-live";
+    const trialId = response.headers.get("X-Notice-S1");
+    s1Active = Boolean(trialId);
+    const growthId = response.headers.get("X-Notice-S2");
+    s2Active = Boolean(growthId);
+    const trial = s1Active && source === "solid-cloud-trial";
+    const live = source === "solid-cloud-live" && !s2Active;
     if (!response.ok || !live) currentList = null;
     const label = sourceLabels[source];
     if (sourceLabel && label && sourceLabel.textContent !== label) sourceLabel.textContent = label;
     const fallback = source === "solid-cloud-publication-fallback";
     const standby = source === "solid-cloud-db-standby";
-    publicationStatus.hidden = !fallback && !standby;
+    publicationStatus.hidden = !fallback && !standby && !s1Active && !s2Active;
+    if (s2Active) {
+      const pool = response.headers.get("X-Notice-Pool");
+      const target = response.headers.get("X-Notice-Target");
+      const vm = response.headers.get("X-Notice-VM-Ms");
+      const mode = pool === "4" ? "자동 전환 완료 · 연결 최대 4개 재사용"
+        : pool === "0" ? "요청마다 DB 연결" : "시험 연결 확인 중";
+      publicationStatus.textContent = [
+        "S2 부하 시험 " + growthId.slice(0, 8),
+        target ? "시험 목표 초당 " + target + "회" : "전환 준비",
+        mode, "HTTP " + response.status,
+        vm ? "VM 내부 조회 " + vm + " ms" : "",
+      ].filter(Boolean).join(" · ");
+    }
+    if (s1Active) {
+      if (trial && response.status === 503) failureRun = trialId;
+      const recovered = response.status === 200 && failureRun === trialId;
+      publicationStatus.textContent = "S1 격리 시험 · " + trialId.slice(0, 8) + " · HTTP " + response.status +
+        (recovered ? " · 공지 조회 회복" : trial ? " · 자동으로 다시 확인합니다." : " · 시험 API 연결 오류");
+    } else {
+      failureRun = null;
+    }
     if (standby) publicationStatus.textContent = "대기 데이터베이스에서 공지를 조회하고 있습니다. 방금 등록한 공지는 복제 지연으로 보이지 않을 수 있습니다.";
     if (fallback) {
       const publishedAt = Date.parse(response.headers.get("X-Notice-Published-At"));
       const copy = "실시간 연결이 끊겨 마지막으로 저장된 공개 공지를 표시합니다. 최신 변경은 반영되지 않았을 수 있습니다.";
       const message = Number.isFinite(publishedAt) ? copy + " 저장 시각 " + formatTime.format(publishedAt) + " (KST)" : copy;
       if (publicationStatus.textContent !== message) publicationStatus.textContent = message;
+    }
+    if (s2Active && response.headers.get("X-Notice-S2-Route") === "fallback") {
+      const via = !response.ok ? "대체 경로 조회 실패" : standby || fallback
+        ? publicationStatus.textContent : "기본 서비스에서 공지를 조회했습니다.";
+      publicationStatus.textContent = "S2 " + growthId.slice(0, 8) + " · 시험 중계 재연결 중 · " +
+        via + " · HTTP " + response.status + " · 부하 측정에서 제외";
+    } else if (s2Active && !response.ok) {
+      publicationStatus.textContent += " · 시험 API 응답 오류";
     }
     if (id !== null && [404, 422].includes(response.status)) {
       showFeedback("missing", "공지 상세를 찾을 수 없습니다", "목록으로 돌아가 다른 공지를 선택해 주세요.");
@@ -265,12 +305,19 @@ async function render({ focus = false, silent = false, preview = false } = {}) {
         const message = (fallback || standby) && id !== null
           ? "보조 조회 경로에서 이 공지를 확인할 수 없습니다. 잠시 후 다시 시도해 주세요."
           : "잠시 후 다시 시도해 주세요.";
-        showFeedback("error", "공지를 불러오지 못했습니다", message);
+        get("board-meta").hidden = true;
+        if (trial && response.status === 503) {
+          showFeedback("error", "축제 공지 조회 일시 중단 · HTTP 503",
+            "S1 시험 중 공지 조회에 실패했습니다. 복구 후 이 화면에서 자동으로 다시 불러옵니다.");
+        } else {
+          showFeedback("error", "공지를 불러오지 못했습니다", message);
+        }
         if (focus) moveFocus(focusTarget);
         return;
       }
       const payload = await response.json();
       if (controller.signal.aborted) return;
+      if (s2Active) publicationStatus.textContent += " · 브라우저 수신 " + Math.round(performance.now() - started) + " ms";
       const unchanged = prior && live && (id === null
         ? JSON.stringify(prior) === JSON.stringify(payload)
         : prior.id === payload.id && prior.created_at === payload.created_at &&
@@ -297,6 +344,7 @@ async function render({ focus = false, silent = false, preview = false } = {}) {
     publicationStatus.hidden = true;
     showFeedback("error", "공지를 불러오지 못했습니다", "잠시 후 다시 시도해 주세요.");
   } finally {
+    if (controller === activeRequest) activeRequest = null;
     if (!controller.signal.aborted) boardTitle.querySelector(".notice-checking")?.remove();
   }
   if (focus && !prior && !controller.signal.aborted) moveFocus(focusTarget);
@@ -312,15 +360,40 @@ document.addEventListener("click", (event) => {
 window.addEventListener("popstate", () => render({ focus: true, preview: true }));
 get("retry").addEventListener("click", () => render({ focus: true }));
 
+// A control signal can prompt a read, never decide whether a notice failed.
+async function refreshVisible() {
+  if (document.hidden || refreshing || activeRequest) return;
+  refreshing = true;
+  try {
+    if (!observationMode && !s1Active && !s2Active) {
+      const status = await fetch("/api/s1-control?scenario=visitor", {
+        cache: "no-store", signal: AbortSignal.timeout(4500),
+      });
+      if (!status.ok) return;
+      const route = await status.json();
+      if (!route.s1 && !route.s2) return;
+    }
+    if (!activeRequest && !document.hidden) await render({ silent: true });
+  } catch {
+    // Failure of the status endpoint alone does not imply a notice failure.
+  } finally {
+    refreshing = false;
+  }
+}
+
 function watchNotice() {
   setTimeout(async () => {
-    if (!document.hidden) await render({ silent: true });
+    await refreshVisible();
     watchNotice();
-  }, 2700);
+  }, s1Active || s2Active || observationMode ? 2400 : 6500);
 }
 
 void render().then(() => {
-  if (observationMode) watchNotice();
+  if (observationMode || sourceLabel) {
+    document.addEventListener("visibilitychange", refreshVisible);
+    window.addEventListener("pageshow", (event) => { if (event.persisted) refreshVisible(); });
+    watchNotice();
+  }
 });
 get("copy-link").addEventListener("click", async () => {
   const url = new URL(location.href);

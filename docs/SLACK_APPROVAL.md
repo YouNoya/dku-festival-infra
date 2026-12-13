@@ -1,4 +1,48 @@
-# 기본 VM의 Slack 승인
+# Slack 승인과 공개 S1
+
+## 공개 S1 · 2026년 12월 13일부터
+
+시험을 시작한 웹 세션에서는 승인만, 기존 관리자의 비공개 Slack에서는 승인 또는 거절이 가능하다. 둘 다 같은 회차·제안에 대한 **85초** 기한을 사용한다. 공개 사이트의 상태 저장소가 ETag 조건부 쓰기로 최초 결정만 확정한다. 먼저 처리된 결정이나 만료 후 요청을 서버가 거절한다. 기존 Slack 카드의 버튼 모양이 남아도 추가 실행 권한은 없다. 승인·회복 결과 알림은 별도 메시지로 전달한다.
+
+- 시험 시작은 공개 S1 화면에서 한 번만 누른다. Slack에서는 ‘공개 S1’과 제안 ID 앞 8자리를 확인한다. 기본 VM의 반복 장애 승인 및 이전 통제 시험 카드와 구분한다.
+- 기본 VM의 비특권 수신기는 공개 상태를 대기 중 약 9초, 시험 진행 중 약 1.5초 간격으로 확인한다. 네트워크 지연이 더해진다. 웹에서 먼저 결정되면 늦게 도착할 승인 카드를 생략할 수 있다. Slack이 끊겨도 웹은 독립적으로 작동한다.
+- 공개 카드는 demo=3이다. 본인 확인 후 회차·제안·결정에 서명해 전송한다. 수신기에는 공개 시험 전용 파생 키만 추가하고 기존 시험 제어 키나 Docker 권한은 부여하지 않는다. 수신기의 SQLite 상태는 전달 이력이다. 실제 결정은 Vercel에서 읽고 시험 게이트웨이의 격리된 승인 기록, LangGraph, 시작 직전 재확인과 중복 방지를 거친다.
+- 기존 Slack 설정과 공개 시험 실행기가 준비된 과제 PC에서 VPN 연결 후 배포된 웹·시험 코드에 맞춰 아래 명령을 사용한다. 첫 명령은 수신기를 재시작하므로 진행 중인 사건이 없을 때만 실행한다. 시험 기간을 연장하거나 제어 키를 교체하면 다시 연결한다. 이번 연결 시 수신기 조회 종료 설정은 2026-12-31 23:59:59 KST였다.
+
+```powershell
+python -B -X utf8 scripts/notice_slack_ops.py link-public
+python -B -X utf8 scripts/notice_slack_ops.py status
+```
+
+[실측](../evidence/notice-service-vm/public-slack/162d8d6ddb09a6b2/observed.json) · [공개 시험](https://dku-festival-review-2026.vercel.app/demo/approval.html)
+
+### 승인·거절 완료 카드
+
+공개 시험의 결정은 제어 서버가 확정한 경로와 시각을 사용한다. 기본 감시기와 버튼 시험은 수신기의 결정 시각을 사용한다. Slack은 결정 후 같은 메시지의 승인·거절 버튼을 없애고 처리 결과, 웹 평가자 또는 Slack 관리자, 한국 시각 및 사건 번호를 표시한다. 승인 완료는 복구 성공과 별개다. 카드 편집 재시도는 결정을 다시 제출하거나 DB를 제어하지 않는다.
+
+1. DKU Infra Guardian의 Bot Token Scopes에 `chat:write`를 추가하고 앱을 다시 설치한다. 비공개 채널의 앱 목록에 같은 앱을 추가한다. 채널을 공개하거나 사람을 추가할 필요가 없다.
+2. VPN 연결 후 프로젝트 루트 PowerShell에서 `python -B -X utf8 scripts/notice_slack_ops.py configure-bot`을 실행한다. OAuth & Permissions의 Bot User OAuth Token만 숨김 입력한다. 회전형은 봇 갱신 토큰도 입력한다. 기존 Socket Mode 설정과 봇 갱신 파일은 별도로 유지한다.
+3. `python -B -X utf8 scripts/notice_slack_ops.py status`에서 `bot_cards`로 설정 로드 여부를 확인한다. `test`로 DB 변경 없는 버튼 시험을 하고 Slack에서 결정한다. 같은 사건의 `card_edit`가 `updated`인지 확인한다. `interaction_only`는 봇의 메시지 번호가 없어 Slack에서 직접 누른 경우에만 편집할 수 있음을 뜻한다. `bot_error`가 `channel_not_found`라면 채널 입력창에서 앱 이름을 멘션 목록으로 선택하고 실제 앱을 초대했는지 확인한다. `failed`면 채널 참여와 앱 권한을 확인한다.
+4. 새 카드의 [메시지 번호](https://docs.slack.dev/reference/methods/chat.postMessage/)를 보관해 웹 선승인도 [chat.update](https://docs.slack.dev/reference/methods/chat.update/)로 반영한다. 기존 웹훅 카드에는 메시지 번호가 없어 일괄 갱신하지 않는다. Slack에서 버튼을 눌렀을 때만 제공되는 [응답 주소](https://docs.slack.dev/interactivity/handling-user-interaction/)는 잠시 메모리에만 보관한다. 기존 카드에 버튼이 남아 있어도 이미 확정된 결정은 바뀌지 않는다.
+
+### 공개 S1 알림을 읽는 방법
+
+| 순서 | Slack에 전송할 근거 |
+|---|---|
+| 🔴 장애 감지 | 격리 VM에서 앱 200, 준비·목록 각각 연속 503 세 건과 DB 종료를 확인한다. 실제 로그 대조 건수도 표시한다. |
+| 🟡 격리 DB 복구 승인 | 결정이 아직 열려 있을 때만 제안 ID와 마감을 표시한다. 웹에서 먼저 승인했다면 뒤늦게 버튼을 보내지 않는다. |
+| 🔵 복구 승인 확인 | 서버가 확정한 승인 시각과 경로(웹 평가자 또는 Slack 관리자)를 읽는다. |
+| 🟠 DB 시작 요청 | VM이 종료 상태를 확인하고 보호 조건이 있는 시작 절차를 호출하기 직전에 기록한 시각이다. |
+| 🔵 시작 명령 성공 | 같은 컨테이너의 시작 명령이 성공을 반환한 시각이다. |
+| 🟢 서비스 회복 확인 | 앱·준비·목록 3회 연속 200, DB healthy, 기존 상세 일치와 실행 횟수를 확인한다. 감지부터 회복까지는 같은 VM 시계로 계산한다. |
+
+승인 시각은 공개 제어 서버, 시작·검증은 시험 VM의 한국 시각 기준이다. 요청과 성공 시각을 한 번에 보고해 알림 전송 때문에 DB 시작을 늦추지 않는다. Slack 도착 시각은 조회 주기와 전송 지연만큼 늦을 수 있다. 공개 S1은 WAL 복제를 검사하지 않는다.
+
+수신기는 제안과 단계별로 전송 기록을 SQLite에 남긴다. 전송 실패 시 재시도 가능한 경우 최대 두 번 더 시도한다. 응답을 받기 전에 연결이 끊기면 채널에 중복 메시지가 전달될 수 있지만 승인과 실행의 중복 방지는 별도로 유지한다. 거절·만료·회복 미확인은 성공과 구분한다. `python -B -X utf8 scripts/notice_slack_ops.py status`에서 최근 일반 알림은 `public_alerts`, 버튼 카드는 `recent`로 확인한다. `sent`는 Slack 전송 성공을 뜻하며 휴대폰 수신 여부는 따로 확인한다.
+
+[실제 전송 내역](../evidence/notice-service-vm/public-slack/c0277404a3eb3bb5/slack-messages.json) · [시험 VM 대조](../evidence/notice-service-vm/public-slack/c0277404a3eb3bb5/observed.json)
+
+## 기본 VM의 Slack 승인
 
 일반 관람객, 공개 S1 시연 참가자, Slack 운영자 권한은 서로 분리된다. 기본 감시기는 평소 승인 없이 처리 가능한 장애에 기존 정책을 사용한다. 반복 장애 중 안전 조건을 통과한 한 건에만 등록한 Slack 사용자가 개입할 수 있다.
 
@@ -27,7 +71,7 @@ python -B -X utf8 scripts/notice_guardian_ops.py alerts
 
 - `python -B -X utf8 scripts/notice_slack_ops.py disable`은 승인 수신만 중지한다. 감시 및 기존 웹훅은 그대로 둔다. 재활성화는 `install`로 한다.
 - [승인 수신기](../scripts/notice_slack_gate.py)는 별도 systemd 사용자로 실행한다. [Socket Mode](https://docs.slack.dev/apis/events-api/using-socket-mode/)로 외부에 접속하고 수신 HTTP 포트를 열지 않는다. 워크스페이스·앱·채널·본인 멤버 ID, 사건, 일회용 난수, 만료를 검증한다. Slack 표시 이름으로 권한을 부여하지 않는다.
-- 승인 결정과 LangGraph 체크포인트는 VM 전용 SQLite에 저장한다. Slack 수신기에는 Docker 권한이 없다. [기본 감시기 연결](../scripts/notice_guardian_slack.py)은 로컬 소켓으로 결정만 가져오며 임의 명령이나 대상 이름을 받지 않는다. 기존 PC 승인 저장소와 공개 S1은 연동하지 않는다.
+- 승인 결정과 LangGraph 체크포인트는 VM 전용 SQLite에 저장한다. Slack 수신기에는 Docker 권한이 없다. [기본 감시기 연결](../scripts/notice_guardian_slack.py)은 로컬 소켓으로 결정만 가져오며 임의 명령이나 대상 이름을 받지 않는다. 기본 VM용 승인과 공개 S1은 서로 다른 사건으로 처리한다.
 - 승인 수신기의 연결과 메시지 전송은 별개다. 전송 실패·연결 장애 시 자동 승인되지 않는다. VM 전체가 중단되면 Slack 경로도 동작하지 않는다.
 
 ## 재설치와 자격 증명

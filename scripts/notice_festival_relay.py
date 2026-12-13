@@ -10,7 +10,7 @@ from queue import Empty, Queue
 import re
 import subprocess
 from threading import Thread
-from time import time_ns
+from time import perf_counter, time_ns
 
 
 SSH_HOSTNAME = re.compile(r"https://((?:[a-z0-9-]{1,63}\.){1,3}lhr\.life)")
@@ -40,13 +40,13 @@ def read_server(token, run_id, upstream_port, *, reader=None, purpose="notice-tr
         def log_message(self, *_args):
             pass
 
-        def send(self, status, body, *, upstream=False, backend=None, transfer=False):
+        def send(self, status, body, *, upstream=False, backend=None, transfer=False, elapsed=None):
             match = None
             compressed = False
             if transfer and self.headers.get("X-Notice-Transfer") == "gzip-v1":
                 # Compute only after a successful, authenticated read of the current public data.
                 digest = sha256(body).hexdigest()
-                if self.headers.get("X-Notice-Digest") == digest:
+                if purpose == "festival-live-read:" and self.headers.get("X-Notice-Digest") == digest:
                     status, body, match = 204, b"", digest
                 elif len(body) >= 768:
                     packed = gzip.compress(body, compresslevel=3, mtime=0)
@@ -63,7 +63,9 @@ def read_server(token, run_id, upstream_port, *, reader=None, purpose="notice-tr
             self.send_header("Cache-Control", "no-store")
             if upstream:
                 self.send_header("X-Trial-Response", run_id)
-            if backend in ("a", "b"):
+            if backend in ("s2-0", "s2-4") and elapsed is not None:
+                self.send_header("X-Notice-VM-Ms", f"{elapsed:.3f}")
+            if backend in ("a", "b", "s2-0", "s2-4"):
                 self.send_header("X-Notice-Backend", backend)
             self.end_headers()
             try:
@@ -78,15 +80,17 @@ def read_server(token, run_id, upstream_port, *, reader=None, purpose="notice-tr
             if not (DETAIL.fullmatch(self.path) or LIST.fullmatch(self.path)):
                 return self.send(404, b'{"detail":"Unknown trial route"}')
             try:
+                started = perf_counter()
                 status, raw, backend = reader(self.path) if reader else request_upstream(upstream_port, self.path)
+                elapsed = (perf_counter() - started) * 1000
                 if len(raw) > MAX_BODY:
                     return self.send(502, b'{"detail":"Oversize notice response"}')
                 if status >= 500:
                     raw = b'{"detail":"The Solid Cloud notice API returned an error"}'
                 else:
                     json.loads(raw)
-                return self.send(status, raw, upstream=True, backend=backend,
-                                 transfer=(status == 200 and purpose == "festival-live-read:"))
+                return self.send(status, raw, upstream=True, backend=backend, elapsed=elapsed,
+                                 transfer=(status == 200 and (purpose == "festival-live-read:" or backend in ("s2-0", "s2-4"))))
             except (OSError, HTTPException, ValueError, KeyError, TypeError):
                 return self.send(502, b'{"detail":"The read connection could not process the notice response"}')
 
@@ -151,8 +155,8 @@ def public_connection(port, known_hosts):
 
 
 @contextmanager
-def trial_tunnel(known_hosts, token, run_id, upstream_port):
-    with read_server(token, run_id, upstream_port) as server:
+def trial_tunnel(known_hosts, token, run_id, upstream_port, *, reader=None):
+    with read_server(token, run_id, upstream_port, reader=reader) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:

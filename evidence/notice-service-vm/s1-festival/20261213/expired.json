@@ -1,0 +1,865 @@
+{
+  "date": "2026-12-13",
+  "client_zone": "KST",
+  "before": {
+    "source": "solid-cloud-live",
+    "count": 6,
+    "list": 200,
+    "detail": 200
+  },
+  "trial": {
+    "id": "f1fc27f98601ae59",
+    "phase": "expired",
+    "started_at": "2026-12-13T07:03:14.161Z",
+    "evidence": {
+      "proposal_id": "712b19d86e164cf6b83bc10a0afb3fdf",
+      "at": "2026-12-13T07:03:50.128+00:00",
+      "db": "exited",
+      "routes": {
+        "live": [
+          200
+        ],
+        "ready": [
+          503,
+          503,
+          503
+        ],
+        "list": [
+          503,
+          503,
+          503
+        ]
+      },
+      "matched": [
+        "live",
+        "ready",
+        "list"
+      ],
+      "first_503_at": "2026-12-13T07:03:45.235Z",
+      "proposal_at": "2026-12-13T07:03:50.542Z"
+    },
+    "result": {
+      "cleaned": true
+    },
+    "approved_at": null,
+    "db_requested_at": null,
+    "db_started_at": null,
+    "owned": false,
+    "decision_channel": null,
+    "rejected_at": null,
+    "visitor_route": false,
+    "approve_until": 1797145515745,
+    "can_approve": false
+  },
+  "slack": {
+    "card": "sent",
+    "decision": null,
+    "alerts": [
+      "detected",
+      "unconfirmed"
+    ]
+  },
+  "project_objects_after": 0,
+  "base_after": {
+    "db": "healthy",
+    "streaming": true,
+    "live": 200,
+    "ready": 200,
+    "list": 200
+  },
+  "sequential_reads": [
+    {
+      "pair_started_at": "16:03:56.725207",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:04:03.899076",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:04:10.396445",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:04:17.008861",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:04:23.436934",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:04:29.917336",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:04:36.873305",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:04:43.732452",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:04:50.364119",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:04:56.979445",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:05:06.568433",
+      "phase": "awaiting",
+      "list": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      },
+      "detail": {
+        "status": 503,
+        "run": "f1fc27f98601ae59",
+        "source": "solid-cloud-trial"
+      }
+    },
+    {
+      "pair_started_at": "16:05:22.642142",
+      "phase": "expired",
+      "list": {
+        "status": 200,
+        "run": null,
+        "source": "solid-cloud-live"
+      },
+      "detail": {
+        "status": 200,
+        "run": null,
+        "source": "solid-cloud-live"
+      }
+    }
+  ],
+  "edge": [
+    {
+      "at": "16:04:30.445728",
+      "view": "list",
+      "shown": false,
+      "error503": false,
+      "recovered": false
+    },
+    {
+      "at": "16:04:30.523319",
+      "view": "detail",
+      "shown": false,
+      "error503": false,
+      "recovered": false
+    },
+    {
+      "at": "16:04:31.798573",
+      "view": "list",
+      "shown": false,
+      "error503": false,
+      "recovered": false
+    },
+    {
+      "at": "16:04:31.835157",
+      "view": "detail",
+      "shown": false,
+      "error503": false,
+      "recovered": false
+    },
+    {
+      "at": "16:04:32.779009",
+      "view": "list",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:33.071318",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:33.104611",
+      "view": "detail",
+      "shown": false,
+      "error503": false,
+      "recovered": false
+    },
+    {
+      "at": "16:04:33.288796",
+      "view": "detail",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:34.347288",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:34.388093",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:35.645022",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:35.675291",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:36.916347",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:36.955687",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:38.010379",
+      "view": "list",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:38.199152",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:38.232586",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:38.516712",
+      "view": "detail",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:39.475714",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:39.514098",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:40.747825",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:40.780331",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:42.018930",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:42.056832",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:43.123443",
+      "view": "list",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:43.307066",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:43.344117",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:43.741237",
+      "view": "detail",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:44.591397",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:44.617514",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:45.855817",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:45.893452",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:47.138642",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:47.163668",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:48.400982",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:48.447026",
+      "view": "list",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:48.438473",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:48.967089",
+      "view": "detail",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:49.680951",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:49.712646",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:50.951762",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:50.989634",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:52.242568",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:52.273537",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:53.518449",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:53.571867",
+      "view": "list",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:53.545806",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:54.285910",
+      "view": "detail",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:54.800179",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:54.838649",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:56.084515",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:56.117266",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:57.353209",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:57.389088",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:58.639106",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:58.667985",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:58.812080",
+      "view": "list",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:59.513075",
+      "view": "detail",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:04:59.909059",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:04:59.943655",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:01.185368",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:01.219060",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:02.471852",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:02.502456",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:03.745941",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:03.770616",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:04.529067",
+      "view": "list",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:05:04.574929",
+      "view": "detail",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:05:05.011293",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:05.052665",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:06.292091",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:06.327276",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:07.569185",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:07.599074",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:08.843660",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:08.879014",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:09.847411",
+      "view": "list",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:05:10.058193",
+      "view": "detail",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:05:10.119351",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:10.150244",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:11.394148",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:11.443249",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:12.709355",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:12.779451",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:14.067034",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:14.099145",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:14.892666",
+      "view": "list",
+      "status": 503,
+      "run": "f1fc27f98601ae59",
+      "source": "solid-cloud-trial"
+    },
+    {
+      "at": "16:05:15.342320",
+      "view": "list",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    },
+    {
+      "at": "16:05:15.379304",
+      "view": "detail",
+      "shown": false,
+      "error503": true,
+      "recovered": false
+    }
+  ]
+}

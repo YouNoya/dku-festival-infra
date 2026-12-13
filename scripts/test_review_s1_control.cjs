@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { createControl, signature } = require("../review-site/api/s1-control.js");
+const { createControl, signature, activeRelay } = require("../review-site/api/s1-control.js");
 
 test("aborted preparation costs nothing and a verified trial is charged only when the fault starts", async () => {
   let state = { armedUntil: 0, issued: 0, job: null };
@@ -42,7 +42,7 @@ test("aborted preparation costs nothing and a verified trial is charged only whe
   assert.equal((await post("claim", {}, worker)).statusCode, 200);
   assert.equal((await post("fault-start", { id: state.job.id }, worker)).statusCode, 409);
   assert.equal((await post("finish", { id: state.job.id }, worker)).statusCode, 200);
-  assert.equal(state.publicSlots, 5);
+  assert.equal(state.publicSlots, 10);
   const duringCooldown = await post("public-start", {}, client);
   assert.equal(duringCooldown.statusCode, 409);
   assert.equal(duringCooldown.data.error, "cooldown");
@@ -57,14 +57,14 @@ test("aborted preparation costs nothing and a verified trial is charged only whe
   assert.equal((await post("relay-on", { ...relay, host: "example.com" }, worker)).statusCode, 422);
   assert.equal((await post("relay-on", relay, worker)).statusCode, 200);
   assert.equal(state.relay.host, relay.host);
-  assert.equal(state.publicSlots, 5);
+  assert.equal(state.publicSlots, 10);
   assert.equal((await post("fault-start", relay, worker)).statusCode, 200);
   assert.equal((await post("fault-start", relay, worker)).statusCode, 200);
-  assert.equal(state.publicSlots, 4);
+  assert.equal(state.publicSlots, 9);
   assert.equal((await post("relay-off", relay, worker)).statusCode, 200);
   assert.equal(state.relay, null);
   assert.equal((await post("finish", { id: state.job.id }, worker)).statusCode, 200);
-  for (let left = 3; left >= 0; left--) {
+  for (let left = 8; left >= 0; left--) {
     assert.equal((await post("public-start", {}, client)).statusCode, 202);
     assert.equal((await post("claim", {}, worker)).statusCode, 200);
     const next = { ...relay, id: state.job.id };
@@ -78,7 +78,7 @@ test("aborted preparation costs nothing and a verified trial is charged only whe
   assert.equal((await post("open-public", {}, worker)).statusCode, 200);
   const view = { setHeader() {}, end(body) { this.data = JSON.parse(body); } };
   await api({ method: "GET" }, view);
-  assert.deepEqual(view.data, { status: "ready", remaining: 5 });
+  assert.deepEqual(view.data, { status: "ready", remaining: 10 });
   assert.equal((await post("public-start", {}, client)).statusCode, 202);
 });
 
@@ -114,7 +114,7 @@ test("assessment waits for button signals, and route refresh preserves quota and
   assert.equal((await run(prepare, worker)).statusCode, 503);
   reachable = true;
   assert.equal((await run(prepare, worker)).statusCode, 200);
-  assert.deepEqual((await run()).data, { status: "ready", remaining: 5 });
+  assert.deepEqual((await run()).data, { status: "ready", remaining: 10 });
   assert.deepEqual(signals.map(item => item[1]), [true, true]);
   assert.equal((await run({ op: "public-start" }, client)).statusCode, 202);
   assert.deepEqual(signals.at(-1), [wake, false]);
@@ -123,11 +123,11 @@ test("assessment waits for button signals, and route refresh preserves quota and
   await run({ ...relay, op: "relay-on" }, worker);
   assert.equal((await run({ id, op: "fault-start" }, worker)).statusCode, 200);
   await run({ id, op: "finish" }, worker);
-  assert.equal(state.publicSlots, 4);
+  assert.equal(state.publicSlots, 9);
   now += 30 * 60_000;
   const moved = { ...wake, host: "moved.region.lhr.life" };
   assert.equal((await run({ ...prepare, wake: moved }, worker)).statusCode, 200);
-  assert.deepEqual((await run()).data, { status: "ready", remaining: 4 });
+  assert.deepEqual((await run()).data, { status: "ready", remaining: 9 });
   now += 66 * 60_000;
   assert.equal((await run()).data.status, "offline");
   now = end - 60_000;
@@ -142,6 +142,7 @@ test("only the browser that started an isolated approval trial may approve its o
   let state = { armedUntil: 0, job: null };
   const secret = "s".repeat(64);
   const api = createControl({ secret, clock: () => now, load: async () => ({ state }),
+    readUpstream: async () => ({status: 200, body: { id: 7 }}),
     save: async next => { state = next; }, signal: async () => true });
   const worker = { authorization: "Bearer " + secret };
   const client = { origin: "https://dku-festival-review-2026.vercel.app" };
@@ -154,6 +155,7 @@ test("only the browser that started an isolated approval trial may approve its o
   assert.equal((await send("public-approval-start", {})).statusCode, 503);
   const window = { until: now + 86400000, wake: { host: "trial.lhr.life", id: "a".repeat(16) }, approval: true };
   assert.equal((await send("assessment", window, worker)).statusCode, 200);
+  assert.equal((await send()).data.remaining, 10);
   const start = await send("public-approval-start", {});
   assert.equal(start.statusCode, 202);
   const id = start.data.id;
@@ -163,7 +165,21 @@ test("only the browser that started an isolated approval trial may approve its o
   assert.equal((await send("claim", {}, worker)).data.kind, "approval");
   const proposal_id = "b".repeat(32);
   assert.equal((await send("review-approve", { id, proposal_id }, owner)).statusCode, 409);
+  assert.equal((await send("approval-fault", { id }, worker)).statusCode, 409);
+  const target = { id, host: "trial.lhr.life", notice_id: 7 };
+  assert.equal((await send("approval-on", target)).statusCode, 401);
+  assert.equal((await send("approval-on", { ...target, notice_id: 8 }, worker)).statusCode, 503);
+  assert.equal((await send("approval-on", target, worker)).statusCode, 200);
+  assert.equal(activeRelay(state, now + 35000), null);
+  assert.equal((await send("approval-off", { id: "wrong" }, worker)).statusCode, 409);
+  assert.equal((await send("approval-off", { id }, worker)).statusCode, 200);
+  assert.equal(activeRelay(state, now), null);
+  assert.equal((await send("approval-on", target, worker)).statusCode, 200);
   assert.equal((await send("approval-fault", { id }, worker)).statusCode, 200);
+  assert.equal(activeRelay(state, now + 139999).id, id);
+  assert.equal(activeRelay(state, now + 140000), null);
+  assert.equal((await send()).data.trial.visitor_route, true);
+  assert.equal((await send("approval-on", target, worker)).statusCode, 409);
   const at = new Date(now).toISOString();
   const routes = { live: [200], ready: [503,503,503], list: [503,503,503] };
   const evidence = { proposal_id, at, db: "exited", routes, matched: ["live", "ready", "list"] };
@@ -178,24 +194,35 @@ test("only the browser that started an isolated approval trial may approve its o
   const execution_id = "f".repeat(32);
   now += 2000;
   const db_started_at = new Date(now).toISOString();
-  const step = { id, execution_id, db_started_at };
+  const db_requested_at = new Date(now - 250).toISOString();
+  const step = { id, execution_id, db_requested_at, db_started_at };
+  assert.equal((await send("approval-progress", { ...step, db_requested_at: new Date(now+1).toISOString() }, worker)).statusCode, 422);
   assert.equal((await send("approval-progress", step)).statusCode, 401);
   assert.equal((await send("approval-progress", step, worker)).statusCode, 200);
   assert.equal((await send()).data.trial.db_started_at, db_started_at);
   now += 2000;
   const verified_at = new Date(now).toISOString();
   assert.equal((await send("approval-finish", { id, result: { phase: "complete",
-    execution_id, starts: 1, live: 200, ready: 200, list: 200, detail: 200, verified_at, duplicate_starts: 0 } }, worker)).statusCode, 200);
+    execution_id, starts: 1, live: 200, ready: 200, list: 200, detail: 200, consecutive: 3, verified_at, duplicate_starts: 0 } }, worker)).statusCode, 200);
   const finished = (await send()).data;
-  assert.equal(finished.remaining, 4);
+  assert.equal(finished.remaining, 9);
+  assert.equal(activeRelay(state, now), null);
+  assert.equal((await send("assessment", window, worker)).statusCode, 200);
+  assert.equal((await send()).data.remaining, 9);
   assert.equal(finished.trial.result.starts, 1);
+  assert.equal(finished.trial.db_requested_at, db_requested_at);
+  assert.equal(finished.trial.result.consecutive, 3);
   assert.equal(finished.trial.result.verified_at, verified_at);
   assert.equal(finished.trial.result.duplicate_starts, 0);
-  assert.equal(state.publicSlots, 5);
+  assert.equal(state.publicSlots, 10);
   assert.equal((await send("open-public", { scenario: "approval" }, client)).statusCode, 401);
   assert.equal((await send("open-public", { scenario: "approval" }, worker)).statusCode, 200);
-  assert.equal((await send()).data.remaining, 5);
-  assert.equal(state.publicSlots, 5);
+  assert.equal((await send()).data.remaining, 10);
+  assert.equal((await send()).data.trial.id, id);
+  assert.equal((await send()).data.trial.can_approve, false);
+  assert.equal((await send("review-approve", { id, proposal_id }, owner)).statusCode, 409);
+  assert.equal(state.growthSlots, 10);
+  assert.equal(state.publicSlots, 10);
 });
 
 test("S2 shares the execution lock and publishes only bounded measured results", async () => {
@@ -231,11 +258,11 @@ test("S2 shares the execution lock and publishes only bounded measured results",
   }));
   assert.equal((await send("growth-finish", { id, result: { phase: "complete", cleaned: true, stages } }, worker)).statusCode, 200);
   const outcome = (await send()).data;
-  assert.equal(outcome.remaining, 4);
+  assert.equal(outcome.remaining, 9);
   assert.equal(outcome.trial.stages[3].target, 20);
   assert.equal(outcome.trial.stages[3].extra, undefined);
-  assert.equal(state.approvalSlots, 5);
-  assert.equal(state.publicSlots, 5);
+  assert.equal(state.approvalSlots, 10);
+  assert.equal(state.publicSlots, 10);
 });
 
 test("growth evidence is published by the assigned worker and stays bound to its run", async () => {
@@ -373,4 +400,115 @@ test("festival S2 enforces both pool sizes and virtual user limits", async () =>
   assert.equal((await finish([{...rows[0], pool_size:4},...rows.slice(1)])).statusCode, 422);
   assert.equal((await finish(rows)).statusCode, 200);
   assert.equal((await send()).data.trial.stages[8].visitors,100);
+});
+
+test("S1 shares one deadline and one atomic decision across owner and Slack", async () => {
+  const { createHmac, createHash } = require("node:crypto");
+  const secret = "k".repeat(64), visitor = "a".repeat(64);
+  const owner = {origin:"https://dku-festival-review-2026.vercel.app",cookie:"__Host-notice-s1-review="+visitor};
+  const id="1".repeat(16), proposal_id="b".repeat(32);
+  const now=1787744000000, deadline=now+85000;
+  let state, version=0, writes=0;
+  function reset() {
+    state={job:{kind:"approval",stage:"running",id,lease:deadline+1000},approvalEnabled:true,
+      approvalTrial:{id,phase:"awaiting",approve_until:deadline,evidence:{proposal_id},
+        visitorHash:createHash("sha256").update(visitor).digest("hex")}};
+  }
+  const api=createControl({secret,clock:()=>now,load:async()=>({state,etag:version}),
+    save:async(next,etag)=>{
+      if(etag!==version) throw Object.assign(new Error("race"),{name:"BlobPreconditionFailedError"});
+      version++;writes++;state=next;
+    }});
+  async function send(body,headers=owner){
+    const res={setHeader(){},end(raw){this.data=JSON.parse(raw)}};
+    await api({method:body?"POST":"GET",url:"/?scenario=approval",body,headers},res);
+    return res;
+  }
+  const web=()=>send({op:"review-approve",id,proposal_id,channel:"slack"});
+  function slack(decision="approved",custom={}){
+    const key=createHmac("sha256",secret).update("public-s1-slack-v1").digest();
+    const mac=createHmac("sha256",key).update([id,proposal_id,decision].join(":")).digest("hex");
+    return send({op:"slack-decision",id,proposal_id,decision,...custom},{authorization:"Bearer "+mac});
+  }
+  reset();
+  assert.equal((await slack("approved",{proposal_id:"f".repeat(32)})).statusCode,401);
+  assert.equal((await slack("approved",{decision:"rejected"})).statusCode,401);
+  assert.equal((await send({op:"slack-decision",id,proposal_id,decision:"approved"})).statusCode,401);
+  assert.equal((await slack()).statusCode,200);
+  assert.equal((await web()).statusCode,409);
+  assert.equal((await slack()).statusCode,409);
+  assert.equal((await send()).data.trial.can_approve,false);
+  assert.equal(state.approvalTrial.decision_channel,"slack");
+  reset();
+  assert.equal((await web()).statusCode,200);
+  assert.equal((await slack()).statusCode,409);
+  assert.equal(state.approvalTrial.decision_channel,"web");
+  reset();
+  assert.equal((await slack("rejected")).statusCode,200);
+  assert.equal((await web()).statusCode,409);
+  assert.equal(state.approvalTrial.phase,"rejected");
+  reset();state.approvalTrial.approve_until=now;
+  assert.equal((await slack()).statusCode,409);
+  assert.equal((await web()).statusCode,409);
+  reset();state.approvalTrial.evidence.proposal_id="e".repeat(32);
+  assert.equal((await slack()).statusCode,409);
+  reset();writes=0;
+  const race=await Promise.all([slack(),web()]);
+  assert.deepEqual(race.map(r=>r.statusCode).sort(),[200,409]);
+  assert.equal(writes,1);
+});
+
+test("S2 gates visitor routing and transition on verified session pressure", async () => {
+  const id = "a".repeat(16), now = 1787744000000, secret = "s".repeat(64);
+  let state = { job:{id,kind:"growth",stage:"running",lease:now+480000},
+    growthSlots:9, growthTrial:{id,phase:"preparing",index:-1} };
+  let backend="s2-0";
+  const api = createControl({ secret, clock:()=>now, load:async()=>({state}), save:async next=>{state=next;},
+    readUpstream:async()=>({status:200,body:{id:9},backend}) });
+  async function send(op, fields={}, signed=true) {
+    const res={setHeader(){},end(){}};
+    await api({method:"POST",headers:signed?{authorization:"Bearer "+secret}:{},body:{op,id,...fields}},res);
+    return res.statusCode;
+  }
+  const init={notice_id:9,count:7,host:"demo.lhr.life"};
+  assert.equal(await send("growth-on",init,false),401);
+  assert.equal(await send("growth-on",{...init,notice_id:8}),503);
+  assert.equal(await send("growth-on",init),200);
+  assert.equal(activeRelay(state,now+65000),null);
+  const targets=[2,5,10,20,2,2,5,10,20,40,2];
+  const rows=targets.map((target,index)=>({index,target,sent:target*15,ok:target*15,matched:target*15,
+    actual:target,stop:null,db_sessions:index<5?target*15:9,vm_p95:4,pc_p95:5,cpu_peak:22,mem_min:780,
+    visitors:5*target,pool_size:index<5?0:4,notice_count:7}));
+  for(let index=0;index<5;index++) assert.equal(await send("growth-stage",index?{index}:{index,profile:"festival-pair"}),200);
+  assert.equal(await send("growth-stage",{index:5}),409);
+  const renewal={...init,host:"next.lhr.life",pool_size:0};
+  assert.equal(await send("growth-reconnect",renewal,false),401);
+  assert.equal(await send("growth-reconnect",{...renewal,pool_size:4}),409);
+  assert.equal(await send("growth-reconnect",{...renewal,notice_id:10}),409);
+  assert.equal(await send("growth-reconnect",renewal),200);
+  assert.equal(state.relay.target,2);
+  assert.equal(state.growthTrial.reconnects,1);
+  const before=state;
+  const low={...rows[3],db_sessions:10};
+  assert.equal(await send("growth-policy",{observation:low,triggered:true}),422);
+  assert.equal(await send("growth-policy",{observation:low,triggered:false}),200);
+  assert.equal(await send("growth-switched",{notice_id:9}),409);
+  state=before;
+  assert.equal(await send("growth-policy",{observation:rows[3],triggered:true}),200);
+  assert.equal(await send("growth-switched",{notice_id:9}),503);
+  const pooled={...renewal,host:"pooled.lhr.life",pool_size:4};
+  assert.equal(await send("growth-reconnect",pooled),503);
+  assert.equal(state.relay.host,renewal.host);
+  backend="s2-4";
+  assert.equal(await send("growth-reconnect",pooled),200);
+  assert.equal(state.growthTrial.reconnects,2);
+  assert.equal(state.growthTrial.index,4);
+  assert.equal(await send("growth-switched",{notice_id:9}),200);
+  assert.equal(await send("growth-switched",{notice_id:9}),409);
+  for(let index=5;index<11;index++) assert.equal(await send("growth-stage",{index}),200);
+  assert.equal(await send("growth-off"),200);
+  assert.equal(await send("growth-reconnect",pooled),409);
+  assert.equal(activeRelay(state,now),null);
+  assert.equal(await send("growth-finish",{result:{phase:"complete",stages:rows,cleaned:true}}),200);
+  assert.equal(state.growthSlots,8);
 });

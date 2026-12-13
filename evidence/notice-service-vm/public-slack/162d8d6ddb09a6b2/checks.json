@@ -1,0 +1,37 @@
+{
+  "web_node_passed": 24,
+  "python_passed": 119,
+  "slack_tests_in_python_total": 29,
+  "local_cases": [
+    "web_first",
+    "slack_first",
+    "simultaneous_conditional_write",
+    "expired",
+    "wrong_proposal",
+    "invalid_signature",
+    "slack_reject",
+    "deny_production_consumption"
+  ],
+  "actual": "one isolated public trial, operator confirmed Slack approval, starting HTTP session retried web vote after approval",
+  "result_notification": "Slack receipt of final message not independently measured",
+  "commands": [
+    "node --test --test-reporter=tap scripts/test_*.cjs (REVIEW_BUNDLE set to allowlisted build)",
+    "python -B -X utf8 -m unittest test_notice_slack test_notice_guardian test_notice_approvals test_notice_recovery_graph test_notice_recovery test_notice_watch test_notice_diagnosis test_notice_s1_live test_notice_growth_demo test_verify_s2_festival"
+  ],
+  "first_503_to_verified_s": 26.532,
+  "db_started_to_verified_s": 3.861,
+  "hashes": {
+    "review-site/api/s1-control.js": "c7aca6627b4104d4f2ce61bc469083a9222f8c5d86499915ff12da5719e866d3",
+    "review-site/public/index.html": "484f1a2d0bd6b1bb128b7456cd1c879335de69efc34554f62fd764ad3b273192",
+    "review-site/public/demo/approval.js": "85d03baf153c4ad25356b3fbc1f401d2628577a09a172c23e589b1f720cd62cd",
+    "review-site/public/demo/approval.html": "62d49063f24c3af6c8ba6595f0f4e8a74dc2e64580e5d35b3d594e292bc81c17",
+    "review-site/public/demo/index.html": "e136758aa44118174338e6ba213d72949a619ca97ee8e598103f09f6e1ba7bf0",
+    "review-site/public/demo/timeline.js": "f33393657fb35b7cbde0baec80e6c304bc157170ba03f3953308db212d88468f",
+    "scripts/notice_slack_gate.py": "bb1a8ad321133672578d4f6785d331f811bf51964a74f1d37955feb44512fdd7",
+    "scripts/notice_slack_ops.py": "a218e94cfb47674307a15a00d3246d81e69cd16d32dbf5f24a2ce699a2bf1acb",
+    "scripts/notice_s1_approval_trial.py": "5f2c3c4d10fc5e2e9f1901937b71d9cde0a77558ae1cab49c6a7095e045d74cf",
+    "scripts/test_review_site.cjs": "c61e093f82f2c5059d418d9d43bdc53904645d7fb62fb9ac38258a0d13f3acb2",
+    "scripts/test_notice_slack.py": "796349017b394f6cf11364d88e5fa7f1ab59e3824a1dc4ba727c65d11920f6ef",
+    "scripts/test_review_s1_control.cjs": "2e93178516e8ee52eb93c99b1aea4fb7347bf2c58ca18aef0c47ce16dbf34eda"
+  }
+}

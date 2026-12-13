@@ -630,3 +630,47 @@ Vercel과 기본 VM의 공지 중계에 응답 압축과 첫 목록 변경 확�
 
 - [공개 S1](../evidence/notice-service-vm/integration-20261212/4d92c52c1d8e1466/observed.json)에서 새 제안 1건만 대리 승인하도록 허용받아 같은 HTTP 세션으로 처리했다. 격리 DB 종료와 별도 타이머 대기를 확인했다. 첫 503부터 검증까지 12.552초, DB 시작 기록부터는 4.513초다. DB 시작 1회, 중복 재개 추가 시작 0회, 상태·목록·상세 200이다. Slack 휴대폰 승인 기록과 구분한다.
 - [공개 S2](../evidence/notice-service-vm/integration-20261212/ad30887d7572c379/verification.json)는 [VM 측정](../evidence/notice-service-vm/integration-20261212/ad30887d7572c379/measurement.json)과 [공개 표본](../evidence/notice-service-vm/integration-20261212/ad30887d7572c379/evidence.json) 1,770건 모두 성공·로그 일치. 20 RPS에서 앱 p95 23.813 → 4.813ms, 신규 세션 313 → 8건. 두 시험의 격리 자원 정리를 VM에서 재확인했다. 종료 직후 잔여 횟수는 S1 4회, S2 3회다.
+
+## 2026-12-13 · 공개 S1 웹·Slack 통합
+
+공개 S1의 웹과 Slack이 같은 제안 ID, 85초 마감, 조건부 저장을 공유한다. 회차 `162d8d6ddb09a6b2`에서 운영자가 Slack으로 승인하자 시작 세션의 승인 권한이 꺼졌다. 복구 중인 같은 제안에 다시 보낸 웹 요청은 HTTP 409로 거절됐다. 격리 DB 시작 1회, 추가 호출 0회, 앱·준비·목록·상세 모두 HTTP 200이었다. 최초 503부터 회복 확인까지 26.532초, 시작 기록부터 3.861초였다. VM 원본에서 회차별 시험 자원 정리와 실행 ID 일치를 확인했다.
+
+- VM 시각(KST) 기준 최초 503 14:30:26.951 → 제안 14:30:32.014 → 시작 기록 14:30:49.622 → 검증 완료 14:30:53.483. 별도 Vercel 승인 접수 시각은 14:30:47.706이다.
+- [마스킹한 공개 상태 및 VM 대조](../evidence/notice-service-vm/public-slack/162d8d6ddb09a6b2/observed.json) · [테스트 내역](../evidence/notice-service-vm/public-slack/162d8d6ddb09a6b2/checks.json). 공개 시험 API의 동일 세션을 사용했다. Slack 선승인은 실제 VM에서, 웹 선승인·동시 경합·기한 만료·거절은 로컬에서 검증했다. 시험 이후 S1 2회가 남았다. 앞선 브라우저 전용 회차와 기본 서비스의 90초 승인은 별도다.
+
+## 2026-12-13 · 공개 S1 단계별 Slack 알림
+
+[회차 c0277404](../evidence/notice-service-vm/public-slack/c0277404a3eb3bb5/observed.json)에서 시험 DB 종료와 독립 복구 타이머 대기를 확인했다. 제안 e6c070d0을 Slack 관리자가 승인했고 시작 세션의 웹 승인 권한은 해제됐다. 이번에는 웹에서 중복 요청을 보내지 않았다.
+
+- 시험 VM 시각(KST)으로 첫 503은 14:46:43.886, 장애 확인은 14:46:48.843, DB 시작 요청은 14:47:28.155, 성공 반환은 14:47:28.449, 회복 확인은 14:47:32.292였다. 승인 접수는 공개 제어 서버 시각 14:47:27.082다.
+- 감지부터 회복 확인까지 43.449초, 첫 503부터 48.406초, 시작 성공 반환부터 3.843초다. 모두 같은 VM 시계로 계산했다. DB 시작 1회, 중복 재개 추가 시작 0회, 앱·준비·목록 연속 3회 200, 기존 상세 일치와 200을 확인했다. 시험 자원을 정리했고 기본 서비스는 전후 정상이다.
+- [일반 알림 5건](../evidence/notice-service-vm/public-slack/c0277404a3eb3bb5/slack-messages.json)과 승인 카드 1건은 모두 첫 전송에 성공했다. 각 메시지의 휴대폰 도착은 별도로 측정하지 않았다. 웹 선승인 표시는 로컬에서 검증했다. [Python 122개·Node 24개 통과 및 대조 결과](../evidence/notice-service-vm/public-slack/c0277404a3eb3bb5/checks.json). 시험 직후 공개 S1 잔여 횟수는 1회다.
+
+## 2026-12-13 · 공개 S1 잔여 횟수 조정
+
+S1의 초기·재충전 횟수를 10회로 분리했다. 사이트 테스트 24개와 Slack 테스트 32개 통과 후 Vercel 배포 및 `python -B -X utf8 scripts/host_notice_s1.py refill approval` 실행. 공개 상태 조회에서 S1 1 → 10회(ready), S2 2회 및 자동 전환 4회 유지, 직전 회차 `c0277404`는 complete·Slack 승인·can_approve=false를 확인했다. 새 시험은 실행하지 않았다.
+
+## 2026-12-13 · 승인 카드 편집과 공개 시험 한도
+
+- Vercel에 S2 및 자동 전환 한도를 반영하고 `python -B -X utf8 scripts/host_notice_s1.py refill growth`, `python -B -X utf8 scripts/host_notice_s1.py refill failover`를 실행했다. 공개 상태에서 S1 10회 유지, S2 2→10회, 자동 전환 4→10회, 모두 ready를 확인했다.
+- [Slack 수신기](../scripts/notice_slack_gate.py)에 승인·거절 결과, 처리 경로와 KST 시각을 표시하는 카드 편집을 추가했다. 웹에서 결정할 때도 편집할 수 있게 봇 토큰을 별도로 연결했다. [설정·점검](SLACK_APPROVAL.md#승인거절-완료-카드).
+- 버튼 시험 44047a9f에서 사용자 승인과 버튼 제거·결과 표시를 확인했다. 당시 봇이 비공개 채널에 참여하지 않아 웹훅 카드로 전송됐다. 실제 화면과 달리 이전 수신기는 편집 실패로 기록했다. 이 기록은 보존했으며 JSON 성공 응답 처리와 봇 오류 표시를 보완했다. 원래의 응답 본문은 수집하지 않아 오판 원인을 확정할 수 없다.
+- 채널 초대 전 봇 전송은 channel_not_found로 실패했다. 초대 후 메시지 1건을 게시하고 Slack 클릭 없이 같은 번호로 편집했다. 응답 텍스트는 원문과 완전 일치하지 않았고, 사용자가 화면의 ‘편집 확인 완료’를 확인했다. 기본 DB healthy, Slack과 공개 상태 조회 연결을 재확인했다.
+- 로컬 Python 129개(슬랙 39개 포함), Node 24개 통과. 웹 선승인, 거절, 재시작 후 카드 편집과 재시도는 모의 검증했다. 실제 공개 장애 및 웹 선승인·거절을 다시 실행하지 않았다. 기존 카드 일괄 편집은 하지 않았다.
+
+## 2026-12-13 공개 축제 공지 S1 배포
+
+- 공개 목록·상세와 격리 S1을 연동했다. [만료 회차](../evidence/notice-service-vm/s1-festival/20261213/expired.json)는 기본 조회로 복귀했다. [Slack 승인 회차](../evidence/notice-service-vm/s1-festival/20261213/observed.json)는 같은 격리 DB에서 목록·상세 503 → 200, [DB 시작 1회·중복 0회](../evidence/notice-service-vm/s1-festival/20261213/vm.json)를 확인했다. 브라우저 관측 간격을 포함한 첫 503 → 첫 200은 목록 23.286초, 상세 23.516초였다. 임시 자원 0개, 운영 DB healthy와 복제 스트리밍을 확인했다.
+- Windows에서 Linux 전용 잠금 모듈을 가져오지 못한 문제를 실행기 진입 시점에만 불러오도록 수정했다. [검사 명령과 결과](../evidence/notice-service-vm/s1-festival/20261213/checks.json)에 기록했다. 승인 후 기본 경로로 돌아갈 때 발생한 목록 502 한 건은 연결 오류 시 경로 해제를 재확인하도록 보완해 재배포했다. 수정 후 공개 장애 재시험은 생략했고 Edge에서 기본 목록·상세 200을 재확인했다. [상세 절차](../scenarios/S1-outage.md)를 참조한다.
+
+## 2026-12-13 공개 S2 · 방문자 실제 조회와 조건부 연결 풀 전환
+
+- Vercel과 시험 VM에 배포했다. 시험 중에는 방문자의 목록·상세 조회와 부하 측정이 같은 격리 DB와 활성 API를 사용한다. 운영 DB와 Terraform은 변경하지 않았다. 연결 풀 전환은 20회/초 실측과 평시 복귀 확인 후 한 번 평가한다. 운영 상시 감시에는 적용하지 않았다.
+- 중계 응답이 확인되지 않은 준비 1건은 미차감·정리 완료. 재확인 로직을 보완하고 [공개 S2 1회](../evidence/notice-service-vm/s2-festival-auto/802e7ace75582698/public-result.json)를 완료했다. 20회/초에서 앱 p95 30.533 → 10.414 ms, 신규 세션 320 → 8, CPU 최고 42.157 → 56.039%. [1,770건 로그 검산](../evidence/notice-service-vm/s2-festival-auto/802e7ace75582698/verification.json) 및 [시험 경로의 Edge 82건 성공](../evidence/notice-service-vm/s2-festival-auto/802e7ace75582698/browser.json)을 확인했다.
+- 시험 자원 0개, 종료 후 운영 API의 목록·상세가 원본과 일치했고 잔여 횟수는 S1 10회, S2 8회였다. [회귀 검사](../evidence/notice-service-vm/s2-festival-auto/802e7ace75582698/checks.json)는 Python 141개와 Node 28개가 통과했다. [정책과 측정 한계](../scenarios/S2-growth.md)를 참조한다.
+
+### 2026-12-13 · S2 중계 오류 보완과 공개 재검증
+
+- 시험 중계 오류 시 운영 경로 임시 우회, 목록·상세 검산, 중계 재연결, 압축 전송을 배포했다. [준비 회차](../evidence/notice-service-vm/s2-festival-auto/57f911c03c5d4ae7/preflight-browser.json)에서 임시 우회 3건 모두 HTTP 200이었다. 측정 전 종료로 미차감됐다.
+- [최종 회차](../evidence/notice-service-vm/s2-festival-auto/57f911c03c5d4ae7/public-result.json)에서 16:47:41.560 KST에 연결 풀 4로 자동 전환을 확인했다. Edge 목록 52건과 상세 58건 모두 200, 502 및 우회 0건이다. [검산](../evidence/notice-service-vm/s2-festival-auto/57f911c03c5d4ae7/verification.json) 결과 요청 ID 1,770건 일치, 20회/초 앱 p95 25.921 → 11.631 ms, 신규 세션 320 → 8건이다.
+- 운영 공지 복귀 및 데이터 일치, 시험 자원 0개, 종료 당시 S2 6회·S1 10회 남음. [Python 143개·Node 29개 통과](../evidence/notice-service-vm/s2-festival-auto/57f911c03c5d4ae7/checks.json). 새 중계로 교체하는 상황은 로컬 시험으로 검증했다. [재현 방법과 한계](../scenarios/S2-growth.md).

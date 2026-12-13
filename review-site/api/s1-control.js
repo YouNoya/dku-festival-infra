@@ -9,7 +9,8 @@ const WAKE_LEASE = 65 * 60_000;
 const START_DEADLINE = 45_000;
 const MIN_WINDOW = 20_000;
 const RUN_DEADLINE = 8 * 60_000;
-const REVIEWER_RUNS = 5;
+const REVIEWER_RUNS = 10;
+const APPROVAL_RUNS = 10;
 const NEW_STATE = { armedUntil: 0, issued: 0, publicSlots: 0, liveCapable: false, job: null, relay: null };
 
 function matches(value, expected) {
@@ -106,7 +107,10 @@ function approvalView(state, headers, now) {
   return { status, remaining: state.approvalSlots ?? 0, trial: {
     id: trial.id, phase: active || trial.result ? trial.phase : "expired", started_at: trial.started_at,
     evidence: trial.evidence ?? null, result: trial.result ?? null, approved_at: trial.approved_at ?? null,
-    db_started_at: trial.db_started_at ?? null, owned,
+    db_requested_at: trial.db_requested_at ?? null, db_started_at: trial.db_started_at ?? null, owned,
+    decision_channel: trial.decision_channel ?? null, rejected_at: trial.rejected_at ?? null,
+    visitor_route: activeRelay(state, now)?.kind === "approval",
+    approve_until: trial.approve_until ?? null,
     can_approve: active && owned && trial.phase === "awaiting" && trial.approve_until > now,
   }};
 }
@@ -217,6 +221,7 @@ function growthEvidence(id, trial, phase, stages, evidence, now) {
   }
   return { schema_version: 1, run_id: id, phase, started_at_utc: trial.started_at,
     measurement_path: "solid-cloud-isolated-vm-loopback", method: "GET", path: "/notices?page=1&page_size=20",
+    ...(trial.policy && { policy: trial.policy, switched_at: trial.switched_at ?? null }),
     percentile_method: "nearest-rank", stages: result };
 }
 
@@ -226,11 +231,11 @@ function growthView(state, now) {
   const trial = state.growthTrial;
   const active = trial && state.job?.id === trial.id && state.job.lease > now;
   return { status, remaining: state.growthSlots ?? 0, trial: trial ? {
-    ...trial, targets: growthTargets(trial.profile), phase: active || trial.stages ? trial.phase : "expired",
+    ...trial, visitor_route: activeRelay(state, now)?.kind === "growth", targets: growthTargets(trial.profile), phase: active || trial.stages ? trial.phase : "expired",
   } : null };
 }
 
-function growthRows(rows, targets) {
+function growthRows(rows, targets, noticeCount = 6) {
   if (!Array.isArray(rows) || rows.length > targets.length) return null;
   let prior = -1;
   const result = [];
@@ -249,7 +254,7 @@ function growthRows(rows, targets) {
     }
     if (targets === FESTIVAL_PAIR) {
       if (!Number.isInteger(row.visitors) || row.visitors < 0 || row.visitors > Math.min(row.sent, row.target * 5)
-          || row.pool_size !== (index < 5 ? 0 : 4) || row.notice_count !== 6) return null;
+          || row.pool_size !== (index < 5 ? 0 : 4) || row.notice_count !== noticeCount) return null;
       Object.assign(metrics, { visitors: row.visitors, pool_size: row.pool_size, notice_count: row.notice_count });
     }
     result.push({ index, target: row.target, sent: row.sent, ok: row.ok, matched: row.matched, stop: row.stop ?? null, ...metrics });
@@ -263,11 +268,19 @@ async function trialIsBusy() {
   return state.job?.lease > Date.now();
 }
 
+function activeRelay({ job, relay, approvalTrial, growthTrial }, now) {
+  if (job?.stage !== "running" || !(job.lease > now) || relay?.id !== job.id) return null;
+  if (job.kind === "approval") {
+    return relay.kind === "approval" && relay.until > now && approvalTrial?.id === job.id ? relay : null;
+  }
+  if (job.kind === "growth") {
+    return relay.kind === "growth" && relay.until > now && growthTrial?.id === job.id ? relay : null;
+  }
+  return !job.kind && !relay.kind ? relay : null;
+}
+
 async function readActiveRelay() {
-  const { state } = await read();
-  return state.job?.stage === "running" && state.job.lease > Date.now() && state.relay?.id === state.job.id
-    ? state.relay
-    : null;
+  return activeRelay((await read()).state, Date.now());
 }
 
 function createControl({ secret, load = read, save = write, clock = Date.now, readUpstream = readTrial, signal = signalWorker,
@@ -294,6 +307,7 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
           return respond(res, 200, evidence);
         }
         const { state } = await load();
+        if (scenario === "visitor") return respond(res, 200, { s1: activeRelay(state, now)?.kind === "approval", s2: activeRelay(state, now)?.kind === "growth" });
         if (scenario === "approval") return respond(res, 200, approvalView(state, req.headers ?? {}, now));
         if (scenario === "growth") return respond(res, 200, growthView(state, now));
         return respond(res, 200, { status: publicStatus(state, now), remaining: state.publicSlots ?? 0 });
@@ -315,6 +329,13 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
       if (issued === null) return respond(res, 401, { error: "ticket" });
     } else if (["public-start", "public-approval-start", "public-growth-start", "review-approve"].includes(body.op)) {
       if (req.headers.origin !== ORIGIN) return respond(res, 403, { error: "origin" });
+    } else if (body.op === "slack-decision") {
+      if (!GROWTH_RUN_ID.test(body.id) || !validProposal(body.proposal_id)
+          || !["approved", "rejected"].includes(body.decision)) return respond(res, 400, { error: "decision" });
+      // The receiver only has the domain-separated key, never the worker credential.
+      const key = createHmac("sha256", secret).update("public-s1-slack-v1").digest();
+      const mac = createHmac("sha256", key).update([body.id, body.proposal_id, body.decision].join(":")).digest("hex");
+      if (!matches(req.headers.authorization, "Bearer " + mac)) return respond(res, 401, { error: "slack" });
     } else if (!matches(req.headers.authorization, "Bearer " + secret)) {
       return respond(res, 401, { error: "worker" });
     }
@@ -345,7 +366,7 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
           next.wake = wake;
           next.wakeValidUntil = now + WAKE_LEASE;
           next.approvalEnabled = body.approval === true;
-          if (!continuing || state.approvalSlots === undefined) next.approvalSlots = REVIEWER_RUNS;
+          if (!continuing || state.approvalSlots === undefined) next.approvalSlots = APPROVAL_RUNS;
           next.growthEnabled = body.growth === true;
           if (!continuing || state.growthSlots === undefined) next.growthSlots = REVIEWER_RUNS;
           if (!continuing) {
@@ -376,7 +397,7 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
           if (!windowOpen(state, now)) return respond(res, 503, { error: "offline" });
           if (body.scenario === "approval") {
             if (!state.approvalEnabled) return respond(res, 503, { error: "offline" });
-            next.approvalSlots = REVIEWER_RUNS;
+            next.approvalSlots = APPROVAL_RUNS;
           } else if (body.scenario === "growth") {
             if (!state.growthEnabled) return respond(res, 503, { error: "offline", stage: "growth_worker" });
             next.growthSlots = REVIEWER_RUNS;
@@ -396,6 +417,60 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
           next.relay = null;
           break;
         }
+        case "growth-on":
+        case "growth-reconnect": {
+          const renewal = body.op === "growth-reconnect";
+          if (!growthRun || state.job.stage !== "running" || body.id !== growthTrial.id ||
+              (!renewal && (growthTrial.phase !== "preparing" || !(state.growthSlots > 0)))) {
+            return respond(res, 409, { error: "run" });
+          }
+          if (renewal && (state.relay?.kind !== "growth" || state.relay.id !== body.id ||
+              body.notice_id !== state.relay.notice || growthTrial.notice_count !== body.count ||
+              ![0,4].includes(body.pool_size) || (body.pool_size === 4 && !growthTrial.policy?.triggered) ||
+              (body.pool_size === 0 && growthTrial.switched_at))) {
+            return respond(res, 409, { error: "route" });
+          }
+          if (!validRelayHost(body.host) || !Number.isSafeInteger(body.notice_id) || body.notice_id <= 0 ||
+              !Number.isInteger(body.count) || body.count < 1 || body.count > 100) return respond(res, 422, { error: "relay" });
+          const candidate = { host: body.host, id: body.id, kind: "growth", notice: body.notice_id };
+          const check = await readUpstream(candidate, "/notices/" + body.notice_id, secret);
+          if (check.status !== 200 || check.body?.id !== body.notice_id || check.backend !== (renewal && body.pool_size === 4 ? "s2-4" : "s2-0")) {
+            return respond(res, 503, { error: "source" });
+          }
+          next.relay = { ...candidate, ...(renewal && { target: state.relay.target ?? null }), until: clock() + 65000 };
+          next.growthTrial = { ...growthTrial, notice_count: body.count,
+            ...(renewal && body.host !== state.relay.host && { reconnects: (growthTrial.reconnects ?? 0) + 1 }) };
+          break;
+        }
+        case "growth-policy": {
+          if (!growthRun || body.id !== growthTrial.id || state.job.stage !== "running" ||
+              !activeRelay(state, now) || growthTrial.index !== 4 || growthTrial.policy ||
+              body.observation?.index !== 3) return respond(res, 409, { error: "run" });
+          const row = growthRows([body.observation], FESTIVAL_PAIR, growthTrial.notice_count)?.[0];
+          if (!row) return respond(res, 422, { error: "observation" });
+          const triggered = !row.stop && row.actual >= 19 && row.sent >= 285 && row.ok >= row.sent * .99 &&
+            row.matched === row.ok && row.vm_p95 != null && row.db_sessions != null && row.db_sessions >= row.ok * .8;
+          if (triggered !== body.triggered) return respond(res, 422, { error: "policy" });
+          next.growthTrial = { ...growthTrial, policy: { triggered, observed: row, decided_at: new Date(now).toISOString() } };
+          next.relay = { ...state.relay, target: null, until: now + 65000 };
+          break;
+        }
+        case "growth-switched": {
+          if (!growthRun || state.job.stage !== "running" || body.id !== growthTrial.id || !activeRelay(state, now) ||
+              !growthTrial.policy?.triggered || (growthTrial.switched_at && body.retry !== true) || state.relay.notice !== body.notice_id) {
+            return respond(res, 409, { error: "run" });
+          }
+          const check = await readUpstream(state.relay, "/notices/" + body.notice_id, secret);
+          if (check.status !== 200 || check.body?.id !== body.notice_id || check.backend !== "s2-4") {
+            return respond(res, 503, { error: "source" });
+          }
+          next.growthTrial = { ...growthTrial, switched_at: growthTrial.switched_at ?? new Date(clock()).toISOString() };
+          break;
+        }
+        case "growth-off":
+          if (!growthRun || state.job.stage !== "running" || body.id !== growthTrial.id) return respond(res, 409, { error: "run" });
+          next.relay = null;
+          break;
         case "growth-stage": {
           if (body.profile !== undefined && (body.index !== 0 || !["extended-40", "festival-pair"].includes(body.profile))) {
             return respond(res, 409, { error: "profile" });
@@ -407,6 +482,12 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
               || !Number.isInteger(body.index) || !targets[body.index]
               || !(body.index === growthTrial.index + 1 || (growthTrial.index >= 0 && (body.index === last || (profile === "festival-pair" && body.index === 4)) && growthTrial.index < body.index))) {
             return respond(res, 409, { error: "stage" });
+          }
+          if (growthTrial.notice_count) {
+            if (!activeRelay(state, now) || profile !== "festival-pair" || (body.index >= 5 && !growthTrial.switched_at)) {
+              return respond(res, 409, { error: "route" });
+            }
+            next.relay = { ...state.relay, target: targets[body.index], until: now + 65000 };
           }
           if (body.index === 0) {
             if (!(state.growthSlots > 0)) return respond(res, 409, { error: "used" });
@@ -422,7 +503,12 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
           const result = body.result;
           if (!result || !["complete", "partial", "failed"].includes(result.phase)) return respond(res, 422, { error: "result" });
           const targets = growthTargets(growthTrial.profile);
-          const stages = growthRows(result.stages, targets);
+          const stages = growthRows(result.stages, targets, growthTrial.notice_count);
+          if (growthTrial.notice_count && result.phase === "complete" && (!growthTrial.switched_at ||
+              JSON.stringify(stages?.[3]) !== JSON.stringify(growthTrial.policy?.observed))) {
+            return respond(res, 422, { error: "policy" });
+          }
+          next.relay = null;
           if (!stages || (result.phase === "complete" && (stages.length !== targets.length
               || growthTrial.index !== targets.length - 1 || stages.some(stage => stage.stop)))) return respond(res, 422, { error: "result" });
           let has_evidence = false;
@@ -452,19 +538,52 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
           approvalCookie = APPROVAL_COOKIE + "=" + visitor + "; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=1800";
           break;
         }
-        case "review-approve":
-          if (!ownsApproval(req.headers, currentTrial)) return respond(res, 403, { error: "browser" });
-          if (!approvalRun || body.id !== currentTrial.id || currentTrial.phase !== "awaiting"
-              || currentTrial.approve_until <= now || body.proposal_id !== currentTrial.evidence.proposal_id) {
+        case "slack-decision":
+        case "review-approve": {
+          const slack = body.op === "slack-decision";
+          if (!slack && !ownsApproval(req.headers, currentTrial)) return respond(res, 403, { error: "browser" });
+          const decided = clock();
+          if (!approvalRun || state.job.stage !== "running" || state.job.lease <= decided
+              || body.id !== currentTrial.id || currentTrial.phase !== "awaiting"
+              || !(currentTrial.approve_until > decided) || body.proposal_id !== currentTrial.evidence.proposal_id) {
             return respond(res, 409, { error: "proposal" });
           }
-          next.approvalTrial = { ...currentTrial, phase: "approved", approved_at: new Date(now).toISOString() };
+          // Both paths commit via the same conditional ETag write below.
+          const at = new Date(decided).toISOString();
+          next.approvalTrial = { ...currentTrial, decision_channel: slack ? "slack" : "web",
+            ...(slack && body.decision === "rejected" ? { phase: "rejected", rejected_at: at }
+              : { phase: "approved", approved_at: at }) };
+          break;
+        }
+        case "approval-on": {
+          if (!approvalRun || state.job.stage !== "running" || body.id !== currentTrial.id ||
+              currentTrial.phase !== "preparing" || !(state.approvalSlots > 0)) {
+            return respond(res, 409, { error: "run" });
+          }
+          if (!validRelayHost(body.host) || !Number.isSafeInteger(body.notice_id) || body.notice_id <= 0) {
+            return respond(res, 422, { error: "relay" });
+          }
+          const candidate = { host: body.host, id: body.id, kind: "approval" };
+          const check = await readUpstream(candidate, "/notices/" + body.notice_id, secret);
+          if (check.status !== 200 || check.body?.id !== body.notice_id) {
+            return respond(res, 503, { error: "relay" });
+          }
+          next.relay = { ...candidate, until: clock() + 35_000 };
+          break;
+        }
+        case "approval-off":
+          if (!approvalRun || state.job.stage !== "running" || body.id !== currentTrial.id) {
+            return respond(res, 409, { error: "run" });
+          }
+          next.relay = null;
           break;
         case "approval-fault":
           if (!approvalRun || state.job.stage !== "running" || body.id !== currentTrial.id
-              || currentTrial.phase !== "preparing" || !(state.approvalSlots > 0)) {
+              || currentTrial.phase !== "preparing" || !(state.approvalSlots > 0) || !activeRelay(state, now)) {
             return respond(res, 409, { error: "preflight" });
           }
+          // Independent of the worker's longer job lease, even if the VM disappears.
+          next.relay = { ...state.relay, until: now + 140_000 };
           next.approvalTrial = { ...currentTrial, phase: "observing" };
           next.approvalSlots -= 1;
           break;
@@ -480,7 +599,8 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
           if (!approvalRun || state.job.stage !== "running" || body.id !== currentTrial.id) {
             return respond(res, 409, { error: "run" });
           }
-          return respond(res, 200, { approved: currentTrial.phase === "approved",
+          return respond(res, 200, { approved: currentTrial.phase === "approved", rejected: currentTrial.phase === "rejected",
+            channel: currentTrial.decision_channel,
             proposal_id: currentTrial.evidence?.proposal_id ?? null });
         case "approval-progress": {
           if (!approvalRun || state.job.stage !== "running" || body.id !== currentTrial.id
@@ -488,11 +608,12 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
             return respond(res, 409, { error: "run" });
           }
           const at = recordedTime(body.db_started_at, Date.parse(currentTrial.approved_at) - 5000, now + 5000);
-          if (!at) return respond(res, 422, { error: "time" });
+          const requested = recordedTime(body.db_requested_at, Date.parse(currentTrial.approved_at) - 5000, Date.parse(at));
+          if (!at || (body.db_requested_at != null && !requested)) return respond(res, 422, { error: "time" });
           if (currentTrial.db_started_at) {
             return respond(res, currentTrial.progress_execution_id === body.execution_id ? 200 : 409, { id: currentTrial.id });
           }
-          next.approvalTrial = { ...currentTrial, db_started_at: at, progress_execution_id: body.execution_id };
+          next.approvalTrial = { ...currentTrial, ...(requested && { db_requested_at: requested }), db_started_at: at, progress_execution_id: body.execution_id };
           break;
         }
         case "approval-time-backfill": {
@@ -512,7 +633,8 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
             return respond(res, 409, { error: "run" });
           }
           const input = body.result;
-          if (!input || !["complete", "expired", "failed"].includes(input.phase)) {
+          if (!input || !["complete", "expired", "failed", "rejected"].includes(input.phase)
+              || (input.phase === "rejected" && currentTrial.phase !== "rejected")) {
             return respond(res, 422, { error: "result" });
           }
           const result = { cleaned: input.cleaned === true };
@@ -528,13 +650,22 @@ function createControl({ secret, load = read, save = write, clock = Date.now, re
             const started = currentTrial.db_started_at ?? recordedTime(input.db_started_at, earliest, now + 5000);
             const verified = recordedTime(input.verified_at, started ? Date.parse(started) : earliest, now + 5000);
             Object.assign(result, { execution_id: input.execution_id, starts: 1, live: 200, ready: 200, list: 200, detail: 200,
+              ...(typeof input.visitor_verified === "boolean" && { visitor_verified: input.visitor_verified }),
+              ...(input.consecutive === 3 && { consecutive: input.consecutive }),
               ...(verified && { verified_at: verified }),
               ...(input.duplicate_starts === 0 && { duplicate_starts: 0 }) });
             next.approvalTrial = { ...currentTrial, phase: input.phase, result, ...(started && { db_started_at: started }) };
           } else {
             next.approvalTrial = { ...currentTrial, phase: input.phase, result };
           }
+          if (currentTrial.phase === "approved" && !currentTrial.db_requested_at && input.db_requested_at != null) {
+            const upper = next.approvalTrial.db_started_at;
+            const requested = recordedTime(input.db_requested_at, Date.parse(currentTrial.approved_at) - 5000,
+              upper ? Date.parse(upper) : now + 5000);
+            if (requested) next.approvalTrial.db_requested_at = requested;
+          }
           next.job = { ...state.job, stage: "finished", lease: 0 };
+          next.relay = null;
           break;
         }
         case "start":
@@ -633,4 +764,5 @@ module.exports = createControl({ secret: process.env.REVIEW_S1_CONTROL_TOKEN });
 module.exports.createControl = createControl;
 module.exports.signature = signature;
 module.exports.readActiveRelay = readActiveRelay;
+module.exports.activeRelay = activeRelay;
 module.exports.trialIsBusy = trialIsBusy;

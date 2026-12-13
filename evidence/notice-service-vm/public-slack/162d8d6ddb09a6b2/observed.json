@@ -1,0 +1,130 @@
+{
+  "base_before": true,
+  "events": [
+    {
+      "at": "2026-12-13T14:30:14.601+09:00",
+      "phase": "preparing",
+      "channel": null,
+      "owned": true,
+      "can_approve": false
+    },
+    {
+      "at": "2026-12-13T14:30:25.868+09:00",
+      "phase": "observing",
+      "channel": null,
+      "owned": true,
+      "can_approve": false
+    },
+    {
+      "at": "2026-12-13T14:30:33.545+09:00",
+      "phase": "awaiting",
+      "channel": null,
+      "owned": true,
+      "can_approve": true
+    },
+    {
+      "at": "2026-12-13T14:30:50.237+09:00",
+      "phase": "approved",
+      "channel": "slack",
+      "owned": true,
+      "can_approve": false
+    },
+    {
+      "at": "2026-12-13T14:30:56.053+09:00",
+      "phase": "complete",
+      "channel": "slack",
+      "owned": true,
+      "can_approve": false
+    }
+  ],
+  "web_requests_after_slack": 1,
+  "remaining_before": 3,
+  "run": "162d8d6ddb09a6b2",
+  "trial": {
+    "id": "162d8d6ddb09a6b2",
+    "phase": "complete",
+    "started_at": "2026-12-13T05:30:11.851Z",
+    "evidence": {
+      "proposal_id": "2a12b9969eac412598de20908a506014",
+      "at": "2026-12-13T05:30:31.839+00:00",
+      "db": "exited",
+      "routes": {
+        "live": [
+          200
+        ],
+        "ready": [
+          503,
+          503,
+          503
+        ],
+        "list": [
+          503,
+          503,
+          503
+        ]
+      },
+      "matched": [
+        "live",
+        "ready",
+        "list"
+      ],
+      "first_503_at": "2026-12-13T05:30:26.951Z",
+      "proposal_at": "2026-12-13T05:30:32.014Z"
+    },
+    "result": {
+      "cleaned": true,
+      "execution_id": "fca4c4b8813e4c9f93908c93910995d6",
+      "starts": 1,
+      "live": 200,
+      "ready": 200,
+      "list": 200,
+      "detail": 200,
+      "verified_at": "2026-12-13T05:30:53.483Z",
+      "duplicate_starts": 0
+    },
+    "approved_at": "2026-12-13T05:30:47.706Z",
+    "db_started_at": "2026-12-13T05:30:49.622Z",
+    "owned": true,
+    "decision_channel": "slack",
+    "rejected_at": null,
+    "approve_until": 1797139917171,
+    "can_approve": false
+  },
+  "timer_active": true,
+  "db_exited": true,
+  "card": {
+    "incident": "2a12b996",
+    "demo": 3,
+    "state": "pending",
+    "decision": null,
+    "delivery": "sent",
+    "attempts": 1
+  },
+  "web_after_slack": 409,
+  "web_reply": "proposal",
+  "remaining_after": 2,
+  "vm_result": {
+    "phase": "complete",
+    "execution_id": "fca4c4b8813e4c9f93908c93910995d6",
+    "starts": 1,
+    "duplicate_starts": 0,
+    "live": 200,
+    "ready": 200,
+    "list": 200,
+    "detail": 200,
+    "cleaned": true,
+    "verified_at": "2026-12-13T05:30:53.483+00:00"
+  },
+  "vm_clean": true,
+  "base_after": true,
+  "card_final": [
+    {
+      "incident": "2a12b996",
+      "demo": 3,
+      "state": "public_complete",
+      "decision": "approved",
+      "delivery": "sent",
+      "attempts": 1
+    }
+  ]
+}

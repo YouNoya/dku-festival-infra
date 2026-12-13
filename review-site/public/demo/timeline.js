@@ -15,6 +15,7 @@ const phases = {
   observing: "장애 관측 중",
   awaiting: "복구 승인 대기",
   approved: "승인 후 복구 확인 중",
+  rejected: "Slack 관리자 거절",
   complete: "조회 회복 확인",
   expired: "시험 종료 · 승인 또는 관측 시간이 지남",
   failed: "시험 종료 · 완료 조건 미확인",
@@ -54,7 +55,7 @@ function buildStages(run) {
   const evidence = run?.evidence;
   if (!evidence) return [];
   const count = evidence.routes.list.length;
-  const ended = run.phase === "expired" || run.phase === "failed";
+  const ended = ["expired","failed","rejected"].includes(run.phase);
   const rows = [
     { at: evidence.at, title: "DB 의존 경로 장애 감지",
       description: "앱은 살아 있지만 준비 상태와 공지 목록이 실패했습니다.",
@@ -65,8 +66,9 @@ function buildStages(run) {
       facts: [["DB 상태", "종료 확인"], ["제안 ID", evidence.proposal_id],
         ["승인 상태", run.approved_at ? "승인 완료" : ended ? "시험 종료" : "승인 대기"]] },
   ];
+  if (run.rejected_at) rows.push({at:run.rejected_at,title:"관리자가 Slack에서 거절",description:"이 제안으로는 DB를 시작할 수 없습니다.",facts:[["제안 ID",evidence.proposal_id]]});
   if (run.approved_at) rows.push({
-    at: run.approved_at, title: "평가자가 복구를 승인", description: "이 회차를 시작한 브라우저에서 승인했습니다.",
+    at: run.approved_at, title: run.decision_channel === "slack" ? "관리자가 Slack에서 승인" : "평가자가 복구를 승인", description: "먼저 접수된 결정으로 이 제안의 추가 승인을 차단했습니다.",
     facts: [["승인 대상", evidence.proposal_id]],
   });
   if (run.approved_at && (run.db_started_at || run.result?.starts === 1)) rows.push({

@@ -1,0 +1,134 @@
+{
+  "observed_date_kst": "2026-12-13",
+  "basis": "Public results saved after completion. Timing uses per-run UTC fields. DB sessions and CPU are server aggregates.",
+  "sha256": {
+    "s1.json": "5cd26587593272cb38633c79b805bf1a7acbe9ff029a0e10a7597f57600d1466",
+    "s2.json": "31de3b2b68d204eaf861e06ec78cd992132438099125f3caa35d82242855b19d",
+    "proof.json": "46572b918a05324f3370ad8601485d3e00b4f5e7444fe0f16269a476438c513f",
+    "failover.json": "df2765326a0fdea628d7445aff1110cc9e288faeb26a96fec49d6fe3af4a6452"
+  },
+  "S1": {
+    "id": "05072dad2e438d40",
+    "first_503_to_proposal_s": 5.108,
+    "first_503_to_verified_s": 31.246,
+    "start_record_to_verified_s": 4.572,
+    "starts": 1,
+    "duplicates": 0,
+    "channel": "slack"
+  },
+  "S2": {
+    "id": "2b0b31258aa2bf1e",
+    "unique_successful_log_matches": 1770,
+    "decision_to_switch_s": 7.999,
+    "method": "nearest rank, ceil(0.95 * n), 1-based, per stage",
+    "app_p95_reduction_pct": 62.79,
+    "session_reduction_pct": 97.44,
+    "stages": [
+      {
+        "index": 0,
+        "rps": 2,
+        "paired_http_200": 30,
+        "rank": 29,
+        "vm_client_p95_ms": 50.108,
+        "app_p95_ms": 47.689,
+        "db_sessions_reported": 43
+      },
+      {
+        "index": 1,
+        "rps": 5,
+        "paired_http_200": 75,
+        "rank": 72,
+        "vm_client_p95_ms": 73.251,
+        "app_p95_ms": 71.686,
+        "db_sessions_reported": 88
+      },
+      {
+        "index": 2,
+        "rps": 9.999,
+        "paired_http_200": 150,
+        "rank": 143,
+        "vm_client_p95_ms": 47.703,
+        "app_p95_ms": 45.745,
+        "db_sessions_reported": 162
+      },
+      {
+        "index": 3,
+        "rps": 19.997,
+        "paired_http_200": 300,
+        "rank": 285,
+        "vm_client_p95_ms": 34.346,
+        "app_p95_ms": 31.145,
+        "db_sessions_reported": 313
+      },
+      {
+        "index": 4,
+        "rps": 2,
+        "paired_http_200": 30,
+        "rank": 29,
+        "vm_client_p95_ms": 65.499,
+        "app_p95_ms": 56.961,
+        "db_sessions_reported": 45
+      },
+      {
+        "index": 5,
+        "rps": 2,
+        "paired_http_200": 30,
+        "rank": 29,
+        "vm_client_p95_ms": 17.568,
+        "app_p95_ms": 14.11,
+        "db_sessions_reported": 9
+      },
+      {
+        "index": 6,
+        "rps": 5,
+        "paired_http_200": 75,
+        "rank": 72,
+        "vm_client_p95_ms": 20.502,
+        "app_p95_ms": 13.305,
+        "db_sessions_reported": 8
+      },
+      {
+        "index": 7,
+        "rps": 9.999,
+        "paired_http_200": 150,
+        "rank": 143,
+        "vm_client_p95_ms": 36.225,
+        "app_p95_ms": 25.215,
+        "db_sessions_reported": 8
+      },
+      {
+        "index": 8,
+        "rps": 20,
+        "paired_http_200": 300,
+        "rank": 285,
+        "vm_client_p95_ms": 15.584,
+        "app_p95_ms": 11.589,
+        "db_sessions_reported": 8
+      },
+      {
+        "index": 9,
+        "rps": 40,
+        "paired_http_200": 600,
+        "rank": 570,
+        "vm_client_p95_ms": 19.266,
+        "app_p95_ms": 13.609,
+        "db_sessions_reported": 8
+      },
+      {
+        "index": 10,
+        "rps": 2,
+        "paired_http_200": 30,
+        "rank": 29,
+        "vm_client_p95_ms": 15.187,
+        "app_p95_ms": 11.36,
+        "db_sessions_reported": 8
+      }
+    ]
+  },
+  "failover": {
+    "id": "1024c196e09dfeca",
+    "timing": "event.elapsed_s",
+    "first_http_200_s": 30.632,
+    "three_http_200_s": 31.854
+  }
+}

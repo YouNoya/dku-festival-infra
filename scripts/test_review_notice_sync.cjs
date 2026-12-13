@@ -10,6 +10,109 @@ function responseStub() {
   return { setHeader() {}, end(body) { this.body = JSON.parse(body); } };
 }
 
+test("S1 list and detail follow the isolated DB, then return to live with no fallback while stopped", async () => {
+  let relay = { kind: "approval", id: "a".repeat(16) };
+  let status = 200;
+  const calls = [];
+  const app = createNoticesApi({
+    findLiveRoute: async () => ({}),
+    findRelay: async () => relay,
+    fetchTrial: async (_, path) => { calls.push(path); return { status, body: {} }; },
+    fetchLive: async () => ({ status: 200, body: {} }),
+    findStandbyRoute: async () => { throw new Error("unexpected standby"); },
+    read: async () => { throw new Error("unexpected snapshot"); },
+  });
+  for (const code of [200, 503, 200, null]) {
+    if (code === null) relay = null;
+    status = code;
+    for (const url of ["/notices?page=1&page_size=20", "/notices?notice_id=7"]) {
+      const res = responseStub();
+      res.setHeader = (key, value) => { res[key] = value; };
+      await app({ method: "GET", url }, res);
+      assert.equal(res.statusCode, code ?? 200);
+      assert.equal(res["X-Notice-S1"], relay?.id);
+      assert.equal(res["X-Notice-Source"], relay ? "solid-cloud-trial" : "solid-cloud-live");
+    }
+  }
+  assert.deepEqual(calls, Array(3).fill(["/notices?page=1&page_size=20","/notices/7"]).flat());
+});
+
+test("in-flight S1 connection error retries live only after confirmed detach", async () => {
+  const relay = { kind: "approval", id: "a".repeat(16) };
+  for (const outcome of ["detached", "active", "unknown", "actual-503"]) {
+    let reads = 0;
+    let live = 0;
+    const app = createNoticesApi({
+      findRelay: async () => {
+        if (++reads === 1) return relay;
+        if (outcome === "unknown") throw new Error("control unavailable");
+        return outcome === "active" ? relay : null;
+      },
+      findLiveRoute: async () => ({}),
+      fetchTrial: async () => {
+        if (outcome === "actual-503") return { status: 503, body: {} };
+        throw new Error("closed");
+      },
+      fetchLive: async () => { live++; return { status: 200, body: {} }; },
+    });
+    const res = responseStub();
+    res.setHeader = (key, value) => { res[key] = value; };
+    await app({ method: "GET", url: "/notices" }, res);
+    assert.equal(res.statusCode, outcome === "detached" ? 200 : outcome === "actual-503" ? 503 : 502);
+    assert.equal(live, outcome === "detached" ? 1 : 0);
+    assert.equal(reads, outcome === "actual-503" ? 1 : 2);
+    assert.equal(res["X-Notice-S1"], outcome === "detached" ? undefined : relay.id);
+  }
+});
+
+test("S2 transport loss uses live reads only until verified responses return", async () => {
+  const id = "d".repeat(16);
+  let mode = "lost", live = 0;
+  const api = createNoticesApi({
+    findRelay: async () => ({ kind: "growth", id, target: 20 }),
+    findLiveRoute: async () => ({}),
+    fetchTrial: async () => {
+      if (mode === "lost") throw new Error("transport");
+      return { backend: "s2-4", status: mode, body: {} };
+    },
+    fetchLive: async (_, path) => {
+      live++;
+      return { status: 200, body: path.includes("?") ? {items:[announcement]} : announcement };
+    }
+  });
+  for (mode of ["lost", 503, 200]) {
+    for (const url of ["/notices?page=1&page_size=20", "/notices?notice_id=3"]) {
+      const res = responseStub();
+      res.setHeader = (k,v) => { res[k] = v; };
+      await api({ method:"GET", url }, res);
+      const bypass = mode === "lost";
+      assert.equal(res.statusCode, bypass ? 200 : mode);
+      assert.equal(res["X-Notice-S2"], id);
+      assert.equal(res["X-Notice-S2-Route"], bypass ? "fallback" : undefined);
+      assert.equal(res["X-Notice-Source"], bypass ? "solid-cloud-live" : "solid-cloud-trial");
+      assert.equal(res["X-Notice-Pool"], bypass ? undefined : "4");
+      if (bypass) assert.deepEqual(res.body.items?.[0] ?? res.body, announcement);
+    }
+  }
+  assert.equal(live, 2);
+});
+
+test("visitor reads expose actual S2 response and pool, never a synthetic delay", async () => {
+  for (const pool of ["0","4"]) {
+    const app=createNoticesApi({findRelay:async()=>({kind:"growth",id:"d".repeat(16),target:20}),
+      fetchTrial:async()=>({backend:"s2-"+pool,vmMs:8.5,status:200,body:announcement})});
+    const res=responseStub();
+    res.setHeader=(k,v)=>{res[k]=v;};
+    await app({method:"GET",url:"/notices?notice_id=3"},res);
+    assert.equal(res.statusCode,200);
+    assert.equal(res["X-Notice-S2"],"d".repeat(16));
+    assert.equal(res["X-Notice-Pool"],pool);
+    assert.equal(res["X-Notice-VM-Ms"],"8.5");
+    assert.equal(res["X-Notice-Target"],"20");
+    assert.deepEqual(res.body,announcement);
+  }
+});
+
 test("public notice IDs remain stable after removing bundled samples", () => {
   const notices = publicNotices(parseSnapshot({ notices: [announcement] }));
   assert.deepEqual(notices.map(item => item.id), [1000003]);

@@ -82,12 +82,12 @@ test("the evaluator can use both paths through one origin", async (context) => {
 });
 
 
-test("public S1 identifies browser approval separately from Slack", async () => {
+test("public S1 shares browser and Slack approval", async () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const page = (name) => fs.readFileSync(path.join(process.env.REVIEW_BUNDLE,"public","demo",name),"utf8");
-  assert.match(page("approval.html"), /공개 S1 · 브라우저 승인/);
+  assert.match(page("approval.html"), /공개 S1 · 웹 또는 Slack 승인/);
   assert.match(page("approval.html"), /85초/);
-  assert.match(page("approval.html"), /90초/);
-  assert.match(page("index.html"), /Slack 시험은 별도로 기록/);
+  assert.match(page("approval.html"), /먼저 접수한 결정/);
+  assert.match(page("index.html"), /먼저 접수된 결정/);
 });

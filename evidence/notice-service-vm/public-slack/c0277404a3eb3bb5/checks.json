@@ -1,0 +1,32 @@
+{
+  "python": {
+    "modules": [
+      "test_notice_slack",
+      "test_notice_guardian",
+      "test_notice_approvals",
+      "test_notice_recovery_graph",
+      "test_notice_recovery",
+      "test_notice_watch",
+      "test_notice_diagnosis",
+      "test_notice_s1_live",
+      "test_notice_growth_demo",
+      "test_verify_s2_festival"
+    ],
+    "passed": 122
+  },
+  "node": {
+    "command": "node --test --test-reporter=tap scripts/test_*.cjs",
+    "passed": 24
+  },
+  "public_s1": {
+    "channel": "slack",
+    "confirmed_to_verified_vm_s": 43.449,
+    "first_503_to_verified_vm_s": 48.406,
+    "start_return_to_verified_vm_s": 3.843,
+    "web_approval_enabled_after_decision": false,
+    "completion_matches_vm": true,
+    "slack_accepted_including_card": 6,
+    "phone_delivery_confirmed": null,
+    "base_check": "active, healthy, streaming, no incident, live/ready/list 200 before and after"
+  }
+}

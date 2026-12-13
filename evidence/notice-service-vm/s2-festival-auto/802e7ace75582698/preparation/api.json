@@ -1,0 +1,17 @@
+{
+  "id": "687e875444980aeb",
+  "phase": "failed",
+  "started_at": "2026-12-13T07:22:57.841Z",
+  "index": -1,
+  "stages": [],
+  "cleaned": true,
+  "has_evidence": false,
+  "visitor_route": false,
+  "targets": [
+    2,
+    5,
+    10,
+    20,
+    2
+  ]
+}

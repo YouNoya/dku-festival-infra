@@ -1,0 +1,54 @@
+{
+  "id": "05072dad2e438d40",
+  "phase": "complete",
+  "started_at": "2026-12-13T08:41:47.078Z",
+  "evidence": {
+    "proposal_id": "3fa574b7a57a477bb02d435cf24f307d",
+    "at": "2026-12-13T08:42:23.364+00:00",
+    "db": "exited",
+    "routes": {
+      "live": [
+        200
+      ],
+      "ready": [
+        503,
+        503,
+        503
+      ],
+      "list": [
+        503,
+        503,
+        503
+      ]
+    },
+    "matched": [
+      "live",
+      "ready",
+      "list"
+    ],
+    "first_503_at": "2026-12-13T08:42:18.447Z",
+    "proposal_at": "2026-12-13T08:42:23.555Z"
+  },
+  "result": {
+    "cleaned": true,
+    "execution_id": "d640b24a879148c5a002b7d80eadd050",
+    "starts": 1,
+    "live": 200,
+    "ready": 200,
+    "list": 200,
+    "detail": 200,
+    "visitor_verified": true,
+    "consecutive": 3,
+    "verified_at": "2026-12-13T08:42:49.693Z",
+    "duplicate_starts": 0
+  },
+  "approved_at": "2026-12-13T08:42:42.952Z",
+  "db_requested_at": "2026-12-13T08:42:44.321Z",
+  "db_started_at": "2026-12-13T08:42:45.121Z",
+  "owned": false,
+  "decision_channel": "slack",
+  "rejected_at": null,
+  "visitor_route": false,
+  "approve_until": 1797151428716,
+  "can_approve": false
+}
